@@ -1,0 +1,17 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  background-color: #FCFAF8;
+}
+
+@font-face {
+  font-family: "Exo 2";
+  src: url("/src/assets/Fonts/Exo2-VariableFont_wght.ttf");
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/src/assets/Fonts/AlegreyaSans-Medium.ttf");
+}

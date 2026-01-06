@@ -1,0 +1,18 @@
+button
+{
+    background-color: var(--btn-color);
+    border: 2px solid var(--btn-color);
+    color: #FCFAF8;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-family: "Alegreya Sans";
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.6s ease;
+}
+
+button:hover{
+    background-color: #FCFAF8;
+    color: var(--btn-color);
+}

@@ -1,0 +1,7 @@
+const errorMiddleware = (err, req, res, next) => {
+    console.error("Error: ",err.message)
+    return res.status(err.statusCode || 500)
+              .json({message: err.message || "Server Error"})
+}
+
+module.exports = errorMiddleware

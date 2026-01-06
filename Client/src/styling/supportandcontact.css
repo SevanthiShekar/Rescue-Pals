@@ -1,0 +1,75 @@
+form
+{
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #CAC4D0;
+    padding: 10px 20px 15px 20px;
+    margin-left: 55px;
+    border-radius: 10px;
+    box-shadow: 3px 3px 5px #CAC4D0;
+    width: 375px;
+    height: fit-content;
+}
+
+label{
+    font-family: "Exo 2";
+    margin: 10px 0px 5px 0px;
+}
+input{
+    font-family: "Alegreya Sans";
+    padding: 5px 5px;
+    border: 1.5px solid #D2607C;
+    border-radius: 5px;
+    width: 325px;
+}
+select{
+    font-family: "Alegreya Sans";
+    padding: 5px 5px;
+    border: 1.5px solid #D2607C;
+    border-radius: 5px;
+    width: 150px;
+    cursor: pointer;
+}
+
+textarea{
+    font-family: "Alegreya Sans";
+    padding: 5px 5px;
+    border: 1.5px solid #D2607C;
+    border-radius: 5px;
+    width: 250px;
+    height: 80px;
+    margin-bottom: 12px;
+}
+p{
+    font-family: "Alegreya Sans";
+    font-size: 15px;
+}
+.sec-1{
+    display: flex;
+    justify-content: space-between;
+}
+.landf{
+    display: flex;
+    align-items: center;
+    width: 400px;
+    height: fit-content;
+    padding: 5px 15px 10px 15px;
+    border-radius: 10px;
+    border: 2px solid #53A57D;
+    box-shadow: 3px 3px 5px #53A57D;
+    margin-right: 50px;
+    margin-top: 50px;
+}
+.landf img{
+    height: 130px;
+    width: 125px;
+    border-radius: 10px;
+}
+.landf p span a{
+    text-decoration: none;
+    color: #53A57D;
+}
+.landf p span{
+    color: #53A57D;
+    font-weight: 600;
+}
