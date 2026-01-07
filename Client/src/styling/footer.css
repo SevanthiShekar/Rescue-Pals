@@ -1,0 +1,32 @@
+.footer{
+    display: flex;
+    margin-top: 5px;
+}
+
+.footer-logo{
+    height: 50px;
+    width: 50px;
+    margin-right: 20px;
+}
+.icons{
+    color: #D2607C;
+}
+.foot-nav{
+    font-size: 16px;
+    font-family: "Exo 2";
+    font-weight: 600;
+    color: #53A57D;
+    text-decoration: none;
+    margin-left: 30px;
+}
+.policy{
+    font-size: 16px;
+    font-family: "Exo 2";
+    font-weight: 600;
+    color: #53A57D;
+    text-align: right;
+}
+.footer-nav{
+    margin-left: auto;
+    margin-right: 20px;
+}

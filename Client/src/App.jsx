@@ -1,5 +1,6 @@
 import './App.css'
 import Header from './components/Header'
+import Footer from "./components/Footer"
 import Home from './pages/Home'
 import Adoption from './pages/Adoption'
 import Products from './pages/Products'
@@ -12,7 +13,7 @@ import { Route, Routes } from 'react-router-dom'
 function App() {
   return (
     <>
-      <div style={{position: "sticky", top:0}}>
+      <div style={{position: "sticky", top:0, backgroundColor: "white", zIndex: "1"}}>
         <Header/>
         <hr/>
       </div>
@@ -25,6 +26,8 @@ function App() {
         <Route path="/login" element={<Login/>}/>
         <Route path="/signup" element={<Signup/>}/>
       </Routes>
+      <hr/>
+      <Footer/>
     </>
   )
 }

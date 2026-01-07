@@ -3,8 +3,24 @@
   padding: 0;
   box-sizing: border-box;
 }
-body{
-  background-color: #FCFAF8;
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eed0db;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f5829f;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f9a0b7;
+  cursor: pointer;
 }
 
 @font-face {

@@ -7,10 +7,10 @@ form
     margin-left: 55px;
     border-radius: 10px;
     box-shadow: 3px 3px 5px #CAC4D0;
-    width: 375px;
+    width: 500px;
     height: fit-content;
+    caret-color: #D2607C;
 }
-
 label{
     font-family: "Exo 2";
     margin: 10px 0px 5px 0px;
@@ -18,27 +18,32 @@ label{
 input{
     font-family: "Alegreya Sans";
     padding: 5px 5px;
-    border: 1.5px solid #D2607C;
+    border: 2px solid lightgray;
     border-radius: 5px;
-    width: 325px;
+    width: 425px;
 }
 select{
     font-family: "Alegreya Sans";
     padding: 5px 5px;
-    border: 1.5px solid #D2607C;
+    border: 2px solid lightgray;
     border-radius: 5px;
     width: 150px;
     cursor: pointer;
 }
-
 textarea{
     font-family: "Alegreya Sans";
     padding: 5px 5px;
-    border: 1.5px solid #D2607C;
+    border: 2px solid lightgray;
     border-radius: 5px;
-    width: 250px;
+    width: 375px;
     height: 80px;
     margin-bottom: 12px;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border: 2px solid #D2607C;
+  outline: none;
 }
 p{
     font-family: "Alegreya Sans";
@@ -57,7 +62,7 @@ p{
     border-radius: 10px;
     border: 2px solid #53A57D;
     box-shadow: 3px 3px 5px #53A57D;
-    margin-right: 50px;
+    margin-right: 100px;
     margin-top: 50px;
 }
 .landf img{
@@ -72,4 +77,41 @@ p{
 .landf p span{
     color: #53A57D;
     font-weight: 600;
+}
+.accordians{
+    margin-left: 60px;
+    display: flex;
+}
+.accordian{
+    margin-bottom: 5px;
+    border: 1.5px solid #CAC4D0;
+    border-radius: 5px;
+    font-family: "Alegreya Sans";
+    width: 550px;
+    margin-right: 20px;
+}
+.location{
+    display: flex;
+    font-family: "Alegreya Sans";
+    margin-left: 60px;
+    margin-bottom: 30px;
+}
+.location h1{
+    color: black;
+    font-size: 16px;
+}
+.location p span a{
+    text-decoration: none;
+    color: #53A57D;
+}
+.location p span{
+    color: #53A57D;
+    font-weight: 600;
+}
+iframe{
+    margin-left: 50px;
+    border: 2px solid #CAC4D0;
+    box-shadow: 3px 3px 5px #CAC4D0;
+    border-radius: 10px;
+    width: 450px;
 }

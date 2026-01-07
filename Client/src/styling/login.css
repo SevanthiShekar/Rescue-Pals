@@ -1,0 +1,42 @@
+.login-section
+{
+    display: flex;
+    margin-top: 25px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 60px;
+}
+.login-section img{
+    height: 300px;
+    width: 300px;
+}
+.login-form
+{
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #CAC4D0;
+    padding: 10px 20px 15px 20px;
+    margin-left: 55px;
+    border-radius: 10px;
+    box-shadow: 3px 3px 5px #CAC4D0;
+    width: 475px;
+    height: fit-content;
+    caret-color: #53A57D;
+}
+.login-form label{
+    font-family: "Exo 2";
+    margin: 10px 0px 5px 0px;
+}
+.login-form input{
+    font-family: "Alegreya Sans";
+    padding: 5px 5px;
+    border: 2px solid lightgray;
+    border-radius: 5px;
+    width: 425px;
+}
+.login-form input:focus
+{
+  border: 2px solid #53A57D;
+  outline: none;
+}
+

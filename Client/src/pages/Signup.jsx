@@ -1,8 +1,65 @@
-
+import Introduction from "../components/Introduction"
+import signup from "../assets/Images/signup.png"
+import "../styling/signup.css"
+import Button from "../components/Button"
+import { useState } from "react"
 
 const Signup = () => {
+    const [user, setUser] = useState({
+        username: "",
+        email: "",
+        phone: "",
+        password: ""
+    })
+
+    const handleInputChange = (event) => {
+        let name = event.target.name
+        let value = event.target.value
+
+        setUser({
+            ...user, [name]:value 
+        });
+    }
+
+    const handleSubmit = (event) => {
+        event.preventDefault();
+        console.log(user);
+    }
+
+    const styles = {
+        width: "300px",
+        marginTop: "10px",
+        marginLeft: "70px"
+    }
+
     return (<>
-        <h1>Signup</h1>
+        <Introduction heading="Join the Pack!"
+                      subHeading="Create your account and start making tails wag, hearts happy, and lives brighter today."/>
+        <div className="signup-section">
+            <img src={signup} alt="Dog asking you to signup"/>
+            <form onSubmit={handleSubmit} className="signup-form">
+                <label htmlFor="username">Username</label>
+                <input type="text" id="username" placeholder="Enter Full Name" 
+                        minLength={3} maxLength={255} autoComplete="off" required
+                        name= "username" value = {user.username} onChange={handleInputChange}></input>
+
+                <label htmlFor="email">Email</label>
+                <input type="email" id="email" placeholder="Enter Email"
+                        minLength={3} maxLength={255} autoComplete="off" required
+                        name="email" value = {user.email} onChange={handleInputChange}></input>
+                        
+                <label htmlFor="phone">Phone</label>
+                <input type="tel" id="phone" placeholder="Enter Phone Number"
+                        minLength={10} maxLength={20} autoComplete="off" required 
+                        name="phone" value = {user.phone} onChange={handleInputChange}></input>
+
+                <label htmlFor="password">Password</label>
+                <input type="password" id="password" placeholder="Enter Password"
+                        minLength={7} maxLength={1024} autoComplete="off" required
+                        name="password" value = {user.password} onChange={handleInputChange}></input>
+                <Button title="SIGN UP" color="#D2607C" style={styles}/>
+            </form>
+        </div>
     </>)
 }
 
