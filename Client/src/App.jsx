@@ -9,26 +9,32 @@ import SupportAndContact from './pages/SupportAndContact'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
 import { Route, Routes } from 'react-router-dom'
+import Error404 from './pages/Error404'
 
 function App() {
   return (
-    <>
+    <div className='app'>
       <div style={{position: "sticky", top:0, backgroundColor: "white", zIndex: "1"}}>
         <Header/>
         <hr/>
       </div>
-      <Routes>
-        <Route path="/" element={<Home/>}/>
-        <Route path="/adoption" element={<Adoption/>}/>
-        <Route path="/products" element={<Products/>}/>
-        <Route path="/about" element={<About/>}/>
-        <Route path="/support&contact" element={<SupportAndContact/>}/>
-        <Route path="/login" element={<Login/>}/>
-        <Route path="/signup" element={<Signup/>}/>
-      </Routes>
+
+      <main className='content'>
+        <Routes>
+          <Route path="/" element={<Home/>}/>
+          <Route path="/adoption" element={<Adoption/>}/>
+          <Route path="/products" element={<Products/>}/>
+          <Route path="/about" element={<About/>}/>
+          <Route path="/support&contact" element={<SupportAndContact/>}/>
+          <Route path="/login" element={<Login/>}/>
+          <Route path="/signup" element={<Signup/>}/>
+          <Route path="*" element={<Error404/>}/>
+        </Routes>
+      </main>
+
       <hr/>
       <Footer/>
-    </>
+    </div>
   )
 }
 

@@ -1,0 +1,24 @@
+.member-card{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1.5px solid #D2607C;
+    box-shadow: 1px 3px 5px #D2607C;
+    border-radius: 10px;
+    padding: 15px 30px 15px 10px;
+}
+.member-card img{
+    height: 125px;
+    width: 155px;
+    border-radius: 10px;
+}
+.member-info h1{
+    font-family: "Exo 2";
+    color: black;
+    font-size: 20px;
+}
+.member-info p{
+    margin-bottom: 10px;
+    text-align: justify;
+    font-family: "Alegreya Sans";
+}

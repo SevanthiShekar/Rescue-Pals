@@ -1,7 +1,7 @@
 import Introduction from "../components/Introduction"
 import SectionHeading from "../components/SectionHeading"
 import Button from "../components/Button"
-import "../styling/supportandcontact.css"
+import "../styling/supportAndContact.css"
 import landf from "../assets/Images/about&contact/l&f.jpg"
 import { useState } from "react"
 import Accordion from '@mui/material/Accordion';
@@ -118,7 +118,7 @@ const SupportAndContact = () => {
 
     return(<>
         <Introduction heading="Need Help? We’re Here for You." 
-                      subHeading="Whether you're looking to adopt, volunteer, donate, or just ask a question — we’re always happy to help."/>
+                      subHeading="Whether you're looking to adopt, volunteer, donate, or just ask a question, we’re always happy to help."/>
 
         <section className="sec-1">
             <div>

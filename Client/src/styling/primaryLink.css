@@ -1,0 +1,17 @@
+.link-text
+{
+    text-decoration: none;
+    font-family: "Alegreya Sans";
+    font-size: 18px;
+    margin-right: -8px;
+}
+.primary-link
+{
+    display: flex;
+    align-items: center;
+    transition: all 0.5s ease;
+}
+.primary-link:hover{
+    font-size: 1.2rem;
+    font-weight: bold;
+}

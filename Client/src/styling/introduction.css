@@ -1,14 +1,14 @@
 .introduction{
     margin-top: 15px;
-    margin-left: 20px;
+    margin-left: 30px;
 }
 
-h1{
+.introduction h1{
     font-family: "Exo 2";
     color: #49926F;
     font-size: 24px;
 }
-p{
+.introduction p{
     font-family: "Alegreya Sans";
     font-size: 18px;
     margin-top: 10px;

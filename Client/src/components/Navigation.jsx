@@ -14,7 +14,7 @@ const Navigation = () => {
             </div>
             <div className="nav-sec2">
                 <Link to="/login">
-                <Button title="LOGIN" color="#49926F"/>
+                    <Button title="LOGIN" color="#49926F"/>
                 </Link>
                 <Link to="/signup">
                     <Button title="SIGN UP" color="#D2607C"/>

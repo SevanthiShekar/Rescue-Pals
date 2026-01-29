@@ -1,0 +1,93 @@
+.section-1{
+    display: flex;
+    text-align: justify;
+    margin-bottom: -10px; /*for the extra margin the last dd adds*/
+}
+.section-1 p{
+    margin-left: 55px;  
+    font-size: 17px;
+    line-height: 20px; 
+    font-family: "Alegreya Sans";
+    margin-left: 65px;
+}
+.section-1 dl{
+    margin-left: 65px;
+    font-family: "Alegreya Sans";
+}
+.section-1 dl dt{
+    font-size: 18px;
+}
+.section-1 dl dd{
+    margin-bottom: 10px;
+}
+.photo-collage{
+    position: relative;
+    width: 900px;
+    margin-left: 30px;
+}
+.photo-collage img{
+    box-shadow: 2px 5px 5px #D2607C;
+    border-radius: 15px;
+    position: absolute;
+}
+.photo-collage img:nth-child(1){
+    width: 275px;
+    height: 155px;
+    top: 35px;
+    left: 55px;
+}
+.photo-collage img:nth-child(2){
+    width: 175px;
+    height: 115px;
+    top: 75px;
+    left: 340px;
+}
+.photo-collage img:nth-child(3){
+    width: 230px;
+    height: 135px;
+    top: 203px;
+    left: 25px;
+}
+.photo-collage img:nth-child(4){
+    width: 210px;
+    height: 205px;
+    top: 203px;
+    left: 265px;
+}
+
+.section-2 .container{
+    margin: 10px 0px 20px 65px;
+    display: grid;
+    grid-template-columns: repeat(2, 525px);
+    grid-gap: 15px;
+}
+.join-card{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1.5px solid #49926F;
+    box-shadow: 1px 3px 5px #49926F;
+    border-radius: 10px;
+    padding: 15px 30px 15px 10px;
+}
+.join-card img{
+    height: 125px;
+    width: 155px;
+    border-radius: 10px;
+}
+.join-info h1{
+    font-family: "Exo 2";
+    color: black;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+.join-info p{
+    text-align: justify;
+}
+.section-3 p{
+    margin-left: 65px;
+    margin-bottom: 40px;
+    width: 600px;
+    text-align: justify;
+    font-family: "Alegreya Sans";
+}

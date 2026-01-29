@@ -4,12 +4,15 @@ form
     flex-direction: column;
     border: 2px solid #CAC4D0;
     padding: 10px 20px 15px 20px;
-    margin-left: 55px;
+    margin-left: 65px;
     border-radius: 10px;
     box-shadow: 3px 3px 5px #CAC4D0;
     width: 500px;
     height: fit-content;
     caret-color: #D2607C;
+}
+form p{
+    margin-top: 10px;
 }
 label{
     font-family: "Exo 2";
@@ -45,7 +48,7 @@ select:focus {
   border: 2px solid #D2607C;
   outline: none;
 }
-p{
+.sec-1 p{
     font-family: "Alegreya Sans";
     font-size: 15px;
 }
@@ -64,11 +67,18 @@ p{
     box-shadow: 3px 3px 5px #53A57D;
     margin-right: 100px;
     margin-top: 50px;
+    text-align: justify;
 }
 .landf img{
     height: 130px;
     width: 125px;
     border-radius: 10px;
+}
+.landf h1{
+    font-family: "Exo 2";
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #53A57D;
 }
 .landf p span a{
     text-decoration: none;
@@ -79,8 +89,9 @@ p{
     font-weight: 600;
 }
 .accordians{
-    margin-left: 60px;
+    margin-left: 65px;
     display: flex;
+    text-align: justify;
 }
 .accordian{
     margin-bottom: 5px;
@@ -93,7 +104,7 @@ p{
 .location{
     display: flex;
     font-family: "Alegreya Sans";
-    margin-left: 60px;
+    margin-left: 65px;
     margin-bottom: 30px;
 }
 .location h1{

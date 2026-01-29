@@ -33,7 +33,7 @@ const Login = () => {
 
     return(<>
         <Introduction heading="Welcome Back, Friend!"
-                      subHeading="Log in to continue your journey with pets waiting for love — we’ve missed you!"/>
+                      subHeading="Log in to continue your journey with pets waiting for love, we’ve missed you!"/>
         <div className="login-section">
             <img src={login} alt="Dog asking you to adopt"/>
             <form onSubmit={handleSubmit} className="login-form">

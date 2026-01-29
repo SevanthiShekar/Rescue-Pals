@@ -1,6 +1,7 @@
 .marker{
     height: 40px;
     width: 40px;
+    margin-left: 20px;
 }
 
 .heading{
@@ -8,6 +9,7 @@
     margin-left: 5px;
     font-weight: 600;
     color: #D2607C;
+    font-family: "Exo 2";
 }
 
 .sec-heading{
