@@ -2,6 +2,9 @@ import Introduction from "../components/Introduction"
 import { useState } from "react"
 import login from "../assets/Images/login.png"
 import Button from "../components/Button"
+import { useNavigate } from "react-router-dom"
+import axios from "../utils/axios"
+import { useUser } from "../utils/contexts/userContext"
 import "../styling/login.css"
 
 const Login = () => {
@@ -11,6 +14,10 @@ const Login = () => {
             password: ""
         })
     
+    const navigate = useNavigate()
+
+    const {setLoggedIn} = useUser()
+
     const handleInputChange = (event) => {
         let name = event.target.name
         let value = event.target.value
@@ -20,9 +27,18 @@ const Login = () => {
         });
     }
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
-        console.log(user);
+        // console.log(user);
+        try {
+            const response = await axios.post("/login", user)
+            console.log("Response: ",response)
+            setLoggedIn(true)
+            setUser({username: "", email: ""})
+            navigate("/")
+        } catch (error) {
+            console.log(error)
+        }
     }
 
     const styles = {

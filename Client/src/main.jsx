@@ -8,13 +8,16 @@ import '@fontsource/roboto/700.css';
 
 import './index.css'
 import App from './App.jsx'
+import { UserProvider } from './utils/providers/UserProvider.jsx';
 import 'swiper/css';
 import 'swiper/css/pagination';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-        <App />
+        <UserProvider>
+            <App />
+        </UserProvider>
     </BrowserRouter>
   </StrictMode>,
 )

@@ -1,8 +1,96 @@
 import { Link } from "react-router-dom"
 import Button from "./Button"
+import { useUser } from "../utils/contexts/userContext"
 import "../styling/navigation.css"
+import Avatar from "@mui/material/Avatar"
+import { useState } from "react"
+import { pink } from '@mui/material/colors'
+import Menu from "@mui/material/Menu"
+import MenuItem from "@mui/material/MenuItem"
+import AccountBoxIcon from '@mui/icons-material/AccountBox'
+import DescriptionIcon from '@mui/icons-material/Description'
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart'
+import ListItemIcon from "@mui/material/ListItemIcon"
+import ListItemText from "@mui/material/ListItemText"
 
 const Navigation = () => {
+
+    const {isLoggedIn, user} = useUser()
+    const [anchorEl, setAnchorEl] = useState(null)
+    const isOpen = Boolean(anchorEl)
+
+    const toggleMenu = (event) => {
+    setAnchorEl(event.currentTarget)
+    }
+
+    const closeMenu = () => {
+    setAnchorEl(null)
+    }
+
+    const buttons = isLoggedIn? 
+    <>
+        <Link to="/logout">
+            <Button title="LOGOUT" color="#49926F"/>
+        </Link>
+        <Avatar sx={{ width: 42, height: 34, bgcolor: pink[300] }} variant="rounded"
+                onClick={toggleMenu}>
+            {user?.username?.split(" ").map(name => name[0]).join("")}
+        </Avatar>
+        <Menu anchorEl={anchorEl} open={isOpen} onClose={closeMenu}
+            anchorOrigin={{
+                vertical: "bottom",
+                horizontal: "right",
+            }}
+            transformOrigin={{
+                vertical: "top",
+                horizontal: "right",
+            }}
+            sx={{
+                "& .MuiPaper-root": {
+                borderRadius: 2,
+                mt: 0.5,
+                minWidth: 180,
+                fontFamily: "Exo 2, sans-serif",
+                },
+
+                // Menu item text
+                "& .MuiListItemText-primary": {
+                color: "#000",
+                fontFamily: "Exo 2, sans-serif",
+                fontSize: 16,
+                fontWeight: 500,
+                },
+
+                // Icons
+                "& .MuiListItemIcon-root": {
+                minWidth: 32,
+                color: "#49926F",
+                },
+            }}
+        >
+            <MenuItem>
+                <ListItemIcon><AccountBoxIcon fontSize="small" /></ListItemIcon>
+                <ListItemText>Profile</ListItemText>
+            </MenuItem>
+            <MenuItem>
+                <ListItemIcon><DescriptionIcon fontSize="small" /></ListItemIcon>
+                <ListItemText>Applications</ListItemText>
+            </MenuItem>
+            <MenuItem>
+                <ListItemIcon><ShoppingCartIcon fontSize="small" /></ListItemIcon>
+                <ListItemText>Cart</ListItemText>
+            </MenuItem>
+        </Menu>
+    </> :
+    <>
+        <Link to="/login">
+            <Button title="LOGIN" color="#49926F"/>
+        </Link>
+        <Link to="/signup">
+            <Button title="SIGN UP" color="#D2607C"/>
+        </Link>
+    </>
+
     return(<>
         <nav className="navbar">
             <div className="nav-sec1">
@@ -13,12 +101,7 @@ const Navigation = () => {
                 <Link to="/support&contact" className="nav-item">Support&Contact</Link>
             </div>
             <div className="nav-sec2">
-                <Link to="/login">
-                    <Button title="LOGIN" color="#49926F"/>
-                </Link>
-                <Link to="/signup">
-                    <Button title="SIGN UP" color="#D2607C"/>
-                </Link>
+                {buttons}
             </div>
         </nav>
     </>)

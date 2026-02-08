@@ -3,21 +3,35 @@ import SectionHeading from "../components/SectionHeading"
 import Button from "../components/Button"
 import "../styling/supportAndContact.css"
 import landf from "../assets/Images/about&contact/l&f.jpg"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Accordion from '@mui/material/Accordion';
 import AccordionSummary from '@mui/material/AccordionSummary';
 import AccordionDetails from '@mui/material/AccordionDetails';
 import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { useUser } from "../utils/contexts/userContext"
+import axios from "../utils/axios";
 
 const SupportAndContact = () => {
     const [contact, setContact] = useState({
         username: "",
         email: "",
-        topic: "",
+        topic: "Adoption Question",
         message:""
     })
 
+    const {isLoggedIn, user} = useUser()
+
+    useEffect(() => {
+    if (isLoggedIn && user) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setContact({
+        username: user.username,
+        email: user.email,
+        });
+    }
+    }, [isLoggedIn, user]);
+    
     const handleInputChange = (event) =>{
         let name = event.target.name
         let value = event.target.value
@@ -26,9 +40,16 @@ const SupportAndContact = () => {
         })
     }
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault()
-        console.log(contact)
+        // console.log(contact)
+        try {
+            const _ = await axios.post("/contact", contact)
+            // console.log("Response: ",response)
+            setContact({username: "", email: "", topic: "Adoption Question", message: ""})
+        } catch (error) {
+            console.log(error)
+        }
     }
 
     const faqs1 = [

@@ -1,14 +1,24 @@
 require("dotenv").config()
 const express = require("express")
+const cors = require("cors")
 const authRouter = require("./routers/auth")
 const contactRouter = require("./routers/contact")
 const adoptionRouter = require("./routers/adoption")
 const productRouter = require("./routers/product")
+const cookieParser = require("cookie-parser");
 const errorMiddleware = require("./middleware/errorHandler")
 
 const connectDb = require("./utils/db")
 
 const app = express()
+
+app.use(cookieParser());
+
+app.use(cors({
+    origin: ["http://localhost:5173", "http://localhost:5174"],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+    credentials: true
+}))
 
 app.use(express.json())
 

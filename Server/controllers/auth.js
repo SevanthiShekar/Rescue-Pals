@@ -28,6 +28,15 @@ const register = async (req, res, next) => {
          */
 
         const token = await userCreated.generateToken()
+
+        res.cookie('token', token, {
+            httpOnly: true, //client-side JavaScript can't accessing the cookie (document.cookie won’t show it)
+            secure: process.env.NODE_ENV === 'production', //cookie is sent only over HTTPS in prod, over HTTP in dev
+            sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', //CSRF protection in dev
+            maxAge: 3 * 24 * 60 * 60 * 1000, // 3 days
+            path: '/' //Ensures cookie is sent to all routes.
+        });
+            
         res.status(201).json({message: "User Created Successfully",
                               token: token, userId: userCreated._id.toString()
         })
@@ -55,6 +64,15 @@ const login = async (req, res, next) => {
         if(isValidUser)
         {
             const token = await userExists.generateToken()
+
+            res.cookie('token', token, {
+                httpOnly: true, //client-side JavaScript can't accessing the cookie (document.cookie won’t show it)
+                secure: process.env.NODE_ENV === 'production', //cookie is sent only over HTTPS in prod, over HTTP in dev
+                sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', //CSRF protection in dev
+                maxAge: 3 * 24 * 60 * 60 * 1000, // 3 days
+                path: '/' //Ensures cookie is sent to all routes.
+            });
+
             res.status(201)
                .json({messge: "Logged In Successfully",
                       token: token, userId: userExists._id.toString()})
@@ -72,4 +90,38 @@ const login = async (req, res, next) => {
     }
 }
 
-module.exports = { home, register, login }
+const user = async (req, res, next) => {
+    try {
+        const data = req.user;
+        const user = await User.findOne({_id: data.userId}, {password: 0})
+        if(!user)
+        {
+            const error = new Error("User Data Not Found")
+            error.statusCode = 400;
+            throw error;
+        }
+        // console.log(user)
+        res.status(200).json({message: "Fetched User Data Sucessfully", data: user})
+    
+    } catch (error) {
+        console.error("Error from user route: ",error)
+        next(error)         
+    }
+}
+
+const logout = async (req, res, next) => {
+    try {
+    res.clearCookie('token', {
+        httpOnly: true, 
+        secure: process.env.NODE_ENV === 'production', 
+        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax', 
+        path: '/' 
+    })
+    res.status(200).json({message: "User Logged Out Sucessfully"})
+    
+    } catch (error) {
+        next(error)         
+    }
+}
+
+module.exports = { home, register, login, user, logout }

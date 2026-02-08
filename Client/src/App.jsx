@@ -10,6 +10,7 @@ import Login from './pages/Login'
 import Signup from './pages/Signup'
 import { Route, Routes } from 'react-router-dom'
 import Error404 from './pages/Error404'
+import Logout from './pages/Logout'
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
           <Route path="/support&contact" element={<SupportAndContact/>}/>
           <Route path="/login" element={<Login/>}/>
           <Route path="/signup" element={<Signup/>}/>
+          <Route path="/logout" element={<Logout/>}/>
           <Route path="*" element={<Error404/>}/>
         </Routes>
       </main>

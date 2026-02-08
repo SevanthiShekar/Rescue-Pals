@@ -3,6 +3,9 @@ import signup from "../assets/Images/signup.png"
 import "../styling/signup.css"
 import Button from "../components/Button"
 import { useState } from "react"
+import { useNavigate } from "react-router-dom"
+import { useUser } from "../utils/contexts/userContext"
+import axios from "../utils/axios"
 
 const Signup = () => {
     const [user, setUser] = useState({
@@ -11,6 +14,10 @@ const Signup = () => {
         phone: "",
         password: ""
     })
+
+    const navigate = useNavigate()
+
+    const {setLoggedIn} = useUser()
 
     const handleInputChange = (event) => {
         let name = event.target.name
@@ -21,9 +28,18 @@ const Signup = () => {
         });
     }
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
-        console.log(user);
+        // console.log(user);
+        try {
+            const response = await axios.post("/register", user)
+            console.log("Response: ",response)
+            setLoggedIn(true)
+            setUser({username: "", email: "", phone: "", password: ""})
+            navigate("/")
+        } catch (error) {
+            console.log(error)
+        }
     }
 
     const styles = {
