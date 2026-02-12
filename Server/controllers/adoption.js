@@ -8,6 +8,9 @@ const getAnimalData = (type) => {
             let collection;
             switch(type)
             {
+                case 'heros':
+                    collection = animalCollections.Hero
+                    break
                 case 'cats':
                     collection = animalCollections.Cat
                     break
@@ -32,10 +35,17 @@ const getAnimalData = (type) => {
             // const data = await collection.findOne({});
             // console.log(req.params.id)
             
-            const data = req.params.id ? 
+            let data = req.params.id ? 
             await collection.findOne({_id: req.params.id}) :
-            await collection.find({}, {name: 1, age: 1, breed:1, sex: 1, 
+            await collection.find({}, {name: 1, age: 1, breed:1, sex: 1, species: 1, 
                                         personality: 1, location: 1, images: 1})
+
+            if(req.query.limit)
+            {
+                data = await collection.find({}, {name: 1, age: 1, breed:1, sex: 1, species: 1, 
+                                        personality: 1, location: 1, images: 1})
+                                        .limit(Number(req.query.limit))
+            }
 
             if(!data || data.length === 0)
             {

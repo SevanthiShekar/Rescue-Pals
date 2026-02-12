@@ -55,6 +55,9 @@
     cursor: pointer;
     transition: all 0.5s ease;
 }
+.pet-card .link{
+    text-decoration: none;
+}
 .pet-card:hover{
     background-color: #f8b4c5;
     border: 2px dashed #D2607C;

@@ -1,8 +1,110 @@
-
+import merch1 from "../assets/Images/companies/merch1.png"
+import merch2 from "../assets/Images/companies/merch2.png"
+import Button from "../components/Button"
+import SectionHeading from "../components/SectionHeading"
+import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
+import axios from "../utils/axios"
+import "../styling/products.css"
+import { useEffect, useState } from "react"
 
 const Products = () => {
+
+    const [merch, setMerch] = useState([])
+    const [categoryProd, setCategoryProd] = useState([])
+    const [activeCategory, setActiveCategory] = useState("cats");
+
+    const fetchMerchProducts = async () => {
+        try {
+            const response = await axios.get("/products/merch")
+            // console.log(response)
+            // images: ['1770835521579-merch_book.png']
+            // name: "Rescue Pals Paw Print Notebook"
+            // price: 229
+            // quantity: "1 notebook"
+            // _id: "692a072f36522b66d2b76f0b"
+
+            setMerch(response.data.products)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    const merch_cards = merch.map((m) => {
+        return(
+            <div className="product-card" key={m._id}>
+                <img src={`http://localhost:4040/uploads/products/${m.images[0]}`}></img>
+                <h1>{m.name} | {m.quantity}</h1>
+                <p><CurrencyRupeeIcon fontSize="small"/>{m.price}</p>
+                <div className="cart-button"><Button title="ADD TO CART" color="#49926F"/></div>
+            </div>
+        )
+    })
+
+    const handleCategoryClick = (category) => {
+        setActiveCategory(category);
+        getCategoryProducts(category);
+    }
+
+    const getCategoryProducts = async (category) => {
+        const response = await axios.get(`/products/${category}`)
+        // console.log(response.data.products)
+        setCategoryProd(response.data.products)
+    }
+
+    const prod_cards = categoryProd.map((prod) => {
+        return(
+            <div className="product-card" key={prod._id}>
+                <img src={`http://localhost:4040/uploads/products/${prod.images[0]}`}></img>
+                <h1>{prod.name} | {prod.quantity}</h1>
+                <p><CurrencyRupeeIcon fontSize="small"/>{prod.price}</p>
+                <div className="cart-button"><Button title="ADD TO CART" color="#49926F"/></div>
+            </div>
+        )
+    })
+
+    useEffect(()=> {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        fetchMerchProducts()
+        getCategoryProducts("cats")
+    },[])
+
     return (<>
-        <h1>Products</h1>
+        <div className="products-banner">
+            <img src={merch1} alt="Dog and Cat" className="img-l"></img>
+            <div className="info">
+                <h1>SHOP WITH HEART</h1>
+                <p>Every purchase helps us rescue and rehome pets in need. <br></br>
+                   Look good, do good.</p>
+                <Button title="SHOP NOW!" color="#D2607C"/>
+            </div>
+            <img src={merch2} alt="People Wearing Merch"></img>
+        </div>
+        <div className="featured-products">
+            <SectionHeading title="Featured Products"/>
+            <div className="featured-grid">
+                {merch_cards}
+            </div>
+        </div>
+        <div className="category-products">
+            <SectionHeading title="Category Products"/>
+            <div className="categories">
+                <div className={`category ${activeCategory === "cats" ? "active" : ""}`} onClick={() => handleCategoryClick("cats")}><h1>CATS</h1></div>
+                <div className={`category ${activeCategory === "dogs" ? "active" : ""}`} onClick={() => handleCategoryClick("dogs")}><h1>DOGS</h1></div>
+                <div className={`category ${activeCategory === "birds" ? "active" : ""}`} onClick={() => handleCategoryClick("birds")}><h1>BIRDS</h1></div>
+                <div className={`category ${activeCategory === "rabbits" ? "active" : ""}`} onClick={() => handleCategoryClick("rabbits")}><h1>RABBITS</h1></div>
+                <div className={`category ${activeCategory === "fish" ? "active" : ""}`} onClick={() => handleCategoryClick("fish")}><h1>FISH & REPTILES</h1></div>              
+            </div>
+            <div className="category-grid">
+                {prod_cards}
+            </div>
+        </div>
+        
+        <div className="subscribe">
+            <SectionHeading title="Stay In The Loop"/>
+            <p>Sign up to hear about new merch, limited drops, and Rescue Pals updates.</p>
+            <input type="email" placeholder="Your Mail Address"/>
+            <div className="subscribe-button"><Button title="SUBSCRIBE" color="#D2607C"/></div>
+        </div>
     </>)
 }
 

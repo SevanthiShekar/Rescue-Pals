@@ -1,0 +1,73 @@
+.adoption-banner{
+    margin: 5px 20px;
+    position: relative;
+}
+.adoption-banner img{
+    width: 95vw;
+    height: 250px;
+    border-radius: 10px;
+    border: 2px solid #49926F;
+    box-shadow: 2px 3px 5px #49926F;
+}
+.adoption-banner h1{
+    font-family: "Exo 2";
+    font-size: 42px;
+    color: #49926F;
+    position: absolute;
+    top: 40px;
+    left: 60px;
+}
+.adoption-banner p{
+    font-family: "Alegreya Sans";
+    font-size: 20px;
+    color: white;
+    position: absolute;
+    width: 550px;
+    text-align: justify;
+    top: 110px;
+    left: 60px;
+}
+.adoption-banner .button{
+    position: absolute;
+    top: 180px;
+    left: 60px;
+}
+.adoption-text p{
+    font-family: "Alegreya Sans";
+    font-size: 17px;
+    margin: 10px 35px;
+    text-align: justify;
+}
+.adoption-process {
+    font-family: "Alegreya Sans";
+    font-size: 17px;
+}
+.adoption-process ul{
+    margin: 10px 60px;
+}
+.adoption-process li::marker{
+    content: none;
+}
+.adoption-process li span:nth-child(1){
+    color: #49926F;
+    font-weight: 600;
+    font-size: 18px;
+    display: block; /*changing to block cause span's inline and can't apply margin-top/bottom to them*/
+    margin: 10px 0px -15px 0px;
+}
+.adoption-process li span:nth-child(3){
+    display: block;
+    margin-left: 15px;
+}
+.ex-heros, .cats, .dogs, .birds, .fish, .rabbits{
+    margin: 10px 0px 20px 65px;
+    display: grid;
+    grid-template-columns: repeat(4, 275px);
+    grid-gap: 15px;
+}
+.all-button{
+    margin-left: 45vw;
+}
+.fish-section{
+    margin-bottom: 30px;
+}

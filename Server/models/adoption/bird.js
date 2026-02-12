@@ -29,7 +29,9 @@ const birdSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    images: [{ type: String }]
+    images: {
+        type: [String]
+    }
 })
 
 const Bird = new mongoose.model('Bird', birdSchema)

@@ -168,7 +168,7 @@ const SupportAndContact = () => {
                     <textarea id="message" maxLength={300} placeholder="Max: 300 characters" required
                             name="message" value={contact.message} onChange={handleInputChange}/>
 
-                    <Button title="Send Message" color="#D2607C"
+                    <Button title="SEND MESSAGE" color="#D2607C"
                             style={{width: "150px"}}/>
 
                     <p>We usually reply within 1–2 business days.</p>

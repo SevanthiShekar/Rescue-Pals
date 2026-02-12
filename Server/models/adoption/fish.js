@@ -25,7 +25,9 @@ const fishSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    images: [{ type: String }]
+    images: {
+        type: [String]
+    }
 })
 
 const Fish = new mongoose.model('Fish', fishSchema)

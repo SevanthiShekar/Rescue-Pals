@@ -25,16 +25,22 @@ import test4 from "../assets/Images/testimonial4.jpg"
 import test5 from "../assets/Images/testimonial5.jpg"
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
+import { Link } from "react-router-dom"
 
 const Home = () => {
-    const info = [{gif: cat, name:"CATS"}, {gif: dog, name:"DOGS"}, {gif: bird, name: "BIRDS"},
-                   {gif: fish, name:"FISHES"}, {gif: rabbit, name:"RABBITS"}]
+    const info = [{gif: cat, name:"CATS", link: "cats"}, 
+                  {gif: dog, name:"DOGS", link: "dogs"}, 
+                  {gif: bird, name: "BIRDS", link: "birds"},
+                  {gif: fish, name:"FISHES", link: "fish"},
+                  {gif: rabbit, name:"RABBITS", link: "rabbits"}]
 
     const cards = info.map( (i) => {
         return(
         <div key={i.name} className="pet-card">
-            <img src={i.gif}></img>
-            <h1>{i.name}</h1>
+            <Link to={`/adoption/${i.link}`} className="link">
+                <img src={i.gif}></img>
+                <h1>{i.name}</h1>
+            </Link>
         </div>
         )
     })

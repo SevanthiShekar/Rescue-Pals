@@ -1,0 +1,117 @@
+.products-banner {
+    display: flex;
+    padding: 15px 20px;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid #49926F;
+    margin: 10px 20px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px #49926F;
+}
+.products-banner img
+{
+    width: 375px;
+    height: 175px;
+    border-radius: 10px;
+}
+.products-banner .img-l{
+    margin-right: 5px;
+}
+.products-banner h1{
+    font-family: "Exo 2";
+    font-size: 32px;
+    text-align: center;
+    color: #49926F;
+    margin-bottom: 20px;
+}
+.products-banner p{
+    font-family: "Alegreya Sans";
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+.products-banner .info{
+    text-align: center;
+}
+.product-card {
+    border: 2px solid lightgray;
+    box-shadow: 2px 2px 5px lightgray;
+    border-radius: 10px;
+    padding: 8px;
+    position: relative;
+}
+.product-card img{
+    height: 200px;
+    width: 235px;
+    border-radius: 10px;
+}
+.product-card h1{
+    font-family: "Exo 2";
+    font-size: 18px;
+    margin-left: 10px;
+    margin-bottom: 10px;
+}
+.product-card p{
+    font-family: "Alegreya Sans";
+    font-size: 20px;
+    display: flex;
+    align-items: end;
+    margin: 5px 8px;
+}
+.featured-grid, .category-grid{
+    margin: 10px 0px 20px 65px;
+    display: grid;
+    grid-template-columns: repeat(4, 275px);
+    grid-gap: 15px;
+}
+.product-card .cart-button{
+    position: absolute;
+    top: 265px;
+    left: 150px;
+}
+.category{
+    font-family: "Exo 2";
+    font-size: 10px;
+    border: 2px solid lightgray;
+    width: fit-content;
+    padding: 5px;
+    border-radius: 10px;
+    transition: all 0.5s linear;
+}
+.category:hover{
+    box-shadow: 2px 2px 5px lightgray;
+    background-color: lightgray;
+}
+.categories .active{
+    box-shadow: 2px 2px 5px lightgray;
+    background-color: lightgray;
+    border-color: gray;
+}
+.categories{
+    display: flex;
+    gap: 10px;
+    margin-left: 65px;
+    margin-top: 10px;
+}
+.subscribe input{
+    margin-left: 65px;
+    font-size: 16px;
+    padding: 5px 10px;
+    caret-color: #D2607C;
+    box-shadow: 6px 2px 5px lightgray;
+}
+.subscribe{
+    position: relative;
+    margin-bottom: 60px;
+}
+.subscribe p{
+    margin-left: 65px;
+    margin-bottom: 10px;
+    font-family: "Alegreya Sans";
+    font-size: 18px;
+}
+.subscribe-button{
+    position: absolute;
+    top: 77px;
+    left: 400px;
+}

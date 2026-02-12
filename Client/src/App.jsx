@@ -11,6 +11,8 @@ import Signup from './pages/Signup'
 import { Route, Routes } from 'react-router-dom'
 import Error404 from './pages/Error404'
 import Logout from './pages/Logout'
+import DisplayAll from "./pages/DisplayAll"
+import DisplayOne from './pages/DisplayOne'
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Home/>}/>
           <Route path="/adoption" element={<Adoption/>}/>
+          <Route path="/adoption/:type" element={<DisplayAll/>}/>
+          <Route path="/adoption/:type/:id" element={<DisplayOne/>}/>
           <Route path="/products" element={<Products/>}/>
           <Route path="/about" element={<About/>}/>
           <Route path="/support&contact" element={<SupportAndContact/>}/>

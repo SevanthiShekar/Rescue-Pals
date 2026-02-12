@@ -1,0 +1,57 @@
+.first-set-info{
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 20px 80px 20px 60px;
+    line-height: 1.75em;
+}
+.first-set-info .buttons{
+    display: flex;
+    gap: 20px;
+    margin: 20px 0px;
+}
+.animal-data{
+    margin-bottom: 30px;
+}
+.animal-data h1
+{
+    font-family: "Exo 2";
+    font-size: 36px;
+    color: #49926F;
+    text-align: left;
+    margin-bottom: 30px;
+}
+.animal-data img{
+    width: 500px;
+    height: 300px;
+    border-radius: 10px;
+}
+.animal-data p{
+    font-family: "Alegreya Sans";
+    font-size: 20px;
+    text-align: justify;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.animal-data .icon{
+    color: #D2607C;
+}
+.animal-data span{
+    color: #D2607C;
+    font-weight: 600;
+    display: inline-flex;
+}
+.second-set-info{
+    display: flex;
+    gap: 60px;
+    align-items: start;
+    margin-left: 60px;
+    line-height: 1.75em;
+}
+.animal-data .story{
+    margin: 10px 60px;
+    text-align: justify;
+    display: flex;
+    align-items: start;
+}

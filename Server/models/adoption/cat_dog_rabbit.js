@@ -54,10 +54,13 @@ const animalSchema = new mongoose.Schema({
         was_returned: { type: Boolean, required: true },
         reason: { type: String }
     },
-    images: [{ type: String }]
+    images: {
+        type: [String]
+    }
 })
 
+const Hero = new mongoose.model('Hero', animalSchema)
 const Cat = new mongoose.model('Cat', animalSchema)
 const Dog = new mongoose.model('Dog', animalSchema)
 const Rabbit = new mongoose.model('Rabbit', animalSchema)
-module.exports = { Cat, Dog, Rabbit }
+module.exports = { Hero, Cat, Dog, Rabbit }
