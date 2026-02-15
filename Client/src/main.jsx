@@ -11,12 +11,26 @@ import App from './App.jsx'
 import { UserProvider } from './utils/providers/UserProvider.jsx';
 import 'swiper/css';
 import 'swiper/css/pagination';
+import { ToastContainer, Flip} from 'react-toastify';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
         <UserProvider>
             <App />
+             <ToastContainer
+                position="top-right"
+                autoClose={4000}
+                hideProgressBar={false}
+                newestOnTop
+                closeOnClick
+                rtl={false}
+                pauseOnFocusLoss
+                draggable
+                pauseOnHover
+                theme="light"
+                transition={Flip}
+                />
         </UserProvider>
     </BrowserRouter>
   </StrictMode>,

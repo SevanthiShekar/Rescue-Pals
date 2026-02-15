@@ -74,7 +74,7 @@ const login = async (req, res, next) => {
             });
 
             res.status(201)
-               .json({messge: "Logged In Successfully",
+               .json({message: "Logged In Successfully",
                       token: token, userId: userExists._id.toString()})
         }
         else

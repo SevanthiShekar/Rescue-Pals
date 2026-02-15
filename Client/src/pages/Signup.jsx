@@ -6,6 +6,7 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useUser } from "../utils/contexts/userContext"
 import axios from "../utils/axios"
+import { toast } from "react-toastify"
 
 const Signup = () => {
     const [user, setUser] = useState({
@@ -32,13 +33,20 @@ const Signup = () => {
         event.preventDefault();
         // console.log(user);
         try {
-            const response = await axios.post("/register", user)
-            console.log("Response: ",response)
+            const _ = await axios.post("/register", user)
+            //console.log("Response: ",response)
             setLoggedIn(true)
             setUser({username: "", email: "", phone: "", password: ""})
+            toast.success(<div>
+                <div>Registered Successfully!</div>
+                <small>Redirected you to the home page.</small>
+            </div>)
             navigate("/")
         } catch (error) {
             console.log(error)
+            toast.error(
+                error.response?.data?.message || "Sign Up failed"
+            );
         }
     }
 

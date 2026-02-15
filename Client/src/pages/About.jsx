@@ -78,7 +78,7 @@ const About = () => {
                     <div className="join-info">
                         <h1>Want to Join the Pack?</h1>
                         <p>We’re always looking for kind-hearted humans to foster, volunteer, or help behind the scenes.</p>
-                        <PrimaryLink url="support&contact" text="Join Us" color="#49926F"/>
+                        <PrimaryLink url="/support&contact" text="Join Us" color="#49926F"/>
                     </div>
                 </div>   
             </div>

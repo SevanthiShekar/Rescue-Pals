@@ -23,6 +23,11 @@
   cursor: pointer;
 }
 
+.Toastify__toast-container {
+  margin-top: 55px;
+  margin-right: -10px;
+}
+
 @font-face {
   font-family: "Exo 2";
   src: url("/src/assets/Fonts/Exo2-VariableFont_wght.ttf");

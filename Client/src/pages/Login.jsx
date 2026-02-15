@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom"
 import axios from "../utils/axios"
 import { useUser } from "../utils/contexts/userContext"
 import "../styling/login.css"
+import { toast } from "react-toastify"
 
 const Login = () => {
 
@@ -32,12 +33,20 @@ const Login = () => {
         // console.log(user);
         try {
             const response = await axios.post("/login", user)
-            console.log("Response: ",response)
+            //console.log("Response: ",response)
+            //console.log(response.data)
             setLoggedIn(true)
             setUser({username: "", email: ""})
+            toast.success(<div>
+                <div>{response.data.message}!</div>
+                <small>Redirected you to the home page.</small>
+            </div>)
             navigate("/")
         } catch (error) {
             console.log(error)
+            toast.error(
+                error.response?.data?.message || "Login failed"
+            );
         }
     }
 

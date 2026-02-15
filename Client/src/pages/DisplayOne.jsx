@@ -84,7 +84,7 @@ const DisplayOne = () => {
                     </div>
                 </div>
             </div>
-            <p className="story"><HistoryEduIcon fontSize="medium" className="icon"/><span> Story: </span>{data.story}</p>
+            <p className="story"><HistoryEduIcon fontSize="medium" className="icon"/><span> About: </span>{data.story}</p>
             <div className="second-set-info">
                 <div>
                     <p><VaccinesIcon fontSize="small" className="icon"/><span> Vaccinated: </span>{data.vaccination?.vaccinated? "Yes" : "No"}</p>

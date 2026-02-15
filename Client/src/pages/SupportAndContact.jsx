@@ -11,13 +11,14 @@ import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { useUser } from "../utils/contexts/userContext"
 import axios from "../utils/axios";
+import { toast } from "react-toastify"
 
 const SupportAndContact = () => {
     const [contact, setContact] = useState({
         username: "",
         email: "",
         topic: "Adoption Question",
-        message:""
+        message: ""
     })
 
     const {isLoggedIn, user} = useUser()
@@ -25,10 +26,11 @@ const SupportAndContact = () => {
     useEffect(() => {
     if (isLoggedIn && user) {
         // eslint-disable-next-line react-hooks/set-state-in-effect
-        setContact({
+        setContact(prev => ({
+        ...prev, //this is cause the previous method was causing errors for topic: Adoption Question
         username: user.username,
-        email: user.email,
-        });
+        email: user.email
+        }));
     }
     }, [isLoggedIn, user]);
     
@@ -44,11 +46,20 @@ const SupportAndContact = () => {
         event.preventDefault()
         // console.log(contact)
         try {
-            const _ = await axios.post("/contact", contact)
+            const response = await axios.post("/contact", contact)
             // console.log("Response: ",response)
+            isLoggedIn && user?
+            setContact({ username: user.username, email: user.email, topic: "Adoption Question", message: ""}) :
             setContact({username: "", email: "", topic: "Adoption Question", message: ""})
+            toast.success(<div>
+                <div>{response.data.message}!</div>
+                <small>We'll contact you shortly.</small>
+            </div>)
         } catch (error) {
             console.log(error)
+            toast.error(
+                error.response?.data?.message || "Submission failed"
+            );
         }
     }
 

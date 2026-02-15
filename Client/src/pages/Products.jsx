@@ -6,12 +6,14 @@ import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
 import axios from "../utils/axios"
 import "../styling/products.css"
 import { useEffect, useState } from "react"
+import { toast } from "react-toastify"
 
 const Products = () => {
 
     const [merch, setMerch] = useState([])
     const [categoryProd, setCategoryProd] = useState([])
     const [activeCategory, setActiveCategory] = useState("cats");
+    const [subscription, setSubscription] = useState("");
 
     const fetchMerchProducts = async () => {
         try {
@@ -45,10 +47,34 @@ const Products = () => {
         getCategoryProducts(category);
     }
 
+    const handleInputChange = async () => {
+        setSubscription(event.target.value)
+    }
+
+    const handleSubscription = async () => {
+        try {
+            // console.log(subscription)
+            const response = await axios.post(`/subscribe`, {email: subscription})
+            // console.log(response)
+            toast.success(<div>
+                <div>{response.data.message}!</div>
+                <small>Stay tuned for updates.</small>
+            </div>)
+        } catch (error) {
+            console.log(error)
+            toast.info("This email has already subscribed.");
+        }
+    }
+
     const getCategoryProducts = async (category) => {
-        const response = await axios.get(`/products/${category}`)
-        // console.log(response.data.products)
-        setCategoryProd(response.data.products)
+        try {
+            const response = await axios.get(`/products/${category}`)
+            // console.log(response.data.products)
+            setCategoryProd(response.data.products)
+        } catch (error) {
+            console.log(error)
+        }
+        
     }
 
     const prod_cards = categoryProd.map((prod) => {
@@ -102,8 +128,9 @@ const Products = () => {
         <div className="subscribe">
             <SectionHeading title="Stay In The Loop"/>
             <p>Sign up to hear about new merch, limited drops, and Rescue Pals updates.</p>
-            <input type="email" placeholder="Your Mail Address"/>
-            <div className="subscribe-button"><Button title="SUBSCRIBE" color="#D2607C"/></div>
+            <input type="email" placeholder="Your Mail Address" onChange={handleInputChange}
+                name="subscription" value={subscription}/>
+            <div className="subscribe-button" onClick={handleSubscription}><Button title="SUBSCRIBE" color="#D2607C"/></div>
         </div>
     </>)
 }
