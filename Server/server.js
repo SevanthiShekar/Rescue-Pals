@@ -6,6 +6,7 @@ const contactRouter = require("./routers/contact")
 const adoptionRouter = require("./routers/adoption")
 const productRouter = require("./routers/product")
 const subscribeRouter = require("./routers/subscribe")
+const adminRouter = require("./routers/admin")
 const cookieParser = require("cookie-parser");
 const errorMiddleware = require("./middleware/errorHandler")
 
@@ -29,6 +30,7 @@ app.use("/adoption", adoptionRouter)
 app.use("/products", productRouter)
 app.use("/contact", contactRouter)
 app.use("/subscribe", subscribeRouter)
+app.use("/admin", adminRouter)
 
 app.use(errorMiddleware)
 

@@ -10,7 +10,7 @@ const Footer = () => {
         <div className="footer">
             <img src={logo2} alt="Footer Logo" className="footer-logo"/>
             <div>
-                <span style={{color: "#D2607C", fontFamily: "Alegreya Sans", fontSize: "18px"}}>&copy; 2025 Rescue Pals, Inc</span>
+                <span style={{color: "#D2607C", fontFamily: "Alegreya Sans", fontSize: "18px"}}>&copy; 2026 Rescue Pals, Inc</span>
                 <div className="icons">
                     <InstagramIcon style={{marginRight: "5px"}}/>
                     <YouTubeIcon style={{marginRight: "5px"}}/>

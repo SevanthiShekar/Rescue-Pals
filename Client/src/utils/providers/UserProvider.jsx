@@ -6,6 +6,7 @@ export const UserProvider = ({children}) => {
     
     const [isLoggedIn, setIsLoggedIn] = useState(false)
     const [user, setUser] = useState(null)
+    const [loading, setLoading] = useState(true)
 
     const setLoggedIn = (value) => {
         // console.log("Called set Logged In Function")
@@ -13,34 +14,34 @@ export const UserProvider = ({children}) => {
         setIsLoggedIn(value)
     }
 
-    const fetchUserData = async () => {
-        const data = await axios.get("/user")
-        // console.log("User data being set: ",data.data.data)
-        setUser(data.data.data)
-    }
-
     const logoutUser = async () => {
-        const _ = await axios.post("/logout")
+        await axios.post("/logout")
         // console.log(isLoggedIn)
         // console.log(response)
+        setUser(null)
+        setIsLoggedIn(false)
+    }
+
+    const checkAuth = async () => {
+        try {
+            const res = await axios.get("/user")
+            setUser(res.data.data)
+            setIsLoggedIn(true)
+        } catch {
+            setUser(null)
+            setIsLoggedIn(false)
+        } finally {
+            setLoading(false)
+        }
     }
 
     useEffect(() => {
-        // console.log("Use Effect:", isLoggedIn)
-        if(isLoggedIn)
-        {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
-            fetchUserData()
-        }
-        else
-        {
-            logoutUser()
-        }
+        checkAuth()
     }, [isLoggedIn])
 
     return(
         <UserContext.Provider value={{
-            setLoggedIn, user, isLoggedIn
+            setLoggedIn, user, isLoggedIn, setUser, logoutUser, loading
         }}>
             {children}
         </UserContext.Provider>

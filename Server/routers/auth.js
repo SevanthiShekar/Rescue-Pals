@@ -1,7 +1,7 @@
 const express = require("express")
 const authControllers = require("../controllers/auth")
 const validate = require("../middleware/validator")
-const authenticateUser = require("../middleware/authenticateUser")
+const auth = require("../middleware/auth")
 const zodSchemas = require("../validators/auth")
 
 const router = express.Router();
@@ -12,7 +12,7 @@ router.post('/register', validate(zodSchemas.registerSchema), authControllers.re
 
 router.post('/login', validate(zodSchemas.loginSchema), authControllers.login)
 
-router.get('/user', authenticateUser, authControllers.user)
+router.get('/user', auth.authenticateUser, authControllers.user)
 
 router.post('/logout', authControllers.logout)
 

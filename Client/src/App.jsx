@@ -13,6 +13,13 @@ import Error404 from './pages/Error404'
 import Logout from './pages/Logout'
 import DisplayAll from "./pages/DisplayAll"
 import DisplayOne from './pages/DisplayOne'
+import AdminContacts from './pages/AdminContacts'
+import AdminUsers from './pages/AdminUsers'
+import AdminSubscribers from './pages/AdminSubscribers'
+import AdminAdoption from './pages/AdminAdoption'
+import AdminProducts from './pages/AdminProducts'
+import Unauthorized from "./pages/Unauthorized"
+import Admin from './pages/Admin'
 
 function App() {
   return (
@@ -35,6 +42,15 @@ function App() {
           <Route path="/signup" element={<Signup/>}/>
           <Route path="/logout" element={<Logout/>}/>
           <Route path="*" element={<Error404/>}/>
+          <Route path="/unauthorized" element={<Unauthorized/>}/>
+
+          <Route path="/admin" element={<Admin/>}>
+            <Route path="users" element={<AdminUsers/>}/>
+            <Route path="contacts" element={<AdminContacts/>}/>
+            <Route path="adoption" element={<AdminAdoption/>}/>           
+            <Route path="products" element={<AdminProducts/>}/>
+            <Route path="subscribers" element={<AdminSubscribers/>}/>
+          </Route>
         </Routes>
       </main>
 

@@ -3,11 +3,11 @@ import { Navigate } from "react-router-dom";
 import { useUser } from "../utils/contexts/userContext";
 
 const Logout = () => {
-    const {setLoggedIn} = useUser()
+    const {logoutUser} = useUser()
     
     useEffect(() => {
-        setLoggedIn(false);
-    }, [setLoggedIn])
+        logoutUser()
+    }, [])
 
     return <Navigate to="/login"/>
 }

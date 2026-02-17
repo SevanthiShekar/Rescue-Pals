@@ -1,0 +1,45 @@
+import { useEffect, useState } from "react"
+import BadgeIcon from '@mui/icons-material/Badge';
+import MailIcon from '@mui/icons-material/Mail';
+import MessageIcon from '@mui/icons-material/Message';
+import axios from "../utils/axios"
+import "../styling/adminTable.css"
+
+const AdminContacts = () => {
+    const [contacts, setContacts] = useState([])
+
+    const contents = contacts.map((contact) => {
+        return(<tr key={contact._id}>
+            <td>{contact.username}</td>
+            <td>{contact.email}</td>
+            <td>{contact.message}</td>
+        </tr>)
+    })
+    const fetchContacts = async () => {
+        try {
+            const response = await axios.get("/admin/contacts")
+            // console.log(response.data.users)
+            setContacts(response.data.contacts)
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    useEffect(()=> {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        fetchContacts()
+    },[])
+
+    return(<div className="table-wrapper">
+        <table>
+            <tr>
+                <th><div className="th-content"><BadgeIcon/>Username</div></th>
+                <th><div className="th-content"><MailIcon/>Email</div></th>
+                <th><div className="th-content"><MessageIcon/>Message</div></th>
+            </tr>
+            {contents}
+        </table>
+    </div>)
+}
+
+export default AdminContacts 

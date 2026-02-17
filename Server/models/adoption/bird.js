@@ -19,7 +19,7 @@ const birdSchema = new mongoose.Schema({
     },
     location : {
         type: String,
-        retuired: true
+        required: true
     },
     story : {
         type: String,

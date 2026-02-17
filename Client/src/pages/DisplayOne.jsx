@@ -75,7 +75,7 @@ const DisplayOne = () => {
                     <p><BeenhereIcon fontSize="small" className="icon"/><span> {data.breed == undefined ? "Species" : "Breed"}: </span>{data.breed == undefined ? data.species : data.breed}</p>
                     <p><CakeIcon fontSize="small" className="icon"/><span> Age: </span>{data.age}</p>
                     {data.species == undefined && <p><PetsIcon fontSize="small" className="icon"/><span> Sex: </span>{data.sex}</p>}
-                    {data.species == undefined && <p><ScaleIcon fontSize="small" className="icon"/><span> Weight: </span>{data.weight}</p>}
+                    {data.weight != undefined && <p><ScaleIcon fontSize="small" className="icon"/><span> Weight: </span>{data.weight} kg</p>}
                     <p><LocationOnIcon fontSize="small" className="icon"/><span> Location: </span>{data.location}</p>
                     <p><PsychologyIcon fontSize="medium" className="icon"/><span> Personality: </span>{personality.join(", ")}</p>
                     <div className="buttons">

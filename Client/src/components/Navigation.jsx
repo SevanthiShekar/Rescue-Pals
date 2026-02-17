@@ -18,6 +18,7 @@ const Navigation = () => {
     const {isLoggedIn, user} = useUser()
     const [anchorEl, setAnchorEl] = useState(null)
     const isOpen = Boolean(anchorEl)
+    const isAdmin = user?.isAdmin
 
     const toggleMenu = (event) => {
     setAnchorEl(event.currentTarget)
@@ -99,6 +100,7 @@ const Navigation = () => {
                 <Link to="/products" className="nav-item">Products</Link>
                 <Link to="/about" className="nav-item">About</Link>
                 <Link to="/support&contact" className="nav-item">Support&Contact</Link>
+                {isAdmin && <Link to="/admin" className="nav-item">Admin</Link>}
             </div>
             <div className="nav-sec2">
                 {buttons}
