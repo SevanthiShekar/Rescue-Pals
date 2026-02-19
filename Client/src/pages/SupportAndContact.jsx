@@ -106,7 +106,7 @@ const SupportAndContact = () => {
     // Partner Products / Shop
     {
         question: "How can I purchase partner products?",
-        answer: "Visit our shop section, select the items you want, and follow the checkout process. We support multiple payment methods for your convenience."
+        answer: "Visit our products section, select the items you want, and follow the checkout process. We support multiple payment methods for your convenience."
     },
     {
         question: "Do purchases support the rescue?",
@@ -155,7 +155,7 @@ const SupportAndContact = () => {
         <section className="sec-1">
             <div>
                 <SectionHeading title="Send Us a Message"/>
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit} className="contact-form">
                     <label htmlFor="name">Name</label>
                     <input id="name" type="text" placeholder="Full Name" 
                         maxLength={255} minLength={3} required autoComplete="off"
@@ -173,6 +173,7 @@ const SupportAndContact = () => {
                         <option value="Donation Help">Donation Help</option>
                         <option value="Report a Concern">Report a Concern</option>
                         <option value="General Question">General Question</option>
+                        <option value="General Visit">General Visit</option>
                     </select>
 
                     <label htmlFor="message">Message</label>

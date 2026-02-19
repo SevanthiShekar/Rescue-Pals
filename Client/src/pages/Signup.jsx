@@ -2,7 +2,7 @@ import Introduction from "../components/Introduction"
 import signup from "../assets/Images/signup.png"
 import "../styling/signup.css"
 import Button from "../components/Button"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useUser } from "../utils/contexts/userContext"
 import axios from "../utils/axios"
@@ -18,7 +18,7 @@ const Signup = () => {
 
     const navigate = useNavigate()
 
-    const {setLoggedIn} = useUser()
+    const {setLoggedIn, isLoggedIn} = useUser()
 
     const handleInputChange = (event) => {
         let name = event.target.name
@@ -55,6 +55,13 @@ const Signup = () => {
         marginTop: "10px",
         marginLeft: "70px"
     }
+
+    useEffect(()=> {
+            if(isLoggedIn)
+            {
+                navigate("/")
+            }
+        }, [isLoggedIn])
 
     return (<>
         <Introduction heading="Join the Pack!"

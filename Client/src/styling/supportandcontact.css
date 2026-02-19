@@ -1,4 +1,4 @@
-form
+.contact-form
 {
     display: flex;
     flex-direction: column;
@@ -11,21 +11,21 @@ form
     height: fit-content;
     caret-color: #D2607C;
 }
-form p{
+.contact-form p{
     margin-top: 10px;
 }
-label{
+.contact-form label{
     font-family: "Exo 2";
     margin: 10px 0px 5px 0px;
 }
-input{
+.contact-form input{
     font-family: "Alegreya Sans";
     padding: 5px 5px;
     border: 2px solid lightgray;
     border-radius: 5px;
     width: 425px;
 }
-select{
+.contact-form select{
     font-family: "Alegreya Sans";
     padding: 5px 5px;
     border: 2px solid lightgray;
@@ -33,7 +33,7 @@ select{
     width: 150px;
     cursor: pointer;
 }
-textarea{
+.contact-form textarea{
     font-family: "Alegreya Sans";
     padding: 5px 5px;
     border: 2px solid lightgray;
@@ -42,9 +42,9 @@ textarea{
     height: 80px;
     margin-bottom: 12px;
 }
-input:focus,
-textarea:focus,
-select:focus {
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
   border: 2px solid #D2607C;
   outline: none;
 }

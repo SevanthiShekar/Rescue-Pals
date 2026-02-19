@@ -1,0 +1,78 @@
+.application-form{
+    margin: 15px 30px 30px 30px;
+    caret-color: rgb(159, 159, 159);
+    border: 2px solid lightgray;
+    padding: 5px 0px;
+    border-radius: 10px; 
+}
+.application-form fieldset{
+    padding: 10px 20px 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 10px; 
+    border-top: 2px solid lightgray;
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+    /* box-shadow: 2px 2px 5px lightgray; */
+}
+.application-form legend{
+    font-family: "Exo 2";
+    font-size: 18px;
+    font-weight: 500;
+    padding: 0px 5px;
+}
+.application-form label, .application-form p{
+    font-family: "Exo 2";
+    margin-left: 5px;
+}
+.application-form input{
+    font-family: "Alegreya Sans";
+    padding: 5px 10px;
+    border: 2px solid lightgray;
+    border-radius: 5px;
+    margin-left: 5px;
+    margin-top: 5px;
+}
+.application-form .fieldset-1{
+    display: flex;
+    gap: 20px;
+}
+.application-form .fieldset-2 .section-1,
+.application-form .fieldset-2 .section-2{
+    display: flex;
+    gap: 20px;
+    margin-bottom: 10px;
+}
+.application-form .visit-info{
+    margin: 10px 0px 10px 5px;
+}
+.application-form textarea{
+    font-family: "Alegreya Sans";
+    padding: 10px 15px;
+    border: 2px solid lightgray;
+    border-radius: 5px;
+    width: 100%;
+    height: 125px;
+    margin-left: 5px;
+    font-size: 16px;
+}
+.application-form textarea:focus{
+    border-color: rgb(159, 159, 159);
+    outline: none;
+}
+.application-form .button-image{
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-left: 25px;
+    margin-top: -20px;
+}
+.application-form img{
+    display: block;
+    margin: 0 auto;
+}
+.application-form .button-image img{
+    height: 80px;
+    width: 80px;
+    margin-right: 20px;
+}

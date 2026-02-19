@@ -7,7 +7,7 @@ import AdoptionCard from "../components/AdoptionCard"
 const DisplayAll = () => {
 
     const {type} = useParams()
-    console.log(type)
+    // console.log(type)
     const [data, setData] = useState([])
 
     const headings = {

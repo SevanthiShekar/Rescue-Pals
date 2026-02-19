@@ -6,7 +6,8 @@ const getProducts = (category) => {
 
             const products = req.params.id ?
             await Product.find({_id: req.params.id}) :
-            await Product.find({category: category}, {name: 1, price: 1, quantity:1, images: 1})           
+            await Product.find({category: category}, {name: 1, price: 1, quantity:1, images: 1, 
+                                                      rating: 1, numReviews: 1, inStock: 1})           
 
             if(products.length === 0)
             {

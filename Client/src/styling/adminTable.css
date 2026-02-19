@@ -7,7 +7,7 @@
 }
 
 .table-wrapper-1{
-    width: 1020px;
+    width: 1000px;
     overflow-x: scroll;
     margin: 20px 30px 70px 0px;
     height: 430px;
@@ -15,14 +15,15 @@
 }
 
 .table-wrapper-2{
-    width: 100%;
+    width: 1020px;
     overflow-y: scroll;
+    overflow-x: scroll;
     margin: 20px 30px 40px 0px;
     height: 475px;
     box-shadow: 2px 2px 5px lightgray;
 }
 
-.table-wrapper-1::-webkit-scrollbar{
+.table-wrapper-1::-webkit-scrollbar, .table-wrapper-2::-webkit-scrollbar{
     height: 6px;   
 }
 

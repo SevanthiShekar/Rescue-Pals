@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import axios from "../utils/axios"
-import { useParams } from "react-router-dom"
+import { Link, useParams } from "react-router-dom"
 import image from "../assets/Images/adoption/echo.jpeg"
 import "../styling/displayOne.css"
 import Button from "../components/Button"
@@ -22,9 +22,9 @@ import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
 const DisplayOne = () => {
 
     const {type, id} = useParams()
-    console.log(type)
-    console.log(id)
-    const [data, setData] = useState([])
+    // console.log(type)
+    // console.log(id)
+    const [data, setData] = useState({})
 
     /*
         // age:  "4 months"
@@ -80,7 +80,14 @@ const DisplayOne = () => {
                     <p><PsychologyIcon fontSize="medium" className="icon"/><span> Personality: </span>{personality.join(", ")}</p>
                     <div className="buttons">
                         <Button title="ADD TO FAVOURITES" color="#D2607C"/>
-                        <Button title="BOOK A VISIT" color="#49926F"/>
+                        <Link to={`/complete-application`}
+                              state={{
+                                        data,
+                                        from: location.pathname,
+                                        type: type
+                                    }}>
+                            <Button title="BOOK A VISIT" color="#49926F"/>
+                        </Link>
                     </div>
                 </div>
             </div>

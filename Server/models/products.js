@@ -27,6 +27,18 @@ const productSchema = new mongoose.Schema({
     },
     images: {
         type: [String]
+    },
+    rating: {
+        type: Number,
+        default: 0
+    },
+    numReviews: {
+        type: Number,
+        default: 0
+    },
+    inStock: {
+        type: Boolean,
+        default: true
     }
 })
 

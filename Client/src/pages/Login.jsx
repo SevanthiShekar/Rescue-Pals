@@ -1,5 +1,5 @@
 import Introduction from "../components/Introduction"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import login from "../assets/Images/login.png"
 import Button from "../components/Button"
 import { useNavigate } from "react-router-dom"
@@ -17,7 +17,7 @@ const Login = () => {
     
     const navigate = useNavigate()
 
-    const {setLoggedIn} = useUser()
+    const {setLoggedIn, isLoggedIn} = useUser()
 
     const handleInputChange = (event) => {
         let name = event.target.name
@@ -50,6 +50,13 @@ const Login = () => {
         }
     }
 
+    useEffect(()=> {
+        if(isLoggedIn)
+        {
+            navigate("/")
+        }
+    }, [isLoggedIn])
+    
     const styles = {
         width: "300px",
         marginTop: "10px",

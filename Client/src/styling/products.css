@@ -38,14 +38,22 @@
     box-shadow: 2px 2px 5px lightgray;
     border-radius: 10px;
     padding: 8px;
+    color: black;
     position: relative;
+}
+.product-card:hover{
+    cursor: pointer;
+    background-color: rgb(238, 238, 238);
+}
+.productlink {
+    text-decoration: none;
 }
 .product-card img{
     height: 200px;
     width: 235px;
     border-radius: 10px;
 }
-.product-card h1{
+.product-card .title{
     font-family: "Exo 2";
     font-size: 18px;
     margin-left: 10px;
@@ -64,9 +72,16 @@
     grid-template-columns: repeat(4, 275px);
     grid-gap: 15px;
 }
+.rating-review{
+    font-family: "Exo 2";
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 16px;
+}
 .product-card .cart-button{
     position: absolute;
-    top: 265px;
+    top: 295px;
     left: 150px;
 }
 .category-products .category{
@@ -100,7 +115,14 @@
     font-size: 16px;
     padding: 5px 10px;
     caret-color: #D2607C;
+    width: 425px;
+    border-radius: 5px;
+    border: 2px solid lightgray;
     box-shadow: 6px 2px 5px lightgray;
+}
+.subscribe input:focus{
+    border: 2px solid #D2607C;
+    outline: none;
 }
 .subscribe{
     position: relative;

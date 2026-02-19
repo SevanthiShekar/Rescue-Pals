@@ -3,10 +3,13 @@ import merch2 from "../assets/Images/companies/merch2.png"
 import Button from "../components/Button"
 import SectionHeading from "../components/SectionHeading"
 import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
+import StarIcon from '@mui/icons-material/Star';
+import Chip from "@mui/material/Chip";
 import axios from "../utils/axios"
 import "../styling/products.css"
 import { useEffect, useState } from "react"
 import { toast } from "react-toastify"
+import { Link } from "react-router-dom";
 
 const Products = () => {
 
@@ -33,12 +36,22 @@ const Products = () => {
 
     const merch_cards = merch.map((m) => {
         return(
+            <Link to={`/products/merch/${m._id}`} className="productlink">
             <div className="product-card" key={m._id}>
                 <img src={`http://localhost:4040/uploads/products/${m.images[0]}`}></img>
-                <h1>{m.name} | {m.quantity}</h1>
-                <p><CurrencyRupeeIcon fontSize="small"/>{m.price}</p>
-                <div className="cart-button"><Button title="ADD TO CART" color="#49926F"/></div>
+                <h1 className="title">{m.name} | {m.quantity}</h1>
+                <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{m.rating} <small>({m.numReviews} Reviews)</small></h1>
+                <p><CurrencyRupeeIcon fontSize="small"/>{m.price.toLocaleString("en-IN")}</p>
+                {m.inStock ? 
+                <div className="cart-button"><Button title="ADD TO CART" color="#49926F"/></div> : 
+                <Chip
+                    size="large" variant="outlined"
+                    label="Out of Stock"
+                    color="default"
+                    className="cart-button"
+                />}
             </div>
+            </Link>
         )
     })
 
@@ -79,12 +92,22 @@ const Products = () => {
 
     const prod_cards = categoryProd.map((prod) => {
         return(
+            <Link to={`/products/${activeCategory}/${prod._id}`} className="productlink">
             <div className="product-card" key={prod._id}>
                 <img src={`http://localhost:4040/uploads/products/${prod.images[0]}`}></img>
-                <h1>{prod.name} | {prod.quantity}</h1>
-                <p><CurrencyRupeeIcon fontSize="small"/>{prod.price}</p>
-                <div className="cart-button"><Button title="ADD TO CART" color="#49926F"/></div>
+                <h1 className="title">{prod.name} | {prod.quantity}</h1>
+                <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{prod.rating} <small>({prod.numReviews} Reviews)</small></h1>
+                <p><CurrencyRupeeIcon fontSize="small"/>{prod.price.toLocaleString("en-IN")}</p>
+                {prod.inStock ? 
+                <div className="cart-button"><Button title="ADD TO CART" color="#49926F"/></div> : 
+                <Chip
+                    size="large" variant="outlined"
+                    label="Out of Stock"
+                    color="default"
+                    className="cart-button"
+                />}
             </div>
+            </Link>
         )
     })
 
@@ -129,7 +152,7 @@ const Products = () => {
             <SectionHeading title="Stay In The Loop"/>
             <p>Sign up to hear about new merch, limited drops, and Rescue Pals updates.</p>
             <input type="email" placeholder="Your Mail Address" onChange={handleInputChange}
-                name="subscription" value={subscription}/>
+                name="subscription" value={subscription} autoComplete="off"/>
             <div className="subscribe-button" onClick={handleSubscription}><Button title="SUBSCRIBE" color="#D2607C"/></div>
         </div>
     </>)

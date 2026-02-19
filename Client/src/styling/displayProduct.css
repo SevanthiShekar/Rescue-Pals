@@ -1,0 +1,58 @@
+.individual-product{
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin: 30px 60px;
+    gap: 40px;
+}
+.individual-product img{
+    width: 350px;
+    height: 350px;
+    border: 2px solid lightgray;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px lightgray;
+}
+.individual-product .info{
+    margin-right: 50px;
+}
+.individual-product .info h1{
+    font-family: "Exo 2";
+    font-size: 34px;
+    color: #49926F;
+}
+.individual-product .info .label-text{
+    font-family: "Alegreya Sans";
+    font-size: 20px;
+    color: #D2607C;
+    font-weight: 600;
+    display: inline-flex;
+}
+.individual-product .info p{
+    font-family: "Alegreya Sans";
+    font-size: 20px;
+    text-align: justify;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    margin: 10px 0px;
+}
+.individual-product .info .rating-review{
+    font-family: "Exo 2";
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+.individual-product .info .price{
+    font-family: "Exo 2";
+    display: flex;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: limegreen;
+    margin: 20px 0px;
+}
+.individual-product .info .button{
+    margin-top: 30px;
+}

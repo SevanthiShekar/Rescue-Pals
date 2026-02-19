@@ -69,18 +69,24 @@ const Navigation = () => {
                 },
             }}
         >
-            <MenuItem>
-                <ListItemIcon><AccountBoxIcon fontSize="small" /></ListItemIcon>
-                <ListItemText>Profile</ListItemText>
-            </MenuItem>
-            <MenuItem>
-                <ListItemIcon><DescriptionIcon fontSize="small" /></ListItemIcon>
-                <ListItemText>Applications</ListItemText>
-            </MenuItem>
-            <MenuItem>
-                <ListItemIcon><ShoppingCartIcon fontSize="small" /></ListItemIcon>
-                <ListItemText>Cart</ListItemText>
-            </MenuItem>
+            <Link to="/profile" className="user-links">
+                <MenuItem>
+                    <ListItemIcon><AccountBoxIcon fontSize="small" /></ListItemIcon>
+                    <ListItemText>Profile</ListItemText>
+                </MenuItem>
+            </Link>
+            <Link to="/applications" className="user-links">
+                <MenuItem>
+                    <ListItemIcon><DescriptionIcon fontSize="small" /></ListItemIcon>
+                    <ListItemText>Applications</ListItemText>
+                </MenuItem>
+            </Link>
+            <Link to="/cart" className="user-links">
+                <MenuItem>
+                    <ListItemIcon><ShoppingCartIcon fontSize="small" /></ListItemIcon>
+                    <ListItemText>Cart</ListItemText>
+                </MenuItem>
+            </Link>
         </Menu>
     </> :
     <>

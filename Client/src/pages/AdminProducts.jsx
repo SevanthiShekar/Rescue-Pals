@@ -5,6 +5,10 @@ import StoreIcon from '@mui/icons-material/Store';
 import ContentPasteIcon from '@mui/icons-material/ContentPaste';
 import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
 import InventoryIcon from '@mui/icons-material/Inventory';
+import GroupIcon from '@mui/icons-material/Group';
+import StarIcon from '@mui/icons-material/Star';
+import ShoppingCartCheckoutIcon from '@mui/icons-material/ShoppingCartCheckout';
+import Chip from "@mui/material/Chip";
 import axios from "../utils/axios"
 import "../styling/adminTable.css"
 
@@ -20,6 +24,13 @@ const AdminProducts = () => {
             <td>{product.description}</td>
             <td>{product.price}</td>
             <td>{product.quantity}</td>
+            <td>{product.rating}</td>
+            <td>{product.numReviews}</td>
+            <td style={{textAlign: "center"}}><Chip
+                size="small" variant="outlined"
+                label={product.inStock ? "Yes" : "No"}
+                color={product.inStock ? "success" : "default"}
+            /></td>
         </tr>)
     })
     
@@ -47,6 +58,9 @@ const AdminProducts = () => {
                 <th><div className="th-content"><ContentPasteIcon/>Description</div></th>
                 <th><div className="th-content"><CurrencyRupeeIcon/>Price</div></th>
                 <th><div className="th-content"><InventoryIcon/>Quantity</div></th>
+                <th><div className="th-content"><StarIcon/>Rating</div></th>
+                <th><div className="th-content"><GroupIcon/>Review Count</div></th>
+                <th><div className="th-content"><ShoppingCartCheckoutIcon/>In Stock</div></th>
             </tr>
             {contents}
         </table>

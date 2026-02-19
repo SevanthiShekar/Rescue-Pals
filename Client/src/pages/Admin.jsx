@@ -5,6 +5,7 @@ import ContactsIcon from '@mui/icons-material/Contacts';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import Diversity1Icon from '@mui/icons-material/Diversity1';
 import MarkEmailReadIcon from '@mui/icons-material/MarkEmailRead';
+import ContentPasteIcon from '@mui/icons-material/ContentPaste';
 import { useUser } from "../utils/contexts/userContext";
 import { toast } from "react-toastify";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -12,13 +13,19 @@ import { useEffect } from "react"
 
 const Admin = () => {
 
-    const {user} = useUser()
+    const {user, isLoggedIn} = useUser()
     const navigate = useNavigate()
     
     const location = useLocation()
 
     // console.log(user)
     useEffect(() => {
+        // if(!isLoggedIn)
+        // {
+        //     toast.info("Please Login to view this page.")
+        //     navigate("/login")
+        // }
+
         if (user && !user.isAdmin) {
             toast.error("Unauthorized.")
             navigate("/unauthorized")
@@ -28,7 +35,9 @@ const Admin = () => {
             navigate("/admin/users")
             //if the user is going to /admin in thr url, I'm redirecting to /admin/users
         }
-    }, [user, location.pathname])
+
+        
+    }, [user, location.pathname, isLoggedIn])
 
     const styles = {flexDirection: "column", 
                     gap: "30px",
@@ -50,6 +59,7 @@ const Admin = () => {
                 <Link to="/admin/users" className="nav-item"><PersonOutlineIcon/>Users</Link>
                 <Link to="/admin/contacts" className="nav-item"><ContactsIcon/>Contacts</Link>
                 <Link to="/admin/adoption" className="nav-item"><Diversity1Icon/>Adoption</Link>
+                <Link to="/admin/applications" className="nav-item"><ContentPasteIcon/>Applications</Link>
                 <Link to="/admin/products" className="nav-item"><ShoppingBagIcon/>Products</Link>
                 <Link to="/admin/subscribers" className="nav-item"><MarkEmailReadIcon/>Subscribers</Link>
             </nav>
