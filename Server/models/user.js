@@ -22,7 +22,25 @@ const userSchema = new mongoose.Schema({
     isAdmin: {
         type: Boolean,
         default: false
-    }
+    },
+    favourites: [
+        {
+            animalId: {
+                type: mongoose.Schema.Types.ObjectId,
+                required: true
+            },
+            category: {
+                type: String,
+                required: true
+            }
+        }
+    ],
+    cart: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Product"
+        }
+    ]
 })
 
 /*

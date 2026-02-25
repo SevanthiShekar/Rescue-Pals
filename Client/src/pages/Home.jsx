@@ -26,6 +26,7 @@ import test5 from "../assets/Images/testimonial5.jpg"
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
 import { Link } from "react-router-dom"
+import { useRef } from "react"
 
 const Home = () => {
     const info = [{gif: cat, name:"CATS", link: "cats"}, 
@@ -33,6 +34,15 @@ const Home = () => {
                   {gif: bird, name: "BIRDS", link: "birds"},
                   {gif: fish, name:"FISHES", link: "fish"},
                   {gif: rabbit, name:"RABBITS", link: "rabbits"}]
+
+    const petsRef = useRef(null)
+
+    const handleScroll = () => {
+        petsRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+        });
+    };
 
     const cards = info.map( (i) => {
         return(
@@ -96,12 +106,14 @@ const Home = () => {
             <div className="banner-info">
                 <h1>Find your PURRFECT match!</h1>
                 <p>Our PawPals can become your next Pawsible family member. </p>
-                <PrimaryLink text="View Adoptable Pets" color="#D2607C"/>
+                <div onClick={handleScroll}>
+                    <PrimaryLink text="View Adoptable Pets" color="#D2607C"/>
+                </div>
             </div>
             <img src={gif}/>
         </div>
 
-        <div className="pets">
+        <div className="pets" ref={petsRef}>
             <h1>Start Your Adoption Journey</h1>
             <div className="pet-cards">
                 {cards}

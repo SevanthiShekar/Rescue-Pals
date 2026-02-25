@@ -1,0 +1,78 @@
+.cart-item{
+    height: 80px;
+    width: 600px;
+    border: 2px solid lightgray;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px lightgray;
+    display: flex;
+    margin-bottom: 5px;
+}
+.cart-item img{
+    height: 60px;
+    width: 60px;
+    margin: 10px 20px;
+}
+.cart-item .prod-info h1{
+    font-family: "Exo 2";
+    font-size: 18px;
+    margin-top: 10px;
+}
+.cart-item .prod-info p{
+    font-family: "Alegreya Sans";
+    font-size: 16px;
+}
+.cart-item .prod-info-2 h1{
+    font-family: "Exo 2";
+    font-size: 16px;
+    margin-top: 15px;
+    display: flex;
+}
+.cart-item .prod-info-2{
+    margin-left: auto;
+    margin-right: 20px;
+}
+.items-bill {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 30px;
+} 
+.bill{
+    margin-right: 50px;
+}
+.items-bill .items .title, .items-bill .bill .title{
+    font-family: "Exo 2";
+    font-size: 22px;
+    color: #D2607C;
+    margin-bottom: 10px;
+}
+.bill .bill-info h1{
+    font-family: "Alegreya Sans";
+    font-size: 18px;
+    font-weight: 500;
+}
+.bill .bill-info .bill-item{
+    display: flex;
+    justify-content: space-between;
+}
+.bill .bill-item .price{
+    display: flex;
+    align-items: end;
+}
+.bill .bill-info img{
+    height: 50px;
+    width: 80px;
+    display: block;
+    margin: 0 auto 10px auto;
+}
+.bill .bill-info{
+    width: 350px;
+    border: 2px solid lightgray;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px lightgray;
+    padding: 15px 30px;
+}
+.total{
+    border-top: 2px dashed lightgray;
+    margin-top: 5px;
+    padding-top: 5px;
+}

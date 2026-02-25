@@ -59,6 +59,9 @@
     display: block;
     margin-left: 15px;
 }
+.service-animals-section{
+    scroll-margin-top: 80px;
+}
 .ex-heros, .cats, .dogs, .birds, .fish, .rabbits{
     margin: 10px 0px 20px 65px;
     display: grid;

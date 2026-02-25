@@ -26,6 +26,7 @@ import UserApplications from './pages/UserApplications'
 import UserCart from './pages/UserCart'
 import AdminApplications from './pages/AdminApplications'
 import Application from './pages/Application'
+import ScrollToTop from './components/scrollToTop'
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
       </div>
 
       <main className='content'>
+        <ScrollToTop/>
         <Routes>
           <Route path="/" element={<Home/>}/>
           <Route path="/complete-application" element={<Application/>}/>

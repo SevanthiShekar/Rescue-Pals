@@ -24,6 +24,9 @@
     width: 500px;
     height: 225px;
 }
+.pets{
+    scroll-margin-top: 80px;
+}
 .pets h1, .companies h1, .adoption-process h1, .testimnoials h1{
     text-align: center;
     font-family: "Exo 2";

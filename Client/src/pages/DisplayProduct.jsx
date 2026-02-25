@@ -11,6 +11,9 @@ import StoreIcon from '@mui/icons-material/Store';
 import ContentPasteIcon from '@mui/icons-material/ContentPaste';
 import InventoryIcon from '@mui/icons-material/Inventory';
 import "../styling/DisplayProduct.css"
+import { useUser } from "../utils/contexts/userContext"
+import { Link } from "react-router-dom";
+import { toast } from "react-toastify"
 
 const DisplayProduct = () => {
 
@@ -18,6 +21,7 @@ const DisplayProduct = () => {
     // console.log(type)
     // console.log(id)
     const [data, setData] = useState(null)
+    const {user, setUser} = useUser()
 
     /*
     category: "merch"
@@ -43,12 +47,35 @@ const DisplayProduct = () => {
         }
     }
 
+    const addToCart = async (productId) => {
+        try {
+            const response = await axios.post("/cart", {productId})
+            //console.log(response)
+            setUser(prevUser => {
+                //preventing duplicates if user clicks twice continuously
+                //before API call completes
+                if (prevUser.cart.includes(productId)) return prevUser
+
+                return {
+                    ...prevUser,
+                    cart: [...prevUser.cart, productId]
+                }
+            })
+            toast.success(response.data.message)
+        } catch (error) {
+            console.log(error)
+            toast.error(
+                error.response?.data?.message || "Could not add to cart"
+            );
+        }
+    }
+
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         fetchIndividualData()
     }, [])
 
-    console.log(data)
+    // console.log(data)
 
     if (!data) return <p>Loading...</p>
 
@@ -66,7 +93,12 @@ const DisplayProduct = () => {
                 <p><span className="label-text"><ContentPasteIcon/>Description: </span>{data.description}</p>
                 <p><span className="label-text"><InventoryIcon/>Quantity: </span>{data.quantity}</p>
                 {data.inStock ? 
-                <div className="button"><Button title="ADD TO CART" color="#49926F"/></div> : 
+                <div className="button">
+                    {user?.cart?.includes(data._id) ? 
+                    <Link to="/cart"><Button title="GO TO CART" color="#49926F"/></Link> :
+                    <div onClick={() => addToCart(data._id)}><Button title="ADD TO CART" color="#49926F"/></div>}
+                </div>
+                : 
                 <div className="button"><Chip
                     size="large" variant="outlined"
                     label="Out of Stock"

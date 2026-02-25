@@ -1,0 +1,79 @@
+.profile-form label{
+    font-family: "Exo 2";
+}
+.profile-form input{
+    font-family: "Alegreya Sans";
+    padding: 5px 10px;
+    border: 2px solid lightgray;
+    border-radius: 5px;
+    margin-top: 5px;
+}
+.profile-form input:focus
+{
+  border: 2px solid #D2607C;
+  outline: none;
+}
+.profile-form{
+    display: flex;
+    gap: 20px;
+    border: 2px solid lightgray;
+    border-radius: 5px;
+    padding: 10px 15px 15px 15px;
+    margin-left: 65px;
+    margin-right: 20px;
+    caret-color: #D2607C;
+}
+.profile-buttons{
+    margin-left: auto;
+}
+.profile-details, .profile-favourites{
+    margin-top: -10px;
+}
+
+.fav-item{
+    height: 100px;
+    border: 2px solid lightgray;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px lightgray;
+    display: flex;
+    margin-bottom: 5px;
+}
+.fav-item img{
+    height: 70px;
+    width: 80px;
+    margin: 10px;
+    border-radius: 5px;
+}
+.fav-item .animal-info h1{
+    font-family: "Exo 2";
+    font-size: 18px;
+    margin-top: 10px;
+}
+.fav-item .animal-info p, .animal-info-2 p{
+    font-family: "Alegreya Sans";
+    font-size: 16px;
+    margin-top: 5px;
+}
+.fav-item .animal-info-2 h1{
+    font-family: "Exo 2";
+    font-size: 16px;
+    margin-top: 15px;
+    display: flex;
+}
+.fav-item .animal-info-2{
+    margin-left: auto;
+    margin-right: 15px;
+    margin-top: 5px;
+    font-weight: bold;
+}
+.fav-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 375px);
+    grid-gap: 15px;
+    margin-left: 65px;
+    margin-bottom: 40px;
+}
+.fav-links {
+    text-decoration: none;
+    color: black
+}

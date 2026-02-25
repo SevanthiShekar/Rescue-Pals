@@ -7,9 +7,10 @@ import StarIcon from '@mui/icons-material/Star';
 import Chip from "@mui/material/Chip";
 import axios from "../utils/axios"
 import "../styling/products.css"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { toast } from "react-toastify"
 import { Link } from "react-router-dom";
+import { useUser } from "../utils/contexts/userContext"
 
 const Products = () => {
 
@@ -17,6 +18,16 @@ const Products = () => {
     const [categoryProd, setCategoryProd] = useState([])
     const [activeCategory, setActiveCategory] = useState("cats");
     const [subscription, setSubscription] = useState("");
+    const {user, setUser} = useUser()
+
+    const prodsRef = useRef(null)
+
+    const handleScroll = () => {
+        prodsRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+        });
+    };
 
     const fetchMerchProducts = async () => {
         try {
@@ -43,7 +54,11 @@ const Products = () => {
                 <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{m.rating} <small>({m.numReviews} Reviews)</small></h1>
                 <p><CurrencyRupeeIcon fontSize="small"/>{m.price.toLocaleString("en-IN")}</p>
                 {m.inStock ? 
-                <div className="cart-button"><Button title="ADD TO CART" color="#49926F"/></div> : 
+                <div className="cart-button">
+                    {user?.cart?.includes(m._id) ? 
+                    <Link to="/cart"><Button title="GO TO CART" color="#49926F"/></Link> :
+                    <div  onClick={() => addToCart(m._id)}><Button title="ADD TO CART" color="#49926F"/></div>}
+                </div> : 
                 <Chip
                     size="large" variant="outlined"
                     label="Out of Stock"
@@ -54,30 +69,6 @@ const Products = () => {
             </Link>
         )
     })
-
-    const handleCategoryClick = (category) => {
-        setActiveCategory(category);
-        getCategoryProducts(category);
-    }
-
-    const handleInputChange = async () => {
-        setSubscription(event.target.value)
-    }
-
-    const handleSubscription = async () => {
-        try {
-            // console.log(subscription)
-            const response = await axios.post(`/subscribe`, {email: subscription})
-            // console.log(response)
-            toast.success(<div>
-                <div>{response.data.message}!</div>
-                <small>Stay tuned for updates.</small>
-            </div>)
-        } catch (error) {
-            console.log(error)
-            toast.info("This email has already subscribed.");
-        }
-    }
 
     const getCategoryProducts = async (category) => {
         try {
@@ -99,7 +90,11 @@ const Products = () => {
                 <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{prod.rating} <small>({prod.numReviews} Reviews)</small></h1>
                 <p><CurrencyRupeeIcon fontSize="small"/>{prod.price.toLocaleString("en-IN")}</p>
                 {prod.inStock ? 
-                <div className="cart-button"><Button title="ADD TO CART" color="#49926F"/></div> : 
+                <div className="cart-button">
+                    {user?.cart?.includes(prod._id) ? 
+                    <Link to="/cart"><Button title="GO TO CART" color="#49926F"/></Link> :
+                    <div  onClick={() => addToCart(prod._id)}><Button title="ADD TO CART" color="#49926F"/></div>}
+                </div> : 
                 <Chip
                     size="large" variant="outlined"
                     label="Out of Stock"
@@ -110,6 +105,53 @@ const Products = () => {
             </Link>
         )
     })
+
+    const handleCategoryClick = (category) => {
+        setActiveCategory(category);
+        getCategoryProducts(category);
+    }
+
+    const handleInputChange = async () => {
+        setSubscription(event.target.value)
+    }
+    
+    const handleSubscription = async () => {
+        try {
+            // console.log(subscription)
+            const response = await axios.post(`/subscribe`, {email: subscription})
+            // console.log(response)
+            toast.success(<div>
+                <div>{response.data.message}!</div>
+                <small>Stay tuned for updates.</small>
+            </div>)
+        } catch (error) {
+            console.log(error)
+            toast.info("This email has already subscribed.");
+        }
+    }
+
+    const addToCart = async (productId) => {
+        try {
+            const response = await axios.post("/cart", {productId})
+            //console.log(response)
+            setUser(prevUser => {
+                //preventing duplicates if user clicks twice continuously
+                //before API call completes
+                if (prevUser.cart.includes(productId)) return prevUser
+
+                return {
+                    ...prevUser,
+                    cart: [...prevUser.cart, productId]
+                }
+            })
+            toast.success(response.data.message)
+        } catch (error) {
+            console.log(error)
+            toast.error(
+                error.response?.data?.message || "Could not add to cart"
+            );
+        }
+    }
 
     useEffect(()=> {
         // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -124,11 +166,11 @@ const Products = () => {
                 <h1>SHOP WITH HEART</h1>
                 <p>Every purchase helps us rescue and rehome pets in need. <br></br>
                    Look good, do good.</p>
-                <Button title="SHOP NOW!" color="#D2607C"/>
+                <div onClick={handleScroll}><Button title="SHOP NOW!" color="#D2607C"/></div>
             </div>
             <img src={merch2} alt="People Wearing Merch"></img>
         </div>
-        <div className="featured-products">
+        <div className="featured-products" ref={prodsRef}>
             <SectionHeading title="Featured Products"/>
             <div className="featured-grid">
                 {merch_cards}

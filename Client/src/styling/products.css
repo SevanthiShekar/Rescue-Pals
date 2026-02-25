@@ -66,6 +66,9 @@
     align-items: end;
     margin: 5px 8px;
 }
+.featured-products{
+    scroll-margin-top: 65px;
+}
 .featured-grid, .category-grid{
     margin: 10px 0px 20px 65px;
     display: grid;
@@ -82,7 +85,7 @@
 .product-card .cart-button{
     position: absolute;
     top: 295px;
-    left: 150px;
+    right: 15px;
 }
 .category-products .category{
     font-family: "Exo 2";

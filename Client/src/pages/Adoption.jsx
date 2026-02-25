@@ -2,10 +2,11 @@ import banner from "../assets/Images/adoption/banner.jpg"
 import "../styling/adoption.css"
 import Button from "../components/Button"
 import SectionHeading from "../components/SectionHeading"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import axios from "../utils/axios"
 import AdoptionCard from "../components/AdoptionCard"
 import { Link } from "react-router-dom"
+import CircularProgress from '@mui/material/CircularProgress';
 
 const Adoption = () => {
 
@@ -15,9 +16,20 @@ const Adoption = () => {
     const [birds, setBirds] = useState([])
     const [rabbits, setRabbits] = useState([])
     const [fish, setFish] = useState([])
+    const [loading, setLoading] = useState(false)
+
+    const petsRef = useRef(null)
+
+    const handleScroll = () => {
+        petsRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+        });
+    };
 
     const fetchAnimalData = async () => {
         try {
+            setLoading(true)
             const response1 = await axios.get("/adoption/heros?limit=4")
             const response2 = await axios.get("/adoption/dogs?limit=4")
             const response3 = await axios.get("/adoption/cats?limit=4")
@@ -39,6 +51,7 @@ const Adoption = () => {
         } catch (error) {
             console.log(error)
         }
+        finally { setLoading(false) }
     }
 
     useEffect(() => {
@@ -53,7 +66,7 @@ const Adoption = () => {
             <h1>ADOPT A HERO</h1>
             <p>Our retired service animals are ready for their next mission, being your loyal companion. 
                 Start their next chapter with love.</p>
-            <div className="button"><Button title="VIEW ADOPTABLE HEROS" color="#D2607C"/></div>
+            <div className="button" onClick={handleScroll}><Button title="VIEW ADOPTABLE HEROS" color="#D2607C"/></div>
         </div>
 
         <div className="adoption-text">
@@ -87,52 +100,100 @@ const Adoption = () => {
             </ul>
         </div>
 
-        <div className="service-animals-section">
+        <div className="service-animals-section" ref={petsRef}>
             <SectionHeading title="Ex - Service Dogs and Cats"/>
-            <div className="ex-heros">
-                {heros.slice(0,4).map((hero) => <AdoptionCard details={hero} type="heros" key={hero._id?.toString()}/>)}
+            { loading ? 
+            <div className="loading-text">
+                <CircularProgress size="30px" color="success"/>
+                <p>Loading Heros...</p>
+            </div> : 
+            <div>
+                <div className="ex-heros">
+                    {heros.slice(0,4).map((hero) => <AdoptionCard details={hero} type="heros" key={hero._id?.toString()}/>)}
+                </div>
+                <Link className="all-button" to="/adoption/heros"><Button title="VIEW ALL HEROS" color="#49926F"/></Link>
             </div>
-            <Link className="all-button" to="/adoption/heros"><Button title="VIEW ALL HEROS" color="#49926F"/></Link>
+            }
         </div>
 
         <div className="cats-section">
             <SectionHeading title="Cats"/>
-            <div className="cats">
-                {cats.slice(0,4).map((cat) => <AdoptionCard details={cat} type="cats" key={cat._id?.toString()}/>)}
+            { loading ? 
+            <div className="loading-text">
+                <CircularProgress size="30px" color="success"/>
+                <p>Loading Cats...</p>
+            </div> : 
+            <div>
+                <div className="cats">
+                    {cats.slice(0,4).map((cat) => <AdoptionCard details={cat} type="cats" key={cat._id?.toString()}/>)}
+                </div>
+                <Link className="all-button" to="/adoption/cats"><Button title="VIEW ALL CATS" color="#49926F"/></Link>
             </div>
-            <Link className="all-button" to="/adoption/cats"><Button title="VIEW ALL CATS" color="#49926F"/></Link>
+            }
         </div>
 
         <div className="dogs-section">
             <SectionHeading title="Dogs"/>
-            <div className="dogs">
-                {dogs.slice(0,4).map((dog) => <AdoptionCard details={dog} type="dogs" key={dog._id?.toString()}/>)}
+            { loading ? 
+            <div className="loading-text">
+                <CircularProgress size="30px" color="success"/>
+                <p>Loading Dogs...</p>
+            </div> : 
+            <div>
+                <div className="dogs">
+                    {dogs.slice(0,4).map((dog) => <AdoptionCard details={dog} type="dogs" key={dog._id?.toString()}/>)}
+                </div>
+                <Link className="all-button" to="/adoption/dogs"><Button title="VIEW ALL DOGS" color="#49926F"/></Link>
             </div>
-            <Link className="all-button" to="/adoption/dogs"><Button title="VIEW ALL DOGS" color="#49926F"/></Link>
+            }
         </div>
 
         <div className="rabbits-section">
             <SectionHeading title="Rabbits"/>
-            <div className="rabbits">
-                {rabbits.slice(0,4).map((rabbit) => <AdoptionCard details={rabbit} type="rabbits" key={rabbit._id?.toString()}/>)}
+            { loading ? 
+            <div className="loading-text">
+                <CircularProgress size="30px" color="success"/>
+                <p>Loading Rabbits...</p>
+            </div> : 
+            <div>
+                <div className="rabbits">
+                    {rabbits.slice(0,4).map((rabbit) => <AdoptionCard details={rabbit} type="rabbits" key={rabbit._id?.toString()}/>)}
+                </div>
+                <Link className="all-button" to="/adoption/rabbits"><Button title="VIEW ALL RABBITS" color="#49926F"/></Link>
             </div>
-            <Link className="all-button" to="/adoption/rabbits"><Button title="VIEW ALL RABBITS" color="#49926F"/></Link>
+            }
         </div>
 
         <div className="birds-section">
             <SectionHeading title="Birds"/>
-            <div className="birds">
-                {birds.slice(0,4).map((bird) => <AdoptionCard details={bird} type="birds" key={bird._id?.toString()}/>)}
+            { loading ? 
+            <div className="loading-text">
+                <CircularProgress size="30px" color="success"/>
+                <p>Loading Birds...</p>
+            </div> :
+            <div>
+                <div className="birds">
+                    {birds.slice(0,4).map((bird) => <AdoptionCard details={bird} type="birds" key={bird._id?.toString()}/>)}
+                </div>
+                <Link className="all-button" to="/adoption/birds"><Button title="VIEW ALL BIRDS" color="#49926F"/></Link>
             </div>
-            <Link className="all-button" to="/adoption/birds"><Button title="VIEW ALL BIRDS" color="#49926F"/></Link>
+            }
         </div>
 
         <div className="fish-section">
             <SectionHeading title="Fish"/>
-            <div className="fish">
-                {fish.slice(0,4).map((f) => <AdoptionCard details={f} type="fish" key={f._id?.toString()}/>)}
+            { loading ? 
+            <div className="loading-text">
+                <CircularProgress size="30px" color="success"/>
+                <p>Loading Fish...</p>
+            </div> :
+            <div>
+                <div className="fish">
+                    {fish.slice(0,4).map((f) => <AdoptionCard details={f} type="fish" key={f._id?.toString()}/>)}
+                </div>
+                <Link className="all-button" to="/adoption/fish"><Button title="VIEW ALL FISH" color="#49926F"/></Link>
             </div>
-            <Link className="all-button" to="/adoption/fish"><Button title="VIEW ALL FISH" color="#49926F"/></Link>
+            }
         </div>
     </>)
 }

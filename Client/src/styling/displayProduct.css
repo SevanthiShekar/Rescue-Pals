@@ -34,7 +34,7 @@
     display: flex;
     align-items: flex-start;
     gap: 5px;
-    margin: 10px 0px;
+    margin: 5px 0px;
 }
 .individual-product .info .rating-review{
     font-family: "Exo 2";

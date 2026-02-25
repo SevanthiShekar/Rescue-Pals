@@ -4,6 +4,12 @@
     gap: 30px;
     margin: 20px 80px 20px 60px;
     line-height: 1.75em;
+    position: relative;
+}
+.heart-icon{
+    position: absolute;
+    top: 10px;
+    left: 465px;
 }
 .first-set-info .buttons{
     display: flex;
@@ -54,4 +60,10 @@
     text-align: justify;
     display: flex;
     align-items: start;
+}
+.loading-text {
+    color: #49926F;
+    text-align: center;
+    font-family: "Alegreya Sans";
+    font-size: 17px;
 }

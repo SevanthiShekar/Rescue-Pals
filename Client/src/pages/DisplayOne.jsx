@@ -18,6 +18,9 @@ import AccessibleIcon from '@mui/icons-material/Accessible';
 import StickyNote2Icon from '@mui/icons-material/StickyNote2';
 import CakeIcon from '@mui/icons-material/Cake';
 import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
+import { useUser } from "../utils/contexts/userContext"
+import { toast } from "react-toastify"
+import FavoriteIcon from '@mui/icons-material/Favorite';
 
 const DisplayOne = () => {
 
@@ -25,6 +28,8 @@ const DisplayOne = () => {
     // console.log(type)
     // console.log(id)
     const [data, setData] = useState({})
+    const { user, setUser } = useUser()
+    console.log(user)
 
     /*
         // age:  "4 months"
@@ -61,6 +66,43 @@ const DisplayOne = () => {
 
     // personality.foreach((p) => p(0).toUpperCase()+p.slice)
     
+    const category = type == "fish" ? 
+                     type[0].toUpperCase() + type.slice(1) :
+                     type[0].toUpperCase() + type.slice(1, -1)
+
+    // console.log(category)
+    const addToFav = async () => {
+        try {
+            const response = await axios.post("/favourites",
+                                              { animalId: id.toString(), 
+                                                category: category
+                                              })
+            //console.log(response)
+            setUser(prevUser => {
+
+                const alreadyExists = prevUser.favourites.some(
+                    fav => fav.animalId.toString() === id.toString()
+                )
+
+                if (alreadyExists) return prevUser
+
+                return {
+                    ...prevUser,
+                    favourites: [
+                        ...prevUser.favourites,
+                        { animalId: id, category }
+                    ]
+                }
+            })
+            toast.success(response.data.message)
+        } catch (error) {
+            console.log(error)
+            toast.error(
+                error.response?.data?.message || "Could not add to favourites"
+            );
+        }
+    }
+
     useEffect(() => {
         // eslint-disable-next-line react-hooks/set-state-in-effect
         fetchIndividualData()
@@ -69,6 +111,7 @@ const DisplayOne = () => {
     return(<>
         <div className="animal-data">
             <div className="first-set-info">
+                {user?.favourites?.some(fav => fav.animalId.toString() === id.toString()) && <FavoriteIcon color="error" fontSize="large" className="heart-icon"/>}
                 <img src={image}></img>
                 <div>
                     <h1>{data.name}</h1>
@@ -79,7 +122,14 @@ const DisplayOne = () => {
                     <p><LocationOnIcon fontSize="small" className="icon"/><span> Location: </span>{data.location}</p>
                     <p><PsychologyIcon fontSize="medium" className="icon"/><span> Personality: </span>{personality.join(", ")}</p>
                     <div className="buttons">
-                        <Button title="ADD TO FAVOURITES" color="#D2607C"/>
+                        {user?.favourites?.some(fav => fav.animalId.toString() === id.toString()) ?
+                        <Link to="/profile">
+                            <Button title="GO TO FAVOURITES" color="#D2607C"/>
+                        </Link> :
+                        <div onClick={addToFav}>
+                            <Button title="ADD TO FAVOURITES" color="#D2607C"/>
+                        </div>
+                        }
                         <Link to={`/complete-application`}
                               state={{
                                         data,
