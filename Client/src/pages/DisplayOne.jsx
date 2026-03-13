@@ -29,7 +29,7 @@ const DisplayOne = () => {
     // console.log(id)
     const [data, setData] = useState({})
     const { user, setUser } = useUser()
-    console.log(user)
+    // console.log(user)
 
     /*
         // age:  "4 months"

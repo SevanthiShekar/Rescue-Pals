@@ -17,7 +17,7 @@ const Login = () => {
     
     const navigate = useNavigate()
 
-    const {setLoggedIn, isLoggedIn} = useUser()
+    const {setLoggedIn, isLoggedIn, checkAuth} = useUser()
 
     const handleInputChange = (event) => {
         let name = event.target.name
@@ -36,6 +36,7 @@ const Login = () => {
             //console.log("Response: ",response)
             //console.log(response.data)
             setLoggedIn(true)
+            await checkAuth()
             setUser({username: "", email: ""})
             toast.success(<div>
                 <div>{response.data.message}!</div>

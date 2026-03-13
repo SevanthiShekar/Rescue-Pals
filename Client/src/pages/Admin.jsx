@@ -10,6 +10,7 @@ import { useUser } from "../utils/contexts/userContext";
 import { toast } from "react-toastify";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect } from "react"
+import CircularProgress from '@mui/material/CircularProgress';
 
 const Admin = () => {
 
@@ -20,11 +21,11 @@ const Admin = () => {
 
     // console.log(user)
     useEffect(() => {
-        // if(!isLoggedIn)
-        // {
-        //     toast.info("Please Login to view this page.")
-        //     navigate("/login")
-        // }
+        if(!isLoggedIn)
+        {
+            toast.info("Please Login to view this page.")
+            navigate("/login")
+        }
 
         if (user && !user.isAdmin) {
             toast.error("Unauthorized.")
