@@ -9,6 +9,7 @@ import GroupIcon from '@mui/icons-material/Group';
 import StarIcon from '@mui/icons-material/Star';
 import ShoppingCartCheckoutIcon from '@mui/icons-material/ShoppingCartCheckout';
 import Chip from "@mui/material/Chip";
+import DrawIcon from '@mui/icons-material/Draw';
 import axios from "../utils/axios"
 import "../styling/adminTable.css"
 
@@ -61,6 +62,7 @@ const AdminProducts = () => {
                 <th><div className="th-content"><StarIcon/>Rating</div></th>
                 <th><div className="th-content"><GroupIcon/>Review Count</div></th>
                 <th><div className="th-content"><ShoppingCartCheckoutIcon/>In Stock</div></th>
+                <th><div className="th-content"><DrawIcon/>Actions</div></th>
             </tr>
             {contents}
         </table>

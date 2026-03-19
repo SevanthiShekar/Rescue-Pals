@@ -13,6 +13,7 @@ import "../styling/profilePage.css"
 import axios from "../utils/axios"
 import image from "../assets/Images/adoption/echo.jpeg"
 import Chip from "@mui/material/Chip";
+import CustomTooltip from "../components/CustomTooltip"
 
 const UserProfile = () => {
     const { isLoggedIn, user, setUser } = useUser()
@@ -33,42 +34,6 @@ const UserProfile = () => {
         fetchFavourites()
 
     }, [isLoggedIn])
-
-    const tooltip = (title, element) => {
-        return (
-            <Tooltip
-                title={title}
-                arrow
-                placement="top"
-                slotProps={{
-                    tooltip: {
-                        sx: {
-                            bgcolor: "#fff",
-                            color: "#000",
-                            border: "1px solid #d1d5db",
-                            fontSize: "12px",
-                            lineHeight: 1.6,
-                            padding: "5px 10px",
-                            borderRadius: "10px",
-                            maxWidth: 300,
-                            boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-                            whiteSpace: "pre-line"
-                        }
-                    },
-                    arrow: {
-                        sx: {
-                            color: "#fff",
-                            "&::before": {
-                                border: "1px solid #d1d5db"
-                            }
-                        }
-                    }
-                }}
-            >
-                {element}
-            </Tooltip>
-        )
-    }
 
     const handleSave = async () => {
         try {
@@ -165,7 +130,9 @@ const UserProfile = () => {
                         </div>
                     </Link>
                     <div className="animal-info-2">
-                        {tooltip("Remove from favourites", <CloseIcon onClick={() => handleRemove(fav.animalId)} fontSize="small"/>)}
+                        <CustomTooltip title="Remove from favourites">
+                            <CloseIcon onClick={() => handleRemove(fav.animalId)} fontSize="small"/>
+                        </CustomTooltip>
                     </div>
                 </div>
             </>
@@ -174,11 +141,17 @@ const UserProfile = () => {
 
     const buttons = editing ?
         <div className="profile-buttons">
-            {tooltip("Save Changes", <CheckCircleOutlineIcon onClick={handleSave} color="success" />)}
-            {tooltip("Cancel Changes", <CancelIcon onClick={handleCancel} color="error" />)}
+            <CustomTooltip title="Save Changes">
+                <CheckCircleOutlineIcon onClick={handleSave} color="success" />
+            </CustomTooltip>
+            <CustomTooltip title="Cancel Changes">
+                <CancelIcon onClick={handleCancel} color="error" />
+            </CustomTooltip>
         </div> :
         <div className="profile-buttons">
-            {tooltip("Edit Details", <EditSquareIcon onClick={() => setEditing(true)} color="info" />)}
+            <CustomTooltip title="Edit Details">
+                <EditSquareIcon onClick={() => setEditing(true)} color="info" />
+            </CustomTooltip>
         </div>
 
     return (<>

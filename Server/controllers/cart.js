@@ -11,7 +11,7 @@ const getCart = async (req, res, next) => {
             throw error
         }
 
-        const formattedCart = userCart.cart.map(item => ({
+        const formattedCart = userCart?.cart?.map(item => ({
             ...item.productId._doc,
             count: item.count
         }));

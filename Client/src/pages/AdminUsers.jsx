@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import BadgeIcon from '@mui/icons-material/Badge';
 import MailIcon from '@mui/icons-material/Mail';
 import LocalPhoneIcon from '@mui/icons-material/LocalPhone';
+import DrawIcon from '@mui/icons-material/Draw';
 import axios from "../utils/axios"
 import "../styling/adminTable.css"
 
@@ -37,6 +38,7 @@ const AdminUsers = () => {
                 <th><div className="th-content"><BadgeIcon/>Username</div></th>
                 <th><div className="th-content"><MailIcon/>Email</div></th>
                 <th><div className="th-content"><LocalPhoneIcon/>Phone</div></th>
+                <th><div className="th-content"><DrawIcon/>Actions</div></th>
             </tr>
             {contents}
         </table>

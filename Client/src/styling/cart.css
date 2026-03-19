@@ -5,7 +5,11 @@
     border-radius: 10px;
     box-shadow: 2px 2px 5px lightgray;
     display: flex;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
+}
+.cart-item:hover{
+    background-color: rgb(223, 222, 222);
+    cursor: pointer;
 }
 .cart-item img{
     height: 65px;

@@ -126,4 +126,41 @@ const getAnimals = (type) => {
     }
 }
 
-module.exports = { getUsers, getContacts, getSubscribers, getProducts, getAnimals}
+const deleteSubscriber = async (req, res, next) => {
+    try {
+        const result = await Subscriber.deleteOne({ email: req.body.email });
+
+        if (result.deletedCount === 0) {
+            const error = new Error("Subscriber not found");
+            error.statusCode = 404;
+            throw error;
+        }
+
+        res.status(200).json({ message: "Unsubscribed successfully" });
+
+    } catch (error) {
+        console.log(error);
+        next(error);
+    }
+};
+
+const deleteContact = async (req, res, next) => {
+    try {
+        const result = await Contact.deleteOne({ _id: req.body.id });
+
+        if (result.deletedCount === 0) {
+            const error = new Error("Contact not found");
+            error.statusCode = 404;
+            throw error;
+        }
+
+        res.status(200).json({ message: "Contact deleted successfully" });
+
+    } catch (error) {
+        console.log(error);
+        next(error);
+    }
+};
+module.exports = { getUsers, getContacts, getSubscribers, getProducts, getAnimals,
+                   deleteSubscriber, deleteContact
+}

@@ -13,47 +13,12 @@ import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
 import Button from "../components/Button"
 import Badge from '@mui/material/Badge';
 import image from "../assets/Images/emptycart.png"
+import CustomTooltip from "../components/CustomTooltip"
 
 const UserCart = () => {
     const {isLoggedIn, user, setUser} = useUser()
     const navigate = useNavigate()
     const [userCart, setUserCart] = useState([])
-
-    const tooltip = (title, element) => {
-        return (
-            <Tooltip
-                title={title}
-                arrow
-                placement="top"
-                slotProps={{
-                    tooltip: {
-                        sx: {
-                            bgcolor: "#fff",
-                            color: "#000",
-                            border: "1px solid #d1d5db",
-                            fontSize: "12px",
-                            lineHeight: 1.6,
-                            padding: "5px 10px",
-                            borderRadius: "10px",
-                            maxWidth: 300,
-                            boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-                            whiteSpace: "pre-line"
-                        }
-                    },
-                    arrow: {
-                        sx: {
-                            color: "#fff",
-                            "&::before": {
-                                border: "1px solid #d1d5db"
-                            }
-                        }
-                    }
-                }}
-            >
-                {element}
-            </Tooltip>
-        )
-    }
 
     const fetchCart = async () => {
         try {
@@ -97,7 +62,9 @@ const UserCart = () => {
                 </div>
             </Link>
             <div className="prod-info-2">
-                {tooltip("Remove from cart", <CloseIcon onClick={() => handleRemove(item._id)} fontSize="small"/>)}
+                <CustomTooltip title="Remove from cart">
+                    <CloseIcon onClick={() => handleRemove(item._id)} fontSize="small"/>
+                </CustomTooltip>
             </div>
         </div>
     )})

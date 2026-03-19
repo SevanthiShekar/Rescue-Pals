@@ -14,46 +14,12 @@ import "../styling/adminTable.css"
 import Chip from "@mui/material/Chip";
 import { LocalOffer, AccessTime, Pets, Wc, LocationOn, Category} from "@mui/icons-material";
 import { toast } from "react-toastify";
+import CustomTooltip from "../components/CustomTooltip";
 
 const AdminApplications = () => {
     const [applications, setApplications] = useState([])
 
     const color = { "approved": "success", "rejected": "error", "pending": "default"}
-
-    const tooltip = (title, element) => {
-        return(
-        <Tooltip
-                title={title}
-                arrow
-                slotProps={{
-                    tooltip: {
-                    sx: {
-                        bgcolor: "#fff",
-                        color: "#000",
-                        border: "1px solid #d1d5db",
-                        fontSize: "13px",
-                        lineHeight: 1.6,
-                        padding: "10px 14px",
-                        borderRadius: "10px",
-                        maxWidth: 300,
-                        boxShadow: "0 4px 12px rgba(0,0,0,0.08)",
-                        whiteSpace: "pre-line"
-                    }
-                    },
-                    arrow: {
-                    sx: {
-                        color: "#fff",
-                        "&::before": {
-                        border: "1px solid #d1d5db"
-                        }
-                    }
-                    }
-                }}
-            >
-                {element}   
-            </Tooltip>
-        )
-    }
 
     const contents = applications.map((application) => {
         return(<tr key={application._id}>
@@ -67,7 +33,9 @@ const AdminApplications = () => {
             <td>{application.sex}</td>
             <td>{application.location}</td>
             <td>
-                {tooltip( `${application.message}`, <span className="truncate">{application.message}</span>)}
+                <CustomTooltip title={`${application.message}`}>
+                    <span className="truncate">{application.message}</span>
+                </CustomTooltip>
             </td>
             <td style={{textAlign: "center"}}>
             <Chip
@@ -86,8 +54,12 @@ const AdminApplications = () => {
             <td style={{textAlign: "center"}}>
                 {application.status == "pending" ?
                 <div style={{display: "flex", gap: "10px", justifyContent: "center"}}>
-                    {tooltip("Approve Application", <CheckCircleIcon color="success" onClick={() => handleAction("approved", application._id)}/>)}
-                    {tooltip("Reject Application", <CancelIcon color="error" onClick={() => handleAction("rejected", application._id)}/>)}  
+                    <CustomTooltip title="Approve Application">
+                        <CheckCircleIcon color="success" onClick={() => handleAction("approved", application._id)}/>
+                    </CustomTooltip>
+                    <CustomTooltip title="Reject Application">
+                        <CancelIcon color="error" onClick={() => handleAction("rejected", application._id)}/>
+                    </CustomTooltip>
                 </div> : "Action Completed"}
             </td>
         </tr>)

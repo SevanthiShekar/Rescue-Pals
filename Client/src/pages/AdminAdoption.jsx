@@ -3,6 +3,7 @@ import { LocalOffer, AccessTime, MonitorWeight, Pets, Wc, ContentCut, Vaccines,
         LocationOn, Psychology, Description, Home, Healing, Replay, Image,
         Category, Notes } from "@mui/icons-material";
 import axios from "../utils/axios"
+import DrawIcon from '@mui/icons-material/Draw';
 import Chip from "@mui/material/Chip";
 import Tooltip from "@mui/material/Tooltip";
 import "../styling/adminTable.css"
@@ -235,6 +236,7 @@ const AdminAdoption = () => {
                         </th>
                         );
                     })}
+                    <th><div className="th-content"><DrawIcon/>Actions</div></th>
                 </tr>
                 {rows}
             </table>

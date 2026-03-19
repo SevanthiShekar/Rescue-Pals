@@ -1,14 +1,25 @@
 import { useEffect, useState } from "react"
 import MailIcon from '@mui/icons-material/Mail';
+import DeleteIcon from '@mui/icons-material/Delete';
 import axios from "../utils/axios"
+import { toast } from "react-toastify"
 import "../styling/adminTable.css"
+import CustomTooltip from "../components/CustomTooltip";
 
 const AdminSubscribers = () => {
 const [subscribers, setSubscribers] = useState([])
 
     const contents = subscribers.map((subscriber) => {
         return(<tr key={subscriber._id}>
-            <td>{subscriber.email}</td>
+            <td style={{display: "flex", justifyContent: "space-between"}}>
+                {subscriber.email}
+                <CustomTooltip title="Remove email from subscription list">
+                    <DeleteIcon
+                        color="error"
+                        onClick={() => handleRemove(subscriber.email)}
+                    />
+                </CustomTooltip>
+            </td>
         </tr>)
     })
     
@@ -19,6 +30,17 @@ const [subscribers, setSubscribers] = useState([])
             setSubscribers(response.data.subscribers)
         } catch (error) {
             console.log(error)
+        }
+    }
+
+    const handleRemove = async (email) => {
+        try {
+            const _ = await axios.delete("/admin/subscribers", {data: { email }})
+            fetchSubscribers()
+            toast.success("Email removed from subscription list.")
+        } catch (error) {
+            console.log(error)
+            toast.error("Error removing email from subscription list.")
         }
     }
 
