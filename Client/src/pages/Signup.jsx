@@ -81,7 +81,7 @@ const Signup = () => {
                         
                 <label htmlFor="phone">Phone</label>
                 <input type="tel" id="phone" placeholder="Enter Phone Number"
-                        minLength={10} maxLength={20} autoComplete="off" required 
+                        inputMode="numeric" maxLength={10} pattern="[0-9]{10}" autoComplete="off" required
                         name="phone" value = {user.phone} onChange={handleInputChange}></input>
 
                 <label htmlFor="password">Password</label>

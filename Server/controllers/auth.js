@@ -109,6 +109,31 @@ const user = async (req, res, next) => {
     }
 }
 
+const editUser = async (req, res, next) => {
+    try {
+        const editedUser = req.body
+        // console.log("Fron edit controller:", editedUser)
+        const updatedUser = await User.findByIdAndUpdate(
+            editedUser._id , 
+            { $set: editedUser }, 
+            { new: true, 
+              projection: { password: 0 }
+            }
+        )
+        // console.log(updatedUser)
+        if (!updatedUser) {
+            const error = new Error("User Not found")
+            error.statusCode = 404;
+            throw error;
+        }
+
+        res.status(204).json({ message: "User updated successfully", updatedUser })
+    } catch (error) {
+        console.error(error)
+        next(error)
+    }
+}
+
 const logout = async (req, res, next) => {
     try {
     res.clearCookie('token', {
@@ -124,4 +149,4 @@ const logout = async (req, res, next) => {
     }
 }
 
-module.exports = { home, register, login, user, logout }
+module.exports = { home, register, login, user, logout, editUser }

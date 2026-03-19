@@ -10,5 +10,4 @@ router.get("/me", auth.authenticateUser, applicationControllers.getMyApplication
 router.get("/", auth.authorizeAdmin, applicationControllers.getAllApplications)
 router.patch("/:id/status", auth.authorizeAdmin, applicationControllers.updateStatus)
 
-
 module.exports = router

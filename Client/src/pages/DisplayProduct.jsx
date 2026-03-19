@@ -21,7 +21,7 @@ const DisplayProduct = () => {
     // console.log(type)
     // console.log(id)
     const [data, setData] = useState(null)
-    const {user, setUser} = useUser()
+    const {user, setUser, isLoggedIn} = useUser()
 
     /*
     category: "merch"
@@ -49,19 +49,25 @@ const DisplayProduct = () => {
 
     const addToCart = async (productId) => {
         try {
-            const response = await axios.post("/cart", {productId})
             //console.log(response)
-            setUser(prevUser => {
-                //preventing duplicates if user clicks twice continuously
-                //before API call completes
-                if (prevUser.cart.includes(productId)) return prevUser
+            if (isLoggedIn) {
+                const response = await axios.post("/cart", {productId})
+                setUser(prevUser => {
+                    //preventing duplicates if user clicks twice continuously
+                    //before API call completes
+                    if (prevUser.cart.includes(productId)) return prevUser
 
-                return {
-                    ...prevUser,
-                    cart: [...prevUser.cart, productId]
-                }
-            })
-            toast.success(response.data.message)
+                    return {
+                        ...prevUser,
+                        cart: [...prevUser.cart, productId]
+                    }
+                })
+                toast.success(response.data.message)
+            } 
+            else {
+                toast.info("Please Login or Sign Up to add products to cart")
+            }
+
         } catch (error) {
             console.log(error)
             toast.error(

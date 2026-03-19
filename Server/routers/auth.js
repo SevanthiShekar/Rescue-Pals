@@ -14,6 +14,8 @@ router.post('/login', validate(zodSchemas.loginSchema), authControllers.login)
 
 router.get('/user', auth.authenticateUser, authControllers.user)
 
+router.put('/user', auth.authenticateUser, authControllers.editUser)
+
 router.post('/logout', authControllers.logout)
 
 module.exports = router

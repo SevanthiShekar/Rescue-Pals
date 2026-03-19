@@ -157,13 +157,13 @@ const SupportAndContact = () => {
                 <SectionHeading title="Send Us a Message"/>
                 <form onSubmit={handleSubmit} className="contact-form">
                     <label htmlFor="name">Name</label>
-                    <input id="name" type="text" placeholder="Full Name" 
+                    <input id="name" type="text" placeholder="Full Name" disabled={isLoggedIn}
                         maxLength={255} minLength={3} required autoComplete="off"
                         name="username" value={contact.username} onChange={handleInputChange}/>
 
                     <label htmlFor="email">Email</label>
                     <input id="email" type="email" placeholder="happytails@gmail.com" 
-                        maxLength={255} minLength={3} required autoComplete="off"
+                        maxLength={255} minLength={3} required autoComplete="off" disabled={isLoggedIn}
                         name="email" value={contact.email} onChange={handleInputChange}/>
 
                     <label htmlFor="topic">Topic</label>

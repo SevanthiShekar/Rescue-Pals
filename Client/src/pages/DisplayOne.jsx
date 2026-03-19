@@ -28,7 +28,7 @@ const DisplayOne = () => {
     // console.log(type)
     // console.log(id)
     const [data, setData] = useState({})
-    const { user, setUser } = useUser()
+    const { user, setUser, isLoggedIn } = useUser()
     // console.log(user)
 
     /*
@@ -78,23 +78,29 @@ const DisplayOne = () => {
                                                 category: category
                                               })
             //console.log(response)
-            setUser(prevUser => {
+            if (isLoggedIn) {
+                setUser(prevUser => {
+                    const alreadyExists = prevUser.favourites.some(
+                        fav => fav.animalId.toString() === id.toString()
+                    )
 
-                const alreadyExists = prevUser.favourites.some(
-                    fav => fav.animalId.toString() === id.toString()
-                )
+                    if (alreadyExists) return prevUser
 
-                if (alreadyExists) return prevUser
+                    return {
+                        ...prevUser,
+                        favourites: [
+                            ...prevUser.favourites,
+                            { animalId: id, category }
+                        ]
+                    }
+                })
 
-                return {
-                    ...prevUser,
-                    favourites: [
-                        ...prevUser.favourites,
-                        { animalId: id, category }
-                    ]
-                }
-            })
-            toast.success(response.data.message)
+                toast.success(response.data.message)
+            } 
+            else {
+                toast.info("Please Login or Sign Up to add to favourites.")
+            }
+
         } catch (error) {
             console.log(error)
             toast.error(

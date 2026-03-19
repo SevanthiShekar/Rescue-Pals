@@ -78,4 +78,31 @@ const addToFavourites = async (req, res, next) => {
     }
 }
 
-module.exports = { getFavourites, addToFavourites }
+const removeFromFavourites = async (req, res, next) => {
+    try {
+        //Alright so here you're using pull cause unset is used to remove a field.
+        //Here you're removing a value from an array, not an entire field.
+        // console.log(req.body)
+        const user = await User.findByIdAndUpdate(
+            req.user.userId,
+            {
+            $pull: { favourites: { animalId: req.body.animalId } }
+            },
+            { new: true }
+        );
+        // console.log(user)
+        if (!user) {
+            const error = new Error("Could not remove from favourites");
+            error.statusCode = 400;
+            throw error;
+        }
+
+        res.status(200).json({ message: "Removed From Favourites" });
+
+    } catch (error) {
+        console.log(error);
+        next(error);
+    }
+};
+
+module.exports = { getFavourites, addToFavourites, removeFromFavourites }
