@@ -11,11 +11,13 @@ import { useEffect, useRef, useState } from "react"
 import { toast } from "react-toastify"
 import { Link } from "react-router-dom";
 import { useUser } from "../utils/contexts/userContext"
+import Counter from "../components/Counter";
 
 const Products = () => {
 
     const [merch, setMerch] = useState([])
     const [categoryProd, setCategoryProd] = useState([])
+    const [count, setCount] = useState(1);
     const [activeCategory, setActiveCategory] = useState("cats");
     const [subscription, setSubscription] = useState("");
     const {user, setUser} = useUser()
@@ -46,6 +48,10 @@ const Products = () => {
     }
 
     const merch_cards = merch.map((m) => {
+        const isInCart = user?.cart?.some(
+            item => item.productId.toString() === m._id.toString()
+        );
+
         return(
             <Link to={`/products/merch/${m._id}`} className="productlink">
             <div className="product-card" key={m._id}>
@@ -53,11 +59,19 @@ const Products = () => {
                 <h1 className="title">{m.name} | {m.quantity}</h1>
                 <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{m.rating} <small>({m.numReviews} Reviews)</small></h1>
                 <p><CurrencyRupeeIcon fontSize="small"/>{m.price.toLocaleString("en-IN")}</p>
+                {m.inStock && !isInCart && (
+                    <div className="prod-count">
+                        <Counter count={count} setCount={setCount} />
+                    </div>
+                )}
                 {m.inStock ? 
                 <div className="cart-button">
-                    {user?.cart?.includes(m._id) ? 
+                    {user?.cart?.some(item => item.productId.toString() === m._id.toString()) ? 
                     <Link to="/cart"><Button title="GO TO CART" color="#49926F"/></Link> :
-                    <div  onClick={() => addToCart(m._id)}><Button title="ADD TO CART" color="#49926F"/></div>}
+                    <div onClick={(e) => 
+                       {e.preventDefault();
+                        e.stopPropagation();
+                        addToCart(m._id)}}><Button title="ADD TO CART" color="#49926F"/></div>}
                 </div> : 
                 <Chip
                     size="large" variant="outlined"
@@ -82,6 +96,9 @@ const Products = () => {
     }
 
     const prod_cards = categoryProd.map((prod) => {
+        const isInCart = user?.cart?.some(
+            item => item.productId.toString() === prod._id.toString()
+        );
         return(
             <Link to={`/products/${activeCategory}/${prod._id}`} className="productlink">
             <div className="product-card" key={prod._id}>
@@ -89,11 +106,21 @@ const Products = () => {
                 <h1 className="title">{prod.name} | {prod.quantity}</h1>
                 <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{prod.rating} <small>({prod.numReviews} Reviews)</small></h1>
                 <p><CurrencyRupeeIcon fontSize="small"/>{prod.price.toLocaleString("en-IN")}</p>
+                {prod.inStock && !isInCart && (
+                    <div className="prod-count">
+                        <Counter count={count} setCount={setCount} />
+                    </div>
+                )}
                 {prod.inStock ? 
                 <div className="cart-button">
-                    {user?.cart?.includes(prod._id) ? 
+                    {isInCart ? 
                     <Link to="/cart"><Button title="GO TO CART" color="#49926F"/></Link> :
-                    <div  onClick={() => addToCart(prod._id)}><Button title="ADD TO CART" color="#49926F"/></div>}
+                    <div onClick={(e) => 
+                       {e.preventDefault();
+                        e.stopPropagation();
+                        addToCart(prod._id)}}>
+                    <Button title="ADD TO CART" color="#49926F"/></div>
+                    }
                 </div> : 
                 <Chip
                     size="large" variant="outlined"
@@ -132,16 +159,17 @@ const Products = () => {
 
     const addToCart = async (productId) => {
         try {
-            const response = await axios.post("/cart", {productId})
+            const response = await axios.post("/cart", {productId, count})
             //console.log(response)
             setUser(prevUser => {
                 //preventing duplicates if user clicks twice continuously
                 //before API call completes
-                if (prevUser.cart.includes(productId)) return prevUser
+                if (prevUser.cart.some(item => item.productId.toString() === productId.toString()))
+                    return prevUser
 
                 return {
                     ...prevUser,
-                    cart: [...prevUser.cart, productId]
+                    cart: [...prevUser.cart, { productId: productId, count: count }]
                 }
             })
             toast.success(response.data.message)

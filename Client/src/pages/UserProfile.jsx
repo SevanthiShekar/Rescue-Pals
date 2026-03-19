@@ -98,7 +98,7 @@ const UserProfile = () => {
 
     const handleRemove = async (animalId) => {
         try {
-            console.log(animalId)
+            // console.log(animalId)
             const _ = await axios.delete("/favourites", {
                             data: { animalId: animalId }
                         });
@@ -108,6 +108,12 @@ const UserProfile = () => {
               axios.delete(url, config) */
               /*So for delete config = { data: {...} } */
               //If you were to do ("/url", object) for delete, it wont work
+            setUser(prevUser => ({
+                ...prevUser,
+                favourites: prevUser.favourites.filter(
+                    fav => fav.animalId.toString() !== animalId.toString()
+                )
+            }));
             fetchFavourites()
             toast.info(
                 <div>

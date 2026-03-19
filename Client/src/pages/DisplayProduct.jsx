@@ -14,13 +14,15 @@ import "../styling/DisplayProduct.css"
 import { useUser } from "../utils/contexts/userContext"
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify"
+import Counter from "../components/Counter";
 
 const DisplayProduct = () => {
 
     const {category, id} = useParams()
     // console.log(type)
     // console.log(id)
-    const [data, setData] = useState(null)
+    const [data, setData] = useState()
+    const [count, setCount] = useState(1);
     const {user, setUser, isLoggedIn} = useUser()
 
     /*
@@ -51,15 +53,16 @@ const DisplayProduct = () => {
         try {
             //console.log(response)
             if (isLoggedIn) {
-                const response = await axios.post("/cart", {productId})
+                const response = await axios.post("/cart", {productId, count})
                 setUser(prevUser => {
                     //preventing duplicates if user clicks twice continuously
                     //before API call completes
-                    if (prevUser.cart.includes(productId)) return prevUser
+                    if (prevUser.cart.some(item => item.productId.toString() === productId.toString())) 
+                        return prevUser
 
                     return {
                         ...prevUser,
-                        cart: [...prevUser.cart, productId]
+                        cart: [...prevUser.cart, { productId: productId, count: count }]
                     }
                 })
                 toast.success(response.data.message)
@@ -82,27 +85,31 @@ const DisplayProduct = () => {
     }, [])
 
     // console.log(data)
+    // console.log(user)
 
     if (!data) return <p>Loading...</p>
 
     return(<>
-        <div className="individual-product">
+            <div className="individual-product">
             <img src={`http://localhost:4040/uploads/products/${data.images[0]}`}></img>
             <div className="info">
                 <h1>{data.name}</h1>
                 <p className="rating-review"><StarIcon style={{color: "yellow"}}/>{data.rating}<small>({data.numReviews} Reviews)</small></p>
-                <p className="price"><CurrencyRupeeIcon fontSize="medium"/>{data.price.toLocaleString("en-IN")}</p>
-                <p><span className="label-text"><GridViewIcon/>Category: </span>
+                <p style={{marginTop: "10px"}}><span className="label-text"><GridViewIcon/>Category: </span>
                    <Chip size="large" variant="outlined" color="info"
                                                 label={data.category[0].toUpperCase()+data.category.slice(1)} /></p>
                 <p><span className="label-text"><StoreIcon/>Company:</span>{data.company}</p>
                 <p><span className="label-text"><ContentPasteIcon/>Description: </span>{data.description}</p>
                 <p><span className="label-text"><InventoryIcon/>Quantity: </span>{data.quantity}</p>
+                <p className="price"><CurrencyRupeeIcon fontSize="medium"/>{data.price.toLocaleString("en-IN")}</p>
                 {data.inStock ? 
                 <div className="button">
-                    {user?.cart?.includes(data._id) ? 
+                    {user?.cart?.some(item => item.productId.toString() === data._id.toString()) ? 
                     <Link to="/cart"><Button title="GO TO CART" color="#49926F"/></Link> :
-                    <div onClick={() => addToCart(data._id)}><Button title="ADD TO CART" color="#49926F"/></div>}
+                    <>
+                        <div className="count"><Counter count={count} setCount={setCount}/></div>
+                        <div onClick={() => addToCart(data._id)}><Button title="ADD TO CART" color="#49926F"/></div>
+                    </>}
                 </div>
                 : 
                 <div className="button"><Chip

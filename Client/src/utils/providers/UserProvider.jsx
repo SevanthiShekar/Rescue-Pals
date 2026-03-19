@@ -1,6 +1,7 @@
 import { UserContext } from "../contexts/userContext"
 import { useState } from "react"
 import axios from "../axios"
+import { useEffect } from "react"
 
 export const UserProvider = ({children}) => {
     
@@ -34,6 +35,10 @@ export const UserProvider = ({children}) => {
             setLoading(false)
         }
     }
+
+    useEffect( () => {
+        checkAuth()
+    }, [])
 
     return(
         <UserContext.Provider value={{
