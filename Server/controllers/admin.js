@@ -1,3 +1,5 @@
+const fs = require("fs")
+const path = require("path")
 const User = require("../models/user")
 const Contact = require("../models/contact")
 const Subscriber = require("../models/subscriber")
@@ -8,7 +10,7 @@ const Fish = require("../models/adoption/fish")
 
 const getUsers = async (req, res, next) => {
     try {
-        const users = await User.find({}, {password: 0, isAdmin: 0})
+        const users = await User.find({}, {password: 0})
 
         if(!users)
         {
@@ -161,6 +163,194 @@ const deleteContact = async (req, res, next) => {
         next(error);
     }
 };
+
+const deleteUser = async (req, res, next) => {
+    try {
+        /*{
+        acknowledged: true,
+        deletedCount: 1
+        } */
+       console.log("Entered Function")
+        const result = await User.deleteOne({ _id: req.params.id })
+
+        if (result.deletedCount === 0) {
+            const error = new Error("User Not found");
+            error.statusCode = 404;
+            throw error;
+        }
+
+        res.status(204).json({ message: "User deleted successfully" })
+    } catch (error) {
+        console.error(error)
+        next(error)
+    }
+}
+
+const deleteProduct = async (req, res, next) => {
+    try {
+        const product = await Product.findById(req.params.id)
+
+        if (!product) {
+            const error = new Error("Product not found")
+            error.statusCode = 404
+            throw error
+        }
+
+        // deleting images from disk aka server uploads folder
+        product.images.forEach(img => {
+            const filePath = path.join("uploads", "products", img)
+            if (fs.existsSync(filePath)) {
+                fs.unlinkSync(filePath)
+            }
+        })
+
+        const result = await Product.deleteOne({ _id: req.params.id })
+        /* 
+        {
+            acknowledged: true,
+            deletedCount: 1
+        }
+        */
+        if (result.deletedCount === 0) {
+            const error = new Error("Could Not Delete Product")
+            error.statusCode = 404
+            throw error
+        }
+        res.status(204).json({ message: "Product deleted successfully" })
+    } catch (error) {
+        console.error(error)
+        next(error)
+    }
+}
+
+const editUser = async (req, res, next) => {
+    try {
+        const editedUser = req.body
+        // console.log(editedUser)
+        const result = await User.updateOne({ _id: req.params.id }, {
+            $set: editedUser
+        })
+        // console.log(result)
+        /*{
+        acknowledged: true,
+        modifiedCount: 1,
+        upsertedId: null,
+        upsertedCount: 0,
+        matchedCount: 1
+        } */
+
+        if (result.matchedCount === 0) {
+            const error = new Error("User Not found");
+            error.statusCode = 404;
+            throw error;
+        }
+
+        res.status(204).json({ message: "User updated successfully" })
+    } catch (error) {
+        console.error(error)
+        next(error)
+    }
+}
+
+const editProduct = async (req, res, next) => {
+    try {
+        const product = await Product.findById(req.params.id)
+
+        if (!product) {
+            const error = new Error("Product not found")
+            error.statusCode = 404
+            throw error
+        }
+
+        /*Alright So,
+        1. Multer uploads the new files 
+        2. You fetch the current product
+        3. Remove old images
+        4. Add new images*/
+        // if new images are uploaded, delete old ones
+        if (req.files && req.files.length > 0) {
+            // deleting old files
+            product.images.forEach(img => {
+                const filePath = path.join("uploads", "products", img)
+                if (fs.existsSync(filePath)) {
+                    fs.unlinkSync(filePath)
+                }
+            })
+
+            //adding new images
+            req.body.images = req.files.map(file => file.filename)
+        }
+
+        const result = await Product.updateOne(
+            { _id: req.params.id },
+            { $set: req.body }
+        )
+        /*
+        {
+            acknowledged: true,
+            modifiedCount: 1,
+            matchedCount: 1
+        }
+        */
+        if (result.matchedCount === 0) {
+            const error = new Error("Could Not Update Product")
+            error.statusCode = 404
+            throw error
+        }
+        res.status(204).json({ message: "Product updated successfully" })
+    } catch (error) {
+        console.error(error)
+        next(error)
+    }
+}
+
+const addProduct = async (req, res, next) => {
+    try {
+        const {
+            name,
+            category,
+            company,
+            price,
+            quantity,
+            description,
+            rating,
+            numReviews,
+            inStock
+        } = req.body;
+
+        // Handling multiple images :)
+        const imagePaths = req.files
+            ? req.files.map(file => file.filename)
+            : [];
+
+        const newProduct = new Product({
+            name,
+            category,
+            company,
+            price,
+            quantity,
+            description,
+            images: imagePaths,
+            rating: rating || 0,
+            numReviews: numReviews || 0,
+            inStock: inStock ?? true
+        });
+
+        await newProduct.save();
+
+        res.status(201).json({
+            message: "Product added successfully",
+            product: newProduct
+        });
+
+    } catch (error) {
+        console.error(error);
+        next(error);
+    }
+}
+
 module.exports = { getUsers, getContacts, getSubscribers, getProducts, getAnimals,
-                   deleteSubscriber, deleteContact
+                   deleteSubscriber, deleteContact, deleteUser, deleteProduct,
+                   editUser, editProduct,
+                   addProduct
 }

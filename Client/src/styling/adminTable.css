@@ -15,11 +15,11 @@
 }
 
 .table-wrapper-2{
-    width: 1020px;
+    width: 1015px;
     overflow-y: scroll;
     overflow-x: scroll;
     margin: 20px 30px 40px 0px;
-    height: 475px;
+    height: 465px;
     box-shadow: 2px 2px 5px lightgray;
 }
 
@@ -89,4 +89,34 @@ table td{
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: pointer;
+}
+
+.buttons{
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.add_button {
+    display: flex;
+    align-items: center;
+    color: white;
+    width: fit-content;
+    background-color: #D2607C;
+    border: 2px solid #D2607C;
+    padding: 2px 5px 2px 2px;
+    font-family: "Exo 2";
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    margin: 10px 30px -10px auto;
+}
+.add_button:hover{
+    color:#D2607C;
+    background-color: white;
+}
+
+.admin-products{
+    display: flex;
+    flex-direction: column;
 }

@@ -1,0 +1,75 @@
+.modal-heading{
+    font-family: "Exo 2";
+    font-size: 18px;
+    text-align: center;
+    margin-top: 15px;
+    color: #49926F;
+}
+.modal-form{
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    padding: 10px;
+    caret-color: #D2607C;
+    margin-left: 12px;
+}
+.modal-form label{
+    margin: 5px 0px 3px 0px;
+    font-size: 16px;
+    font-family: "Exo 2";
+}
+.modal-form input[type="text"],
+.modal-form input[type="number"],
+.modal-form input[type="email"],
+.modal-form input[type="tel"], .modal-form textarea{
+    width: 350px;
+    padding: 8px;
+    border-radius: 5px;
+    font-family: "Alegreya Sans";
+    border: 2px solid lightgray;
+}
+.modal-form input:focus,
+.modal-form textarea:focus,
+.modal-form select:focus {
+  border: 2px solid #D2607C;
+  outline: none;
+}
+.modal-form input[type="radio"]{
+    accent-color: #D2607C;
+}
+.modal-box{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border: 2px solid lightgrey;
+    border-radius: 10px;
+    outline: none;
+    width: 400px;
+    overflow-y: auto;
+    padding: 5px 8px 5px 0;
+}
+.buttons{
+    display: flex;
+    justify-content: center;
+    margin: 10px 0px;
+    gap: 15px;
+    font-family: "Alegreya Sans";
+    font-size: 16px;
+}
+.save-button, .cancel-button, .delete-button, .edit-button{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 2px solid;
+    border-radius: 5px;
+    padding: 5px 5px;
+    transition: all 0.25s linear;
+}
+.save-button{ color: rgb(36, 175, 36); border-color: rgb(36, 175, 36);}
+.save-button:hover{ color: rgb(36, 175, 36); background-color: rgba(101, 253, 101, 0.686);}
+.edit-button{ color: lightskyblue; border-color: lightskyblue;}
+.edit-button:hover{ background-color: rgba(189, 228, 253, 0.804);}
+.cancel-button, .delete-button{ color: rgb(217, 24, 24); border-color: rgb(217, 24, 24);}
+.cancel-button:hover, .delete-button:hover{ background-color: rgba(211, 102, 102, 0.63);}

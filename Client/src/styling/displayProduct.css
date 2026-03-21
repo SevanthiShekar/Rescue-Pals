@@ -1,19 +1,13 @@
 .individual-product{
     display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
-    margin: 30px 60px;
-    gap: 40px;
-}
-.individual-product img{
-    width: 350px;
-    height: 350px;
-    border: 2px solid lightgray;
-    border-radius: 10px;
-    box-shadow: 2px 2px 5px lightgray;
+    margin-top: 30px;
+    justify-content: center;
+    gap: 50px;
 }
 .individual-product .info{
     margin-right: 50px;
+    width: fit-content;
+    max-width: 600px;
 }
 .individual-product .info h1{
     font-family: "Exo 2";
@@ -60,4 +54,10 @@
     color: black;
     font-size: 16px;
     padding: 0px 10px;
+}
+/*This is for the problem the swiper was causing :(*/
+.product-swiper{
+    flex: 0 0 340px;   /* prevents flex shrink */
+    width: 340px;
+    border-radius: 10px;
 }

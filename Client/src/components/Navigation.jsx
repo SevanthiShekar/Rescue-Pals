@@ -10,6 +10,7 @@ import MenuItem from "@mui/material/MenuItem"
 import AccountBoxIcon from '@mui/icons-material/AccountBox'
 import DescriptionIcon from '@mui/icons-material/Description'
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart'
+import Badge from '@mui/material/Badge';
 import ListItemIcon from "@mui/material/ListItemIcon"
 import ListItemText from "@mui/material/ListItemText"
 
@@ -83,7 +84,11 @@ const Navigation = () => {
             </Link>
             <Link to="/cart" className="user-links">
                 <MenuItem>
-                    <ListItemIcon><ShoppingCartIcon fontSize="small" /></ListItemIcon>
+                    <ListItemIcon>
+                        <Badge badgeContent={user.cart.length} color="success">
+                            <ShoppingCartIcon fontSize="small" />
+                        </Badge>
+                    </ListItemIcon>
                     <ListItemText>Cart</ListItemText>
                 </MenuItem>
             </Link>

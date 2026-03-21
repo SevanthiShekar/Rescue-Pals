@@ -14,6 +14,7 @@ import "../styling/DisplayProduct.css"
 import { useUser } from "../utils/contexts/userContext"
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify"
+import CustomSwiper from "../components/CustomSwiper";
 import Counter from "../components/Counter";
 
 const DisplayProduct = () => {
@@ -91,8 +92,10 @@ const DisplayProduct = () => {
 
     return(<>
             <div className="individual-product">
-            <img src={`http://localhost:4040/uploads/products/${data.images[0]}`}></img>
-            <div className="info">
+            <div className="product-swiper">
+                <CustomSwiper images={data.images} delay={3000} folder="products"/>
+            </div>
+            <div className={`info`}>
                 <h1>{data.name}</h1>
                 <p className="rating-review"><StarIcon style={{color: "yellow"}}/>{data.rating}<small>({data.numReviews} Reviews)</small></p>
                 <p style={{marginTop: "10px"}}><span className="label-text"><GridViewIcon/>Category: </span>
