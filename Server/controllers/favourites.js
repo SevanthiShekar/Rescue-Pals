@@ -21,11 +21,12 @@ const getFavourites = async (req, res, next) => {
                 "Fish": Fish, "Hero": animalCollections.Hero
             }
     
-            // console.log(user)
+            console.log(user)
             const userFavourites = await Promise.all(user.favourites.map(async (favourite) => {
                 const Model = collections[favourite.category]
                 const animalData = await Model.findById(favourite.animalId)
                 // console.log(animalData)
+                if (!animalData) return null //if animal was deleted from DB
                 return({
                     animalId: animalData._id,
                     animalName: animalData?.name || "Unknown",
@@ -34,16 +35,17 @@ const getFavourites = async (req, res, next) => {
                     age: animalData?.age || "N/A",
                     sex: animalData?.sex || "N/A",
                     location: animalData.location,
-                    // image: animalData.images[0]
+                    image: animalData.images[0]
                 })
             }))
 
+            const filteredFavourites = userFavourites.filter(Boolean)
             const formattedUser = {
                 _id: user._id,
                 name: user.username || "Unknown",
                 email: user.email || "N/A",
                 phone: user.phone || "N/A",
-                favourites: userFavourites
+                favourites: filteredFavourites
             }
     
             res.status(200).json({user: formattedUser})

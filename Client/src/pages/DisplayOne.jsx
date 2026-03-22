@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import axios from "../utils/axios"
 import { Link, useParams } from "react-router-dom"
-import image from "../assets/Images/adoption/echo.jpeg"
+// import image from "../assets/Images/adoption/echo.jpeg"
 import "../styling/displayOne.css"
 import Button from "../components/Button"
 import BeenhereIcon from '@mui/icons-material/Beenhere';
@@ -21,6 +21,7 @@ import HistoryEduIcon from '@mui/icons-material/HistoryEdu';
 import { useUser } from "../utils/contexts/userContext"
 import { toast } from "react-toastify"
 import FavoriteIcon from '@mui/icons-material/Favorite';
+import CustomSwiper from "../components/CustomSwiper"
 
 const DisplayOne = () => {
 
@@ -118,7 +119,10 @@ const DisplayOne = () => {
         <div className="animal-data">
             <div className="first-set-info">
                 {user?.favourites?.some(fav => fav.animalId.toString() === id.toString()) && <FavoriteIcon color="error" fontSize="large" className="heart-icon"/>}
-                <img src={image}></img>
+                <div className="adoption-swiper">
+                    <CustomSwiper images={data.images} folder="adoption" subfolder={type}/>
+                </div>
+                {/* <img src={image}></img> */}
                 <div>
                     <h1>{data.name}</h1>
                     <p><BeenhereIcon fontSize="small" className="icon"/><span> {data.breed == undefined ? "Species" : "Breed"}: </span>{data.breed == undefined ? data.species : data.breed}</p>

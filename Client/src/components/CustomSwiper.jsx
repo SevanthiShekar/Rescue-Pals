@@ -16,7 +16,7 @@ const CustomSwiper = ({images=[], delay=3000, folder="", subfolder=""}) => {
         autoplay={{ delay }}
     >
         {images.map ((img) => {
-            console.log(url+`/${img}`)
+            // console.log(url+`/${img}`)
             return(
                 <SwiperSlide key={img} className='slide'>
                     <img src={url + `/${img}`} alt={`${folder} images`}/>

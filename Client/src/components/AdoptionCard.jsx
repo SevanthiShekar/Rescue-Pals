@@ -1,6 +1,6 @@
 import "../styling/adoptionCard.css"
 import PrimaryLink from "../components/PrimaryLink"
-import image from "../assets/Images/adoption/nimbus.jpg"
+// import image from "../assets/Images/adoption/nimbus.jpg"
 
 const AdoptionCard = ({details={}, type=""}) => {
 
@@ -20,7 +20,7 @@ const AdoptionCard = ({details={}, type=""}) => {
     // : [details.personality];
     
     return(<div className="adoption-card">
-                <img src={image} alt="Pet Image"></img>
+                <img src={`http://localhost:4040/uploads/adoption/${type}/${details.images[0]}`} alt="Pet Image"></img>
                 <h1>{details.name}</h1>
                 <div className="first-line">
                     <p><span>Age: </span>{details.age}</p>

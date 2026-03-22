@@ -1,7 +1,7 @@
 .first-set-info{
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 50px;
     margin: 20px 80px 20px 60px;
     line-height: 1.75em;
     position: relative;
@@ -66,4 +66,10 @@
     text-align: center;
     font-family: "Alegreya Sans";
     font-size: 17px;
+}
+/*This is for the problem the swiper was causing :(*/
+.adoption-swiper{
+    flex: 0 0 500px;   /* prevents flex shrink */
+    width: 500px;
+    z-index: 0;
 }

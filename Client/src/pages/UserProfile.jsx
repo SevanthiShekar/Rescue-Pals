@@ -7,11 +7,10 @@ import SectionHeading from "../components/SectionHeading"
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import CancelIcon from '@mui/icons-material/Cancel';
 import CloseIcon from '@mui/icons-material/Close';
-import Tooltip from '@mui/material/Tooltip';
 import EditSquareIcon from '@mui/icons-material/EditSquare';
 import "../styling/profilePage.css"
 import axios from "../utils/axios"
-import image from "../assets/Images/adoption/echo.jpeg"
+// import image from "../assets/Images/adoption/echo.jpeg"
 import Chip from "@mui/material/Chip";
 import CustomTooltip from "../components/CustomTooltip"
 
@@ -118,10 +117,11 @@ const UserProfile = () => {
         const category = fav.category == "Fish" ? fav.category : `${fav.category}s`
         // console.log(fav)
         const url = `/adoption/${category[0].toLowerCase() + category.slice(1)}/${fav.animalId}`
+        console.log(`http://localhost:4040/uploads/adoption/${category[0].toLowerCase() + category.slice(1)}}/${fav.image}`)
         return (<>
                 <div className="fav-item" key={fav.animalId}>
                     <Link to={url} className="fav-links">
-                        <img src={image} />
+                        <img src={`http://localhost:4040/uploads/adoption/${category[0].toLowerCase() + category.slice(1)}/${fav.image}`}/>
                         <div className="animal-info">
                             <h1>{fav.animalName}</h1>
                             <Chip size="small" variant="outlined" label={category} color="info" />
