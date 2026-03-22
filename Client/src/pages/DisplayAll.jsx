@@ -37,7 +37,7 @@ const DisplayAll = () => {
             "Chirpy, colorful, and full of personality, let one of these feathered friends brighten your world."
         },
         fish: {
-            heading: "Meet the Fish of Coral Cove",
+            heading: "Meet the Fish of Coral Cove!",
             subHeading:
             "Calm, graceful, and quietly mesmerizing, discover the peaceful companions waiting to make a splash in your space."
         }

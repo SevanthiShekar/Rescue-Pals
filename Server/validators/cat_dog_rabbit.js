@@ -6,10 +6,11 @@ const animalSchema = z.object({
             .max(255, {message: "Name must not be more than 255 characters."}),
 
     age: z.string({required_error: "Age is required"})
-          .trim().min(7, {message: "Age must contain at least 7 characters."})
-          .max(15, {message: "Age must not be more than 15 characters."}),
+          .trim().regex(/^\d+\s(year|years|month|months|week|weeks)$/i, {
+            message: "Age must be like '2 years' or '3 months'"}),
 
-    weight: z.number({required_error: "Weight is required"}),
+    //converting string to number with coerce
+    weight: z.coerce.number({required_error: "Weight is required"}),
 
     breed: z.string({required_error: "Breed is required"}),
 
@@ -21,8 +22,8 @@ const animalSchema = z.object({
 
     vaccination: z.object({
         vaccinated: z.boolean({required_error: "Vaccination information is required"}),
-        clinic: z.string().optional()
-                 .trim().max(255, {message: "Clinic name must not be more than 255 characters."}),
+        clinic: z.string().trim()
+                 .max(255, {message: "Clinic name must not be more than 255 characters."}).optional(),
     }),
 
     location : z.string({required_error: "Location is required"})
@@ -37,23 +38,25 @@ const animalSchema = z.object({
 
     fostered: z.object({
         is_fostered: z.boolean({required_error: "Foster information is required"}),
-        notes: z.string().optional()
-                 .trim().max(255, {message: "Note must not be more than 255 characters."}),
+        notes: z.string().trim()
+                .max(255, {message: "Note must not be more than 255 characters."}).optional(),
     }),
 
     special_needs: z.object({
         has_special_needs: z.boolean({required_error: "Special needs information is required"}),
-        notes: z.string().optional()
-                 .trim().max(255, {message: "Note must not be more than 255 characters."}),
+        notes: z.string().trim()
+                .max(255, {message: "Note must not be more than 255 characters."}).optional(),
     }),
 
     returned: z.object({
         was_returned: z.boolean({required_error: "Returned is required"}),
-        reason: z.string().optional()
-                 .trim().max(255, {message: "Reason must not be more than 255 characters."}),
+        reason: z.string().trim()
+                 .max(255, {message: "Reason must not be more than 255 characters."}).optional(),
     }),
 
-    images: z.array(z.string()).min(1, {message: "Must contain at least one image"}),
+    //Making images optional cause when you're editing with out any images, it throws an error
+    // images: z.array(z.string()).min(1, {message: "Must contain at least one image"}),
+    images: z.array(z.string()).optional(),
 })
 
 module.exports = animalSchema

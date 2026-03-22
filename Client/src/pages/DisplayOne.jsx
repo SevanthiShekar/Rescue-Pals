@@ -60,9 +60,9 @@ const DisplayOne = () => {
         }
     }
 
-    const personality = Array.isArray(data.personality)
-    ? data.personality //cause personality is string not array for birds and fish
-    : [data.personality];
+    // const personality = Array.isArray(data.personality)
+    // ? data.personality //cause personality is string not array for birds and fish
+    // : [data.personality];
 
     // personality.foreach((p) => p(0).toUpperCase()+p.slice)
     
@@ -126,7 +126,7 @@ const DisplayOne = () => {
                     {data.species == undefined && <p><PetsIcon fontSize="small" className="icon"/><span> Sex: </span>{data.sex}</p>}
                     {data.weight != undefined && <p><ScaleIcon fontSize="small" className="icon"/><span> Weight: </span>{data.weight} kg</p>}
                     <p><LocationOnIcon fontSize="small" className="icon"/><span> Location: </span>{data.location}</p>
-                    <p><PsychologyIcon fontSize="medium" className="icon"/><span> Personality: </span>{personality.join(", ")}</p>
+                    <p><PsychologyIcon fontSize="medium" className="icon"/><span> Personality: </span>{data.personality?.join(", ")}</p>
                     <div className="buttons">
                         {user?.favourites?.some(fav => fav.animalId.toString() === id.toString()) ?
                         <Link to="/profile">

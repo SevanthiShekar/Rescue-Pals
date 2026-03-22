@@ -15,9 +15,9 @@ const AdoptionCard = ({details={}, type=""}) => {
         _id: "6988f34e11e7a3a3e1a2a895"
     */
 
-    const personality = Array.isArray(details.personality)
-    ? details.personality //cause personality is string not array for birds and fish
-    : [details.personality];
+    // const personality = Array.isArray(details.personality)
+    // ? details.personality //cause personality is string not array for birds and fish
+    // : [details.personality];
     
     return(<div className="adoption-card">
                 <img src={image} alt="Pet Image"></img>
@@ -27,7 +27,7 @@ const AdoptionCard = ({details={}, type=""}) => {
                     {details.species == undefined && <p><span>Sex: </span>{details.sex}</p>}
                 </div>
                 <p><span>{details.breed == undefined ? "Species" : "Breed"}: </span>{details.breed == undefined ? details.species : details.breed}</p>
-                <p><span>Personality: </span>{personality.join(", ")}</p>
+                <p><span>Personality: </span>{details.personality.join(", ")}</p>
                 <p><span>Location: </span>{details.location}</p>
                 <div className="link"><PrimaryLink url={`/adoption/${type}/${details._id}`} text="View Profile" color="#49926F"/></div>
         </div>)

@@ -17,7 +17,7 @@ const Products = () => {
 
     const [merch, setMerch] = useState([])
     const [categoryProd, setCategoryProd] = useState([])
-    const [count, setCount] = useState(1);
+    const [counts, setCounts] = useState({});
     const [activeCategory, setActiveCategory] = useState("cats");
     const [subscription, setSubscription] = useState("");
     const {user, setUser} = useUser()
@@ -53,15 +53,21 @@ const Products = () => {
         );
 
         return(
-            <Link to={`/products/merch/${m._id}`} className="productlink">
-            <div className="product-card" key={m._id}>
+            <Link to={`/products/merch/${m._id}`} className="productlink" key={m._id}>
+            <div className="product-card">
                 <img src={`http://localhost:4040/uploads/products/${m.images[0]}`}></img>
                 <h1 className="title">{m.name} | {m.quantity}</h1>
                 <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{m.rating} <small>({m.numReviews} Reviews)</small></h1>
                 <p><CurrencyRupeeIcon fontSize="small"/>{m.price.toLocaleString("en-IN")}</p>
                 {m.inStock && !isInCart && (
                     <div className="prod-count">
-                        <Counter count={count} setCount={setCount} />
+                        <Counter count={counts[m._id] || 1}
+                                setCount={(val) =>
+                                    setCounts(prev => ({
+                                        ...prev,
+                                        [m._id]: typeof val === "function" ? val(prev[m._id] || 1) : val
+                                    }))
+                                }/>
                     </div>
                 )}
                 {m.inStock ? 
@@ -100,15 +106,21 @@ const Products = () => {
             item => item.productId.toString() === prod._id.toString()
         );
         return(
-            <Link to={`/products/${activeCategory}/${prod._id}`} className="productlink">
-            <div className="product-card" key={prod._id}>
+            <Link to={`/products/${activeCategory}/${prod._id}`} className="productlink" key={prod._id}>
+            <div className="product-card">
                 <img src={`http://localhost:4040/uploads/products/${prod.images[0]}`}></img>
                 <h1 className="title">{prod.name} | {prod.quantity}</h1>
                 <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{prod.rating} <small>({prod.numReviews} Reviews)</small></h1>
                 <p><CurrencyRupeeIcon fontSize="small"/>{prod.price.toLocaleString("en-IN")}</p>
                 {prod.inStock && !isInCart && (
                     <div className="prod-count">
-                        <Counter count={count} setCount={setCount} />
+                        <Counter count={counts[prod._id] || 1}
+                                setCount={(val) =>
+                                    setCounts(prev => ({
+                                        ...prev,
+                                        [prod._id]: typeof val === "function" ? val(prev[prod._id] || 1) : val
+                                    }))
+                                }/>
                     </div>
                 )}
                 {prod.inStock ? 
@@ -159,7 +171,7 @@ const Products = () => {
 
     const addToCart = async (productId) => {
         try {
-            const response = await axios.post("/cart", {productId, count})
+            const response = await axios.post("/cart", {productId, count: counts[productId] || 1})
             //console.log(response)
             setUser(prevUser => {
                 //preventing duplicates if user clicks twice continuously
@@ -169,7 +181,7 @@ const Products = () => {
 
                 return {
                     ...prevUser,
-                    cart: [...prevUser.cart, { productId: productId, count: count }]
+                    cart: [...prevUser.cart, { productId: productId, count: counts[productId] || 1 }]
                 }
             })
             toast.success(response.data.message)

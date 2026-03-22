@@ -2,8 +2,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Autoplay } from 'swiper/modules';
 import "../styling/swiper.css"
 
-const CustomSwiper = ({images=[], delay=3000, folder=""}) => {
-
+const CustomSwiper = ({images=[], delay=3000, folder="", subfolder=""}) => {
+    const url = `http://localhost:4040/uploads/${folder}` + (subfolder ? `/${subfolder}` : "")
     return(<>
     <Swiper
         className='custom-swiper'
@@ -16,9 +16,10 @@ const CustomSwiper = ({images=[], delay=3000, folder=""}) => {
         autoplay={{ delay }}
     >
         {images.map ((img) => {
+            console.log(url+`/${img}`)
             return(
                 <SwiperSlide key={img} className='slide'>
-                    <img src={`http://localhost:4040/uploads/${folder}/${img}`} alt={`${folder} images`}/>
+                    <img src={url + `/${img}`} alt={`${folder} images`}/>
                 </SwiperSlide>
             )})
         }

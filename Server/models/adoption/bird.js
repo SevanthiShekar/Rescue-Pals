@@ -26,7 +26,7 @@ const birdSchema = new mongoose.Schema({
         required: true
     },
     personality : {
-        type: String,
+        type: [String],
         required: true
     },
     images: {

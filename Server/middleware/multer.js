@@ -1,12 +1,23 @@
 const multer = require("multer");
+const fs = require("fs")
+const path = require("path")
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         if (req.path.includes("products")) {
             cb(null, "uploads/products");
-        } else if (req.path.includes("adoption")) {
-            cb(null, "uploads/adoption");
-        } else {
+        } 
+        else if (req.path.includes("adoption")) {
+
+            const type = req.params.type || "others"
+            const uploadPath = path.join("uploads", "adoption", type)
+
+            // creating a folder if it does not exist
+            fs.mkdirSync(uploadPath, { recursive: true })
+
+            cb(null, uploadPath)
+        } 
+        else {
             cb(null, "uploads");
         }
     },

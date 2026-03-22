@@ -4,6 +4,9 @@ const adminControllers = require("../controllers/admin")
 const validate = require("../middleware/validator")
 const productSchema = require("../validators/product");
 const upload = require("../middleware/multer");
+const validateAnimalSchema = require("../middleware/animalSchemaValidator");
+const parseJSONFields = require("../middleware/parseJSON")
+const attachImages = require("../middleware/attachImages")
 const router = express.Router()
 
 router.get("/users", auth.authorizeAdmin, adminControllers.getUsers)
@@ -22,11 +25,15 @@ router.post("/products/add", upload.array("images", 5), validate(productSchema),
 router.get("/subscribers", auth.authorizeAdmin, adminControllers.getSubscribers)
 router.delete("/subscribers", auth.authorizeAdmin, adminControllers.deleteSubscriber)
 
-router.get('/adoption/heros', auth.authorizeAdmin, adminControllers.getAnimals('heros'))
-router.get('/adoption/cats', auth.authorizeAdmin, adminControllers.getAnimals('cats'))
-router.get('/adoption/dogs', auth.authorizeAdmin, adminControllers.getAnimals('dogs'))
-router.get('/adoption/rabbits', auth.authorizeAdmin, adminControllers.getAnimals('rabbits'))
-router.get('/adoption/birds', auth.authorizeAdmin, adminControllers.getAnimals('birds'))
-router.get('/adoption/fish', auth.authorizeAdmin, adminControllers.getAnimals('fish'))
+router.get('/adoption/:type', auth.authorizeAdmin, adminControllers.getAnimals)
+router.delete("/adoption/:type/:id", auth.authorizeAdmin, adminControllers.deleteAnimal)
+//parsing json cause everything is sent as JSON strings, even boolean, arrays, nested objects. So you parse it :)
+//attaching images => images are part of req.files not req.body.
+//So although controller gets it directly from req.files, for zod you need to attach it to the body 
+//cause you are validating req.body and that doesn't have the image files.
+router.post("/adoption/:type/add", upload.array("images", 5), parseJSONFields, attachImages,
+                                    validateAnimalSchema, auth.authorizeAdmin, adminControllers.addAnimal)
+router.put("/adoption/:type/edit/:id", upload.array("images", 5), parseJSONFields, attachImages,
+                                    validateAnimalSchema, auth.authorizeAdmin, adminControllers.editAnimal)
 
 module.exports = router

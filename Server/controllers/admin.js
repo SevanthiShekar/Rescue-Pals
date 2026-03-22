@@ -4,10 +4,9 @@ const User = require("../models/user")
 const Contact = require("../models/contact")
 const Subscriber = require("../models/subscriber")
 const Product = require("../models/products")
-const Cat_Dog_Rabbit = require("../models/adoption/cat_dog_rabbit")
-const Bird = require("../models/adoption/bird")
-const Fish = require("../models/adoption/fish")
+const getCollection = require("../utils/adoptionHelpers")
 
+//Read Logic
 const getUsers = async (req, res, next) => {
     try {
         const users = await User.find({}, {password: 0})
@@ -80,54 +79,29 @@ const getProducts = async (req, res, next) => {
     }
 }
 
-const getAnimals = (type) => {
-        return async (req, res, next) => {
-        try {
-            let collection;
-            switch(type)
-            {
-                case 'heros':
-                    collection = Cat_Dog_Rabbit.Hero
-                    break
-                case 'cats':
-                    collection = Cat_Dog_Rabbit.Cat
-                    break
-                case 'dogs':
-                    collection = Cat_Dog_Rabbit.Dog
-                    break
-                case 'rabbits':
-                    collection = Cat_Dog_Rabbit.Rabbit
-                    break
-                case 'birds':
-                    collection = Bird
-                    break
-                case 'fish':
-                    collection = Fish
-                    break
-                default:
-                    const error = new Error(`Couldn't Find Collection`)
-                    error.statusCode = 500
-                    throw error
-            }
+const getAnimals = async (req, res, next) => {
+    try {
+        // console.log("Called Function")
+        const collection = getCollection(req.params.type)
 
-            const data = await collection.find()
+        const data = await collection.find()
 
-            if(!data || data.length === 0)
-            {
-                const error = new Error("Cannot get adoption data")
-                error.statusCode = 400;
-                throw error;
-            }
-            // console.log(data)
-            res.status(200).json({message: "Fetched Adoption Data Successfully", data})
-            
-        } catch (error) {
-            console.error(error)
-            next(error)
+        if(!data || data.length === 0)
+        {
+            const error = new Error("Cannot get adoption data")
+            error.statusCode = 400;
+            throw error;
         }
+        // console.log(data)
+        res.status(200).json({message: "Fetched Adoption Data Successfully", data})
+        
+    } catch (error) {
+        console.error(error)
+        next(error)
     }
 }
 
+//Delete Logic
 const deleteSubscriber = async (req, res, next) => {
     try {
         const result = await Subscriber.deleteOne({ email: req.body.email });
@@ -223,6 +197,46 @@ const deleteProduct = async (req, res, next) => {
     }
 }
 
+const deleteAnimal = async (req, res, next) => {
+    try {
+        const { type, id } = req.params
+
+        const collection = getCollection(type)
+
+        const animal = await collection.findById(id)
+
+        if (!animal) {
+            const error = new Error("Animal not found")
+            error.statusCode = 404
+            throw error
+        }
+
+        // delete images from disk
+        animal.images?.forEach(img => {
+            const filePath = path.join("uploads", "adoption", type, img)
+
+            if (fs.existsSync(filePath)) {
+                fs.unlinkSync(filePath)
+            }
+        })
+
+        const result = await collection.deleteOne({ _id: id })
+
+        if (result.deletedCount === 0) {
+            const error = new Error("Could not delete animal")
+            error.statusCode = 404
+            throw error
+        }
+
+        res.status(204).json({ message: "Animal deleted successfully" })
+
+    } catch (error) {
+        console.error(error)
+        next(error)
+    }
+}
+
+//Edit Logic
 const editUser = async (req, res, next) => {
     try {
         const editedUser = req.body
@@ -267,6 +281,7 @@ const editProduct = async (req, res, next) => {
         2. You fetch the current product
         3. Remove old images
         4. Add new images*/
+
         // if new images are uploaded, delete old ones
         if (req.files && req.files.length > 0) {
             // deleting old files
@@ -304,6 +319,52 @@ const editProduct = async (req, res, next) => {
     }
 }
 
+const editAnimal = async (req, res, next) => {
+    try {
+        const { type, id } = req.params
+
+        const collection = getCollection(type)
+        const animal = await collection.findById(id)
+
+        if (!animal) {
+            const error = new Error("Animal not found")
+            error.statusCode = 404
+            throw error
+        }
+
+        // delete old images only if new uploaded
+        if (req.files && req.files.length > 0) {
+            animal.images?.forEach(img => {
+                const filePath = path.join("uploads", "adoption", type, img)
+
+                if (fs.existsSync(filePath)) {
+                    fs.unlinkSync(filePath)
+                }
+            })
+
+            req.body.images = req.files.map(file => file.filename)
+        }
+
+        const result = await collection.updateOne(
+            { _id: id },
+            { $set: req.body }
+        )
+
+        if (result.matchedCount === 0) {
+            const error = new Error("Could not update animal")
+            error.statusCode = 404
+            throw error
+        }
+
+        res.status(204).json({ message: "Animal updated successfully" })
+
+    } catch (error) {
+        console.error(error)
+        next(error)
+    }
+}
+
+//Add Logic
 const addProduct = async (req, res, next) => {
     try {
         const {
@@ -349,8 +410,35 @@ const addProduct = async (req, res, next) => {
     }
 }
 
+const addAnimal = async (req, res, next) => {
+    try {
+        const { type } = req.params
+        const collection = getCollection(type)
+
+        const imagePaths = req.files
+            ? req.files.map(file => file.filename)
+            : []
+
+        const newAnimal = new collection({
+            ...req.body,
+            images: imagePaths
+        })
+
+        await newAnimal.save()
+
+        res.status(201).json({
+            message: "Animal added successfully",
+            data: newAnimal
+        })
+
+    } catch (error) {
+        console.error(error)
+        next(error)
+    }
+}
+
 module.exports = { getUsers, getContacts, getSubscribers, getProducts, getAnimals,
-                   deleteSubscriber, deleteContact, deleteUser, deleteProduct,
-                   editUser, editProduct,
-                   addProduct
+                   deleteSubscriber, deleteContact, deleteUser, deleteProduct, deleteAnimal,
+                   editUser, editProduct, editAnimal,
+                   addProduct, addAnimal
 }

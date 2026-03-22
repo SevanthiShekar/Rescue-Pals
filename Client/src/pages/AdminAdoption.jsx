@@ -2,16 +2,32 @@ import { useEffect, useState } from "react"
 import { LocalOffer, AccessTime, MonitorWeight, Pets, Wc, ContentCut, Vaccines,
         LocationOn, Psychology, Description, Home, Healing, Replay, Image,
         Category, Notes } from "@mui/icons-material";
+import EditSquareIcon from '@mui/icons-material/EditSquare';
+import DeleteIcon from '@mui/icons-material/Delete';
+import CheckIcon from '@mui/icons-material/Check';
+import CloseIcon from '@mui/icons-material/Close';
+import Modal from '@mui/material/Modal';
+import Box from '@mui/material/Box';
+import CustomTooltip from "../components/CustomTooltip";
+import AddIcon from '@mui/icons-material/Add';
+import { toast } from "react-toastify";
 import axios from "../utils/axios"
 import DrawIcon from '@mui/icons-material/Draw';
 import Chip from "@mui/material/Chip";
 import Tooltip from "@mui/material/Tooltip";
 import "../styling/adminTable.css"
+import CustomSwiper from "../components/CustomSwiper";
 
 const AdminAdoption = () => {
 
     const [categoryAnimals, setCategoryAnimals] = useState([])
     const [activeCategory, setActiveCategory] = useState("heros");
+    const [isOpen, setIsOpen] = useState(false)
+    const [editingAnimal, setEditingAnimal] = useState({})
+    const [newAnimal, setNewAnimal] = useState(false)
+    const [arrayInput, setArrayInput] = useState("")
+    const [imagesOpen, setImagesOpen] = useState(false)
+    const [activeImages, setActiveImages] = useState([])
 
     const getCategoryAnimals = async (category) => {
         try {
@@ -28,10 +44,282 @@ const AdminAdoption = () => {
         getCategoryAnimals(category);
     }
 
+    const handleInputChange = (e) => {
+        const { name, value } = e.target
+
+        setEditingAnimal(prev => ({
+            ...prev,
+            [name]: type === "number" 
+            ? (value === "" ? "" : Number(value)) 
+            : value
+        }))
+    }
+
+    const handleNewAnimal = async (e) => {
+        try {
+            e.preventDefault();
+            // console.log("Entered Function")
+            const formData = new FormData();
+
+            Object.keys(editingAnimal).forEach(key => {
+                if (key !== "_id" && key !== "imageFiles" && key !== "images") {
+                    formData.append(key, JSON.stringify(editingAnimal[key]));
+                }
+            });
+
+            if (editingAnimal.imageFiles) {
+                editingAnimal.imageFiles.forEach(file => {
+                    formData.append("images", file);
+                });
+            }
+            // formData.forEach((value, key) => {
+            //     console.log(key, value)
+            // })
+
+            await axios.post(`/admin/adoption/${activeCategory}/add`, formData);
+
+            getCategoryAnimals(activeCategory);
+            toast.success("Animal Added Successfully");
+
+            setIsOpen(false);
+            setNewAnimal(false);
+
+        } catch (error) {
+            console.log(error);
+            toast.error(
+                <div>
+                    <div>Error Adding Animal!</div>
+                    <small>{error.response?.data?.message}</small>
+                </div>
+            );
+        }
+    };
+
+    const handleSaveAnimal = async (e, id) => {
+        try {
+            e.preventDefault();
+
+            const formData = new FormData();
+
+            Object.keys(editingAnimal).forEach(key => {
+                if (key !== "_id" && key !== "imageFiles" && key !== "images") {
+                    formData.append(key, JSON.stringify(editingAnimal[key]));
+                }
+            });
+
+            if (editingAnimal.imageFiles) {
+                editingAnimal.imageFiles.forEach(file => {
+                    formData.append("images", file);
+                });
+            }
+            // formData.forEach((value, key) => {
+            //     console.log(key, value)
+            // })
+
+            await axios.put(
+                `/admin/adoption/${activeCategory}/edit/${id}`,
+                formData
+            );
+
+            getCategoryAnimals(activeCategory);
+            toast.success("Animal Updated Successfully");
+            setIsOpen(false);
+
+        } catch (error) {
+            console.log(error);
+            toast.error(
+                <div>
+                    <div>Error Adding Animal!</div>
+                    <small>{error.response?.data?.message}</small>
+                </div>);
+        }
+    };
+
+    const addNewAnimal = () => {
+        setIsOpen(true)
+        setEditingAnimal({})
+        setNewAnimal(true)
+    }
+
+    const handleEdit = (animal) => {
+        setIsOpen(true)
+        setEditingAnimal(animal)
+        setNewAnimal(false);
+    }
+
+    const deleteAnimal = async (id) => {
+        try {
+            await axios.delete(`/admin/adoption/${activeCategory}/${id}`)
+            getCategoryAnimals(activeCategory)
+            toast.success("Deleted Successfully")
+        } catch (error) {
+            console.log(error)
+            toast.error("Error deleting")
+        }
+    }
+
+    const getNestedValue = (path, obj) =>
+        path.split(".").reduce((o, k) => o?.[k], obj);
+
+    const setNestedValue = (path, value) => {
+        const keys = path.split(".");
+
+        setEditingAnimal(prev => {
+            const updated = { ...prev };
+            let current = updated;
+
+            keys.slice(0, -1).forEach(k => {
+                current[k] = { ...current[k] };
+                current = current[k];
+            });
+
+            current[keys[keys.length - 1]] = value;
+            return updated;
+        });
+    };
+
+    const renderBooleanField = (field) => {
+        const value = getNestedValue(field.valueKey, editingAnimal);
+
+        return (
+            <>
+                <div style={{ display: "flex", gap: "20px" }}>
+                    <label>
+                        <input
+                            type="radio" required autoComplete="off"
+                            checked={value === true}
+                            onChange={() => setNestedValue(field.valueKey, true)}
+                        />
+                        Yes
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio" required autoComplete="off"
+                            checked={value === false}
+                            onChange={() => setNestedValue(field.valueKey, false)}
+                        />
+                        No
+                    </label>
+                </div>
+
+                {value === true &&
+                    field.nested?.map(nested => {
+                        const nestedValue = getNestedValue(nested.key, editingAnimal);
+
+                        return (
+                            <div key={nested.key}>
+                                <label>{nested.label}</label>
+
+                                {nested.type === "textarea" ? (
+                                    <textarea
+                                        placeholder={`Enter ${nested.label}`}
+                                        value={nestedValue || ""} required autoComplete="off"
+                                        onChange={(e) =>
+                                            setNestedValue(nested.key, e.target.value)
+                                        }
+                                    />
+                                ) : (
+                                    <input
+                                        type="text" required autoComplete="off"
+                                        placeholder={`Enter ${nested.label}`}
+                                        value={nestedValue || ""}
+                                        onChange={(e) =>
+                                            setNestedValue(nested.key, e.target.value)
+                                        }
+                                    />
+                                )}
+                            </div>
+                        );
+                    })}
+            </>
+        );
+    };
+
+    const renderArrayField = (field) => {
+        const values = editingAnimal[field.key] || [];
+
+        //function within a function cause if you were to move it outside, 
+        //you'd have to pass a lot of parameters
+        const addValue = () => {
+            if (!arrayInput.trim()) return;
+
+            setEditingAnimal(prev => ({
+                ...prev,
+                [field.key]: [...values, arrayInput.trim()]
+            }));
+
+            setArrayInput("");
+        };
+
+        const removeValue = (index) => {
+            const updated = [...values];
+            updated.splice(index, 1);
+
+            setEditingAnimal(prev => ({
+                ...prev,
+                [field.key]: updated
+            }));
+        };
+
+        return (
+            <>
+                <input
+                    type="text"
+                    placeholder="Press Enter to add"
+                    autoComplete="off"
+                    value={arrayInput}
+                    onChange={(e) => setArrayInput(e.target.value)}
+                    onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                            e.preventDefault();
+                            addValue();
+                        }
+                    }}
+                />
+
+                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginTop: "8px" }}>
+                    {values.map((item, index) => (
+                        <Chip
+                            key={index}
+                            label={item}
+                            onDelete={() => removeValue(index)}
+                            size="small"
+                        />
+                    ))}
+                </div>
+            </>
+        );
+    };
+
+    const renderImageField = () => {
+        return (
+            <>   
+                <br></br>
+                <input
+                    style={{marginTop: "5px"}}
+                    type="file"
+                    multiple
+                    required={newAnimal}
+                    onChange={(e) =>
+                        setEditingAnimal(prev => ({
+                            ...prev,
+                            imageFiles: Array.from(e.target.files)
+                        }))
+                    }
+                /><br></br>
+                {newAnimal ? <></> : <label><small>Note: Adding new images will remove existing ones.</small></label>}
+            </>
+        );
+    };
+
     let type = "animal"
     switch(activeCategory)
     {
-        case "heros", "cats", "dogs", "rabbits":
+        case "heros":
+        case "cats":
+        case "dogs":
+        case "rabbits":
             type = "animal"
             break
         case "birds":
@@ -89,6 +377,83 @@ const AdminAdoption = () => {
             { key: "personality", label: "Personality", icon: Psychology },
             { key: "story", label: "Story", icon: Description },
             { key: "images", label: "Images", icon: Image }
+        ]
+    };
+
+    const formConfig = {
+        animal: [
+            { key: "name", label: "Name", type: "text" },
+            { key: "age", label: "Age", type: "text" },
+            { key: "breed", label: "Breed", type: "text" },
+            { key: "sex", label: "Sex", type: "text" },
+            { key: "weight", label: "Weight", type: "number" },
+            { key: "location", label: "Location", type: "text" },
+            { key: "personality", label: "Personality", type: "array" },
+            { key: "story", label: "Story", type: "textarea" },
+            {
+                key: "neutered",
+                label: "Neutered",
+                type: "boolean",
+                valueKey: "neutered"
+            },
+            {
+                key: "vaccination",
+                label: "Vaccinated",
+                type: "boolean",
+                valueKey: "vaccination.vaccinated",
+                nested: [
+                    { key: "vaccination.clinic", label: "Clinic", type: "text" }
+                ]
+            },
+            {
+                key: "fostered",
+                label: "Fostered",
+                type: "boolean",
+                valueKey: "fostered.is_fostered",
+                nested: [
+                    { key: "fostered.notes", label: "Foster Notes", type: "textarea" }
+                ]
+            },
+            {
+                key: "special_needs",
+                label: "Special Needs",
+                type: "boolean",
+                valueKey: "special_needs.has_special_needs",
+                nested: [
+                    { key: "special_needs.notes", label: "Needs Notes", type: "textarea" }
+                ]
+            },
+            {
+                key: "returned",
+                label: "Returned",
+                type: "boolean",
+                valueKey: "returned.was_returned",
+                nested: [
+                    { key: "returned.reason", label: "Return Reason", type: "textarea" }
+                ]
+            },
+            { key: "images", label: "Images", type: "images" }
+        ],
+
+        bird: [
+            { key: "name", label: "Name", type: "text" },
+            { key: "age", label: "Age", type: "text" },
+            { key: "breed", label: "Breed", type: "text" },
+            { key: "sex", label: "Sex", type: "text" },
+            { key: "location", label: "Location", type: "text" },
+            { key: "personality", label: "Personality", type: "array" },
+            { key: "story", label: "Story", type: "textarea" },
+            { key: "images", label: "Images", type: "images" }
+        ],
+
+        fish: [
+            { key: "name", label: "Name", type: "text" },
+            { key: "age", label: "Age", type: "text" },
+            { key: "species", label: "Species", type: "text" },
+            { key: "location", label: "Location", type: "text" },
+            { key: "personality", label: "Personality", type: "array" },
+            { key: "story", label: "Story", type: "textarea" },
+            { key: "images", label: "Images", type: "images" }
         ]
     };
 
@@ -202,7 +567,34 @@ const AdminAdoption = () => {
             </>
         : null}
 
-        {/* <td>{data.images?.length ?? 0}</td> */}
+        <td style={{textAlign: "center"}}>
+            <CustomTooltip title="View Images">
+                <Chip
+                    size="small" variant="outlined"
+                    label="View" color="info"
+                    onClick={() => 
+                        {setImagesOpen(true)
+                            setActiveImages(data.images)
+                        }}
+                    />
+            </CustomTooltip>
+        </td>
+
+        <td style={{textAlign: "center"}}>
+            <div className="buttons">
+                <CustomTooltip title="Edit Animal">
+                    <div className="edit-button" onClick={() => handleEdit(data)}>
+                        <EditSquareIcon fontSize="xs"/>Edit
+                    </div>
+                </CustomTooltip>
+
+                <CustomTooltip title="Delete Animal">
+                    <div className="delete-button" onClick={() => deleteAnimal(data._id)}>
+                        <DeleteIcon fontSize="xs"/>Delete
+                    </div>
+                </CustomTooltip>
+            </div>
+        </td>
 
     </tr>
     ));
@@ -214,13 +606,82 @@ const AdminAdoption = () => {
 
     return(
     <div>
+        <Modal open={isOpen} onClose={() => setIsOpen(false)}>
+            <Box className="modal-box" style={{height: "90vh"}}>
+                <h1 className="modal-heading">
+                    {newAnimal ? `ADD ${activeCategory !== "fish" ? activeCategory.toUpperCase().slice(0,-1) : activeCategory.toUpperCase()}`
+                               : `EDIT ${activeCategory !== "fish" ? activeCategory.toUpperCase().slice(0,-1) : activeCategory.toUpperCase()}`}
+                </h1>
+
+                <form className="modal-form" onSubmit={ newAnimal ? 
+                                                            (e) => handleNewAnimal(e) :
+                                                            (e) => handleSaveAnimal(e, editingAnimal._id)
+                                                      }>
+                {formConfig[type].map(field => (
+                    <div key={field.key} style={{marginBottom: "10px"}}>
+                        <label>{field.label}</label>
+
+                        {field.type === "images" ? (
+                            renderImageField()
+                        ) : field.type === "textarea" ? (
+                            <textarea
+                                style={{height: "100px"}}
+                                name={field.key} required autoComplete="off"
+                                value={editingAnimal[field.key] || ""}
+                                onChange={handleInputChange}
+                                placeholder={`Enter Animal's ${field.label}`}
+                            />
+                        ) : field.type === "boolean" ? (
+                                renderBooleanField(field)
+                        ) : field.type === "array" ? (
+                                renderArrayField(field)
+                        ) : (
+                            <input
+                                type={field.type}
+                                placeholder={`Enter ${field.label}`}
+                                name={field.key} required autoComplete="off"
+                                value={editingAnimal[field.key] || ""}
+                                onChange={handleInputChange}
+                            />
+                        )}
+                    </div>
+                ))}
+                    <div className="buttons">
+                        <>
+                            <button type="submit" className="save-button">
+                                <CheckIcon/>
+                                {newAnimal ? "Add Animal" : "Save Changes"}
+                            </button>
+
+                            <div
+                                className="cancel-button"
+                                onClick={() => {
+                                    setIsOpen(false)
+                                    setNewAnimal(false)
+                                }}
+                            >
+                                <CloseIcon/>Discard Changes
+                            </div>
+                        </>
+                    </div>
+                </form>
+            </Box>
+        </Modal>
+        <Modal open={imagesOpen} onClose={() => setImagesOpen(false)}>
+            <Box className="modal-box">
+                <CustomSwiper images={activeImages} folder="adoption" subfolder={activeCategory}/>
+            </Box>
+        </Modal>
         <div className="categories">
             <div className={`category ${activeCategory === "heros" ? "active" : ""}`} onClick={() => handleCategoryClick("heros")}><h1>HEROS</h1></div>
             <div className={`category ${activeCategory === "cats" ? "active" : ""}`} onClick={() => handleCategoryClick("cats")}><h1>CATS</h1></div>
             <div className={`category ${activeCategory === "dogs" ? "active" : ""}`} onClick={() => handleCategoryClick("dogs")}><h1>DOGS</h1></div>
             <div className={`category ${activeCategory === "birds" ? "active" : ""}`} onClick={() => handleCategoryClick("birds")}><h1>BIRDS</h1></div>
             <div className={`category ${activeCategory === "rabbits" ? "active" : ""}`} onClick={() => handleCategoryClick("rabbits")}><h1>RABBITS</h1></div>
-            <div className={`category ${activeCategory === "fish" ? "active" : ""}`} onClick={() => handleCategoryClick("fish")}><h1>FISH & REPTILES</h1></div>              
+            <div className={`category ${activeCategory === "fish" ? "active" : ""}`} onClick={() => handleCategoryClick("fish")}><h1>FISH & REPTILES</h1></div>      
+            <div className="add_button" onClick={addNewAnimal}>
+                <AddIcon/>ADD ANIMAL
+            </div>        
         </div>
         <div className="table-wrapper-1">
             <table>
