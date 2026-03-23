@@ -13,10 +13,12 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart'
 import Badge from '@mui/material/Badge';
 import ListItemIcon from "@mui/material/ListItemIcon"
 import ListItemText from "@mui/material/ListItemText"
+import BackdropContent from "./BackdropContent"
+import Backdrop from '@mui/material/Backdrop';
 
 const Navigation = () => {
 
-    const {isLoggedIn, user} = useUser()
+    const {isLoggedIn, user, loading} = useUser()
     const [anchorEl, setAnchorEl] = useState(null)
     const isOpen = Boolean(anchorEl)
     const isAdmin = user?.isAdmin
@@ -85,7 +87,7 @@ const Navigation = () => {
             <Link to="/cart" className="user-links">
                 <MenuItem>
                     <ListItemIcon>
-                        <Badge badgeContent={user.cart.length} color="success">
+                        <Badge badgeContent={user?.cart?.length || 0} color="success">
                             <ShoppingCartIcon fontSize="small" />
                         </Badge>
                     </ListItemIcon>
@@ -104,6 +106,11 @@ const Navigation = () => {
     </>
 
     return(<>
+        <Backdrop
+            sx={(theme) => ({ backgroundColor: '#f298ae50', zIndex: theme.zIndex.drawer + 1 })}
+            open={loading}>
+            <BackdropContent title="Setting Things Up"/>
+        </Backdrop>
         <nav className="navbar">
             <div className="nav-sec1">
                 <Link to="/" className="nav-item">Home</Link>

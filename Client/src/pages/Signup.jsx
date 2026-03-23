@@ -7,6 +7,8 @@ import { useNavigate } from "react-router-dom"
 import { useUser } from "../utils/contexts/userContext"
 import axios from "../utils/axios"
 import { toast } from "react-toastify"
+import Backdrop from '@mui/material/Backdrop';
+import BackdropContent from "../components/BackdropContent"
 
 const Signup = () => {
     const [user, setUser] = useState({
@@ -18,7 +20,8 @@ const Signup = () => {
 
     const navigate = useNavigate()
 
-    const {setLoggedIn, isLoggedIn} = useUser()
+    const {setLoggedIn, isLoggedIn, checkAuth} = useUser()
+    const [isLoading, setIsLoading] = useState(false)
 
     const handleInputChange = (event) => {
         let name = event.target.name
@@ -33,14 +36,17 @@ const Signup = () => {
         event.preventDefault();
         // console.log(user);
         try {
+            setIsLoading(true)
             const _ = await axios.post("/register", user)
             //console.log("Response: ",response)
             setLoggedIn(true)
+            await checkAuth()
             setUser({username: "", email: "", phone: "", password: ""})
             toast.success(<div>
                 <div>Registered Successfully!</div>
                 <small>Redirected you to the home page.</small>
             </div>)
+            setIsLoading(false)
             navigate("/")
         } catch (error) {
             console.log(error)
@@ -64,6 +70,11 @@ const Signup = () => {
         }, [isLoggedIn])
 
     return (<>
+        <Backdrop
+            sx={(theme) => ({ backgroundColor: '#f298ae50', zIndex: theme.zIndex.drawer + 1 })}
+            open={isLoading}>
+            <BackdropContent title="Signing Up"/>
+        </Backdrop>
         <Introduction heading="Join the Pack!"
                       subHeading="Create your account and start making tails wag, hearts happy, and lives brighter today."/>
         <div className="signup-section">

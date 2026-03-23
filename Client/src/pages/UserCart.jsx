@@ -32,7 +32,7 @@ const UserCart = () => {
     }
 
     useEffect(() => {
-        // console.log(isLoggedIn)
+        console.log("From cart",isLoggedIn)
         if(!isLoggedIn)
         {
             toast.info("Please Login to access your cart.")

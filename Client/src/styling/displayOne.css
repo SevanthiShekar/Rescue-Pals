@@ -9,7 +9,8 @@
 .heart-icon{
     position: absolute;
     top: 10px;
-    left: 465px;
+    left: 455px;
+    z-index: 1;
 }
 .first-set-info .buttons{
     display: flex;
@@ -71,5 +72,5 @@
 .adoption-swiper{
     flex: 0 0 500px;   /* prevents flex shrink */
     width: 500px;
-    z-index: 0;
+    z-index: -1;
 }

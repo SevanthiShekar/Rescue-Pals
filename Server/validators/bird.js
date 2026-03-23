@@ -28,8 +28,7 @@ const birdSchema = z.object({
     personality: z.array(z.string())
         .min(1, { message: "Must contain at least one tag" }),
 
-    images: z.array(z.string())
-        .min(1, { message: "Must contain at least one image" }),
+    images: z.array(z.string()).optional(),
 })
 
 module.exports = birdSchema

@@ -10,17 +10,19 @@ import { useUser } from "../utils/contexts/userContext";
 import { toast } from "react-toastify";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect } from "react"
-import CircularProgress from '@mui/material/CircularProgress';
 
 const Admin = () => {
 
-    const {user, isLoggedIn} = useUser()
+    const {user, isLoggedIn, loading} = useUser()
     const navigate = useNavigate()
     
     const location = useLocation()
 
     // console.log(user)
+    // console.log(isLoggedIn)
     useEffect(() => {
+        if (loading) return
+
         if(!isLoggedIn)
         {
             toast.info("Please Login to view this page.")
@@ -38,7 +40,7 @@ const Admin = () => {
         }
 
         
-    }, [user, location.pathname, isLoggedIn])
+    }, [user, location.pathname, isLoggedIn, loading])
 
     const styles = {flexDirection: "column", 
                     gap: "30px",

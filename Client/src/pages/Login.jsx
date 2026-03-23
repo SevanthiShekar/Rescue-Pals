@@ -7,6 +7,8 @@ import axios from "../utils/axios"
 import { useUser } from "../utils/contexts/userContext"
 import "../styling/login.css"
 import { toast } from "react-toastify"
+import Backdrop from '@mui/material/Backdrop';
+import BackdropContent from "../components/BackdropContent"
 
 const Login = () => {
 
@@ -16,6 +18,7 @@ const Login = () => {
         })
     
     const navigate = useNavigate()
+    const [isLoading, setIsLoading] = useState(false)
 
     const {setLoggedIn, isLoggedIn, checkAuth} = useUser()
 
@@ -32,6 +35,7 @@ const Login = () => {
         event.preventDefault();
         // console.log(user);
         try {
+            setIsLoading(true)
             const response = await axios.post("/login", user)
             //console.log("Response: ",response)
             //console.log(response.data)
@@ -42,6 +46,7 @@ const Login = () => {
                 <div>{response.data.message}!</div>
                 <small>Redirected you to the home page.</small>
             </div>)
+            setIsLoading(false)
             navigate("/")
         } catch (error) {
             console.log(error)
@@ -65,6 +70,11 @@ const Login = () => {
     }
 
     return(<>
+        <Backdrop
+            sx={(theme) => ({ backgroundColor: '#f298ae50', zIndex: theme.zIndex.drawer + 1 })}
+            open={isLoading}>
+            <BackdropContent title="Logging In"/>
+        </Backdrop>
         <Introduction heading="Welcome Back, Friend!"
                       subHeading="Log in to continue your journey with pets waiting for love, we’ve missed you!"/>
         <div className="login-section">

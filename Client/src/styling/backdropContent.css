@@ -1,0 +1,41 @@
+.footsteps{
+    display: flex;
+    flex-direction: column;
+}
+.footsteps .step2
+{
+    margin-left: 80px;
+    margin-top: -20px;
+    height: 60px;
+    width: 60px;
+    animation: fade 1.5s ease-in infinite forwards;
+}
+.footsteps .step1
+{
+    height: 80px;
+    width: 80px;
+    animation: fade 1.5s ease-in 1s infinite forwards;
+}
+.backdrop-content
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.backdrop-content h1{
+    font-family: "Exo 2";
+}
+.backdrop-content p{
+    font-family: "Alegreya Sans";
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+@keyframes fade {
+    from{
+        opacity: 1;
+    }
+    to{
+        opacity: 0;
+    }
+}
