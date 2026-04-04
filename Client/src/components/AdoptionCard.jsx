@@ -20,7 +20,7 @@ const AdoptionCard = ({details={}, type=""}) => {
     // : [details.personality];
     
     return(<div className="adoption-card">
-                <img src={`http://localhost:4040/uploads/adoption/${type}/${details.images[0]}`} alt="Pet Image"></img>
+                <img src={`${import.meta.env.VITE_API_URL}/uploads/adoption/${type}/${details.images[0]}`} alt="Pet Image"></img>
                 <h1>{details.name}</h1>
                 <div className="first-line">
                     <p><span>Age: </span>{details.age}</p>

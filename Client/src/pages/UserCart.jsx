@@ -67,7 +67,7 @@ const UserCart = () => {
             <>
                 <Link to={`/products/${item.category}/${item._id}`} className="fav-links">
                     <Badge badgeContent={item.count} overlap="circular" color="success">
-                        <img src={`http://localhost:4040/uploads/products/${item.images[0]}`} />
+                        <img src={`${import.meta.env.VITE_API_URL}/uploads/products/${item.images[0]}`} />
                     </Badge>
                     <div className="prod-info">
                         <h1>{item.name} <Chip size="small" variant="outlined" label={item.category[0].toUpperCase() + item.category.slice(1)} color="info"/></h1>

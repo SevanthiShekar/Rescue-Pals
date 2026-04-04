@@ -67,7 +67,7 @@ const Products = () => {
                 </div> :
                 <Link to={`/products/merch/${m._id}`} className="productlink" key={m._id}>
                 <div className="product-card">
-                    <img src={`http://localhost:4040/uploads/products/${m.images[0]}`}></img>
+                    <img src={`${import.meta.env.VITE_API_URL}/uploads/products/${m.images[0]}`}></img>
                     <h1 className="title">{m.name} | {m.quantity}</h1>
                     <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{m.rating} <small>({m.numReviews} Reviews)</small></h1>
                     <p><CurrencyRupeeIcon fontSize="small"/>{m.price.toLocaleString("en-IN")}</p>
@@ -126,7 +126,7 @@ const Products = () => {
             </div> :
             <Link to={`/products/${activeCategory}/${prod._id}`} className="productlink" key={prod._id}>
             <div className="product-card">
-                <img src={`http://localhost:4040/uploads/products/${prod.images[0]}`}></img>
+                <img src={`${import.meta.env.VITE_API_URL}/uploads/products/${prod.images[0]}`}></img>
                 <h1 className="title">{prod.name} | {prod.quantity}</h1>
                 <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{prod.rating} <small>({prod.numReviews} Reviews)</small></h1>
                 <p><CurrencyRupeeIcon fontSize="small"/>{prod.price.toLocaleString("en-IN")}</p>

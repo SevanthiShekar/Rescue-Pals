@@ -151,7 +151,7 @@ const UserProfile = () => {
                     : 
                     <>
                         <Link to={url} className="fav-links">
-                            <img src={`http://localhost:4040/uploads/adoption/${category[0].toLowerCase() + category.slice(1)}/${fav.image}`}/>
+                            <img src={`${import.meta.env.VITE_API_URL}/uploads/adoption/${category[0].toLowerCase() + category.slice(1)}/${fav.image}`}/>
                             <div className="animal-info">
                                 <h1>{fav.animalName}</h1>
                                 <Chip size="small" variant="outlined" label={category} color="info" />
