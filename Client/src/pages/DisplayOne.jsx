@@ -155,7 +155,7 @@ const DisplayOne = () => {
                             <Button title={buttonLoading? "ADDING TO FAVOURITES..." : "ADD TO FAVOURITES"} color="#D2607C"/>
                         </div>
                         }
-                        <Link to={`https://rescue-pals-sevanthishekar.vercel.app/complete-application`}
+                        <Link to={`/complete-application`}
                               state={{
                                         data,
                                         from: location.pathname,

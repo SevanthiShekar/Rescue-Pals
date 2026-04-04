@@ -139,7 +139,7 @@ const UserCart = () => {
     return(<>
         <Introduction heading="Your Goodies Basket" subHeading="All your chosen treats and treasures are waiting here, just one step away from making tails wag!"/>
        { fetching ?  
-       <div className="loading-text">
+       <div className="loading-text" style={{textAlign: "center"}}>
             <CircularProgress size="30px" color="success"/>
             <p>Fetching you cart...</p>
         </div>  :
