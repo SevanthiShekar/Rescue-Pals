@@ -1,7 +1,7 @@
 import Introduction from "../components/Introduction"
 import SectionHeading from "../components/SectionHeading"
 import Button from "../components/Button"
-import "../styling/SupportAndContact.css"
+import "../styling/support-contact.css"
 import landf from "../assets/Images/about&contact/l&f.jpg"
 import { useEffect, useState } from "react"
 import Accordion from '@mui/material/Accordion';
