@@ -8,7 +8,7 @@ import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import CancelIcon from '@mui/icons-material/Cancel';
 import CloseIcon from '@mui/icons-material/Close';
 import EditSquareIcon from '@mui/icons-material/EditSquare';
-import "../styling/profilePage.css"
+import "../styling/profile-page.css"
 import axios from "../utils/axios"
 // import image from "../assets/Images/adoption/echo.jpeg"
 import Chip from "@mui/material/Chip";

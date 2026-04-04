@@ -1,5 +1,5 @@
 import marker from "../assets/Images/marker.png"
-import "../styling/sectionHeading.css"
+import "../styling/section-heading.css"
 
 const SectionHeading = ({title=""}) => {
     return(<>

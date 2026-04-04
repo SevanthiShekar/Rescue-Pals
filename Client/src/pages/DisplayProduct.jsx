@@ -10,7 +10,7 @@ import GridViewIcon from '@mui/icons-material/GridView';
 import StoreIcon from '@mui/icons-material/Store';
 import ContentPasteIcon from '@mui/icons-material/ContentPaste';
 import InventoryIcon from '@mui/icons-material/Inventory';
-import "../styling/DisplayProduct.css"
+import "../styling/display-product.css"
 import { useUser } from "../utils/contexts/userContext"
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify"

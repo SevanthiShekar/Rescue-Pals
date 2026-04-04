@@ -1,4 +1,4 @@
-import "../styling/adoptionCard.css"
+import "../styling/adoption-card.css"
 import PrimaryLink from "../components/PrimaryLink"
 // import image from "../assets/Images/adoption/nimbus.jpg"
 

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react"
 import axios from "../utils/axios"
 import { Link, useNavigate, useParams } from "react-router-dom"
 // import image from "../assets/Images/adoption/echo.jpeg"
-import "../styling/displayOne.css"
+import "../styling/display-one.css"
 import Button from "../components/Button"
 import BeenhereIcon from '@mui/icons-material/Beenhere';
 import PetsIcon from '@mui/icons-material/Pets';
