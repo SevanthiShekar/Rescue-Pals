@@ -144,7 +144,7 @@ const deleteUser = async (req, res, next) => {
         acknowledged: true,
         deletedCount: 1
         } */
-       console.log("Entered Function")
+    //    console.log("Entered Function")
         const result = await User.deleteOne({ _id: req.params.id })
 
         if (result.deletedCount === 0) {

@@ -60,7 +60,7 @@ const UserApplication = () => {
         try {
             setIsLoading(true)
             const response = await axios.get("/application/me")
-            console.log(response)
+            // console.log(response)
             setApplications(response.data.applications)
         } catch (error) {
             console.log(error)

@@ -166,9 +166,9 @@ const AdminProducts = () => {
                     formData.append("images", file)
                 })
             }
-            formData.forEach((value, key) => {
-                console.log(key, value)
-            })
+            // formData.forEach((value, key) => {
+            //     console.log(key, value)
+            // })
 
             await axios.put(`/admin/products/edit/${id}`, formData)
             fetchProducts()

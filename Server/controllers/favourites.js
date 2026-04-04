@@ -21,7 +21,7 @@ const getFavourites = async (req, res, next) => {
                 "Fish": Fish, "Hero": animalCollections.Hero
             }
     
-            console.log(user)
+            // console.log(user)
             const userFavourites = await Promise.all(user.favourites.map(async (favourite) => {
                 const Model = collections[favourite.category]
                 const animalData = await Model.findById(favourite.animalId)
