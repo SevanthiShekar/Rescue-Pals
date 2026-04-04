@@ -50,6 +50,7 @@ const Login = () => {
             navigate("/")
         } catch (error) {
             console.log(error)
+            setIsLoading(false)
             toast.error(
                 error.response?.data?.message || "Login failed"
             );

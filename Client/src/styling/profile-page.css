@@ -78,7 +78,8 @@
 .fav-grid .loading-text {
     font-family: "Alegreya Sans";
     font-size: 17px;
-    margin: 40px 0px;
+    text-align: center;
+    margin: 20px 10px;
 }
 .fav-links {
     text-decoration: none;
