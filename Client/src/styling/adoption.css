@@ -86,3 +86,14 @@
     font-family: "Alegreya Sans";
     font-size: 17px;
 }
+
+@media (max-width: 500px) {
+    .ex-heros, .cats, .dogs, .birds, .fish, .rabbits{
+        margin: 10px 0px 20px 25px;
+        grid-template-columns: repeat(1, 275px);
+        grid-gap: 10px;
+    }
+    .all-button{
+        margin-left: 35vw;
+    }
+}

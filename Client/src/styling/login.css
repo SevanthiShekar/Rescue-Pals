@@ -40,3 +40,23 @@
   outline: none;
 }
 
+@media (max-width: 500px) {
+    .login-section
+    {
+        flex-direction: column-reverse;
+        margin: 10px;
+    }
+    .login-section img{
+        height: 300px;
+        width: 300px;
+        margin-top: 20px;
+    }
+    .login-form
+    {
+        margin-left: 0px;
+        width: 350px;
+    }
+    .login-form input{
+        width: 300px;
+    }
+}

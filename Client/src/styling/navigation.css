@@ -1,6 +1,8 @@
 .navbar{
     display: flex;
-    width: 90%;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
 }
 .nav-sec1{
     display: flex;
@@ -32,3 +34,36 @@
 .user-links{
     text-decoration: none;
 }
+
+/* Desktop: Hide Hamburger */
+.hamburger-menu {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .hamburger-menu {
+        display: block;
+        flex: 1; /* Takes up left side space */
+    }
+    .nav-sec2 {
+        flex: 1;
+        justify-content: flex-end; /* Takes up right side space */
+    }
+    .nav-sec1 {
+        display: none; /* Hide by default */
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        z-index: 100;
+        gap: 20px;
+    }
+    .nav-sec1.active {
+        display: flex; /* Show when hamburger is clicked */
+    }
+}
+

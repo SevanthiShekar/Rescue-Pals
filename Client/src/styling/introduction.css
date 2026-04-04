@@ -13,3 +13,9 @@
     font-size: 18px;
     margin-top: 10px;
 }
+
+@media (max-width: 500px) {
+    .introduction{
+        margin-left: 20px;
+    }
+}

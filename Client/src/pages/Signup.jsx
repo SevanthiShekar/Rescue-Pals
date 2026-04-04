@@ -57,12 +57,6 @@ const Signup = () => {
         }
     }
 
-    const styles = {
-        width: "300px",
-        marginTop: "10px",
-        marginLeft: "70px"
-    }
-
     useEffect(()=> {
             if(isLoggedIn)
             {
@@ -100,7 +94,7 @@ const Signup = () => {
                 <input type="password" id="password" placeholder="Enter Password"
                         minLength={7} maxLength={1024} autoComplete="off" required
                         name="password" value = {user.password} onChange={handleInputChange}></input>
-                <Button title="SIGN UP" color="#D2607C" style={styles}/>
+                <Button title="SIGN UP" color="#D2607C" style={{margin: "15px 50px"}}/>
             </form>
         </div>
     </>)

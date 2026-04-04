@@ -40,3 +40,26 @@
   outline: none;
 }
 
+
+@media (max-width: 500px)
+{
+    .signup-section
+    {
+        flex-direction: column-reverse;
+        margin-top: 15px;
+        margin-bottom: 20px;
+    }
+    .signup-section img{
+        height: 250px;
+        width: 250px;
+        margin-top: 20px;
+    }
+    .signup-form
+    {
+        width: 350px;
+        margin-left: 0px;
+    }
+    .signup-form input{
+        width: 300px;
+    }
+}

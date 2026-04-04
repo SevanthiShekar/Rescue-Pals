@@ -239,3 +239,94 @@
         transform: translateY(0) scale(1);
     }
 }
+
+@media (max-width: 500px) {
+    .hero-section
+    {
+        margin: 10px;
+        flex-direction: column;
+        text-align: center;
+        gap:10px;
+    }
+    .banner-info{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    .banner-info h1
+    {
+        font-size: 28px;
+    }
+    .banner-info p{
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+    .hero-section img{
+        width: 350px;
+        height: 225px;
+    }
+    .pets{
+        scroll-margin-top: 10px;
+    }
+    .pets h1, .companies h1, .adoption-process h1, .testimnoials h1{
+        font-size: 22px;
+    }
+    .pet-cards{
+        flex-direction: column;
+        align-items: center;
+        height: 850px;
+    }
+    .step{
+        gap: 5px;
+        padding: 10px;
+    }
+    .step:nth-child(even) {
+        margin-left: 5px;
+    }
+    .step:nth-child(odd) {
+        margin-right: 5px;
+    }
+    .test-card{
+        width: 350px;
+        height: 450px;
+    }
+    .test-card img{
+        width: 300px;
+        height: 175px;
+        border-radius: 10px;
+        margin: 10px 0px 10px -3px;
+    }
+    .test-info{
+        font-family: "Alegreya Sans";
+        font-size: 16px;
+        margin-top: -20px;
+    }
+    .test-info p:nth-child(2) { margin-top: 0px;}
+    .test-img_info{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+        margin-top: 5px;
+    }
+    @keyframes card1 {
+        to {
+            transform: translateY(-220%);
+        }
+    }
+    @keyframes card2 {
+        to {
+            transform: translateY(-110%);
+        }
+    }
+    @keyframes card4 {
+        to {
+            transform: translateY(220%);
+        }
+    }
+    @keyframes card5 {
+        to {
+            transform: translateY(110%);
+        }
+    }
+}

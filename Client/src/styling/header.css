@@ -1,12 +1,25 @@
 header{
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 20px;
 }
-img
+header img
 {
-    width: 130px;
-    height: 60px;
-    margin-left: 10px;
+    width: 100px;
+    height: 40px;
     margin-top: 5px;
+    margin-left: 15px;
+    position: absolute;
+    transform: translateX(30%);
+}
+
+/*This is for Desktop*/
+@media (min-width: 769px) {
+header img {
+        width: 130px;
+        height: 60px;
+        position: static; /* Let it flow naturally on big screens */
+        transform: none;
+    }
 }

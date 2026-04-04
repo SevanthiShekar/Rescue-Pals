@@ -15,11 +15,14 @@ import ListItemIcon from "@mui/material/ListItemIcon"
 import ListItemText from "@mui/material/ListItemText"
 import BackdropContent from "./BackdropContent"
 import Backdrop from '@mui/material/Backdrop';
+import MenuIcon from '@mui/icons-material/Menu'; 
+import IconButton from '@mui/material/IconButton';
 
 const Navigation = () => {
 
     const {isLoggedIn, user} = useUser()
     const [anchorEl, setAnchorEl] = useState(null)
+    const [mobileOpen, setMobileOpen] = useState(false);
     const isOpen = Boolean(anchorEl)
     const isAdmin = user?.isAdmin
 
@@ -111,14 +114,19 @@ const Navigation = () => {
             open={loading}>
             <BackdropContent title="Setting Things Up"/>
         </Backdrop> */}
+        <div className="hamburger-menu">
+                <IconButton onClick={() => setMobileOpen(!mobileOpen)}>
+                    <MenuIcon sx={{ color: '#49926F', fontSize: 32 }} />
+                </IconButton>
+        </div>
         <nav className="navbar">
-            <div className="nav-sec1">
-                <Link to="/" className="nav-item">Home</Link>
-                <Link to="/adoption" className="nav-item">Adoption</Link>
-                <Link to="/products" className="nav-item">Products</Link>
-                <Link to="/about" className="nav-item">About</Link>
-                <Link to="/support&contact" className="nav-item">Support&Contact</Link>
-                {isAdmin && <Link to="/admin" className="nav-item">Admin</Link>}
+            <div className={`nav-sec1 ${mobileOpen ? "active" : ""}`}>
+                <Link to="/" className="nav-item" onClick={() => setMobileOpen(false)}>Home</Link>
+                <Link to="/adoption" className="nav-item" onClick={() => setMobileOpen(false)}>Adoption</Link>
+                <Link to="/products" className="nav-item" onClick={() => setMobileOpen(false)}>Products</Link>
+                <Link to="/about" className="nav-item" onClick={() => setMobileOpen(false)}>About</Link>
+                <Link to="/support&contact" className="nav-item" onClick={() => setMobileOpen(false)}>Support&Contact</Link>
+                {isAdmin && <Link to="/admin" className="nav-item" onClick={() => setMobileOpen(false)}>Admin</Link>}
             </div>
             <div className="nav-sec2">
                 {buttons}

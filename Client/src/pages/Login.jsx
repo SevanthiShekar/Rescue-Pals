@@ -64,12 +64,6 @@ const Login = () => {
         }
     }, [isLoggedIn])
     
-    const styles = {
-        width: "300px",
-        marginTop: "10px",
-        marginLeft: "70px"
-    }
-
     return(<>
         <Backdrop
             sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
@@ -90,7 +84,7 @@ const Login = () => {
                 <input type="password" id="password" placeholder="Enter Password"
                         minLength={7} maxLength={1024} autoComplete="off" required
                         name="password" value = {user.password} onChange={handleInputChange}></input>
-                <Button title="LOGIN" color="#53A57D" style={styles}/>
+                <Button title="LOGIN" color="#53A57D" style={{margin: "15px 50px"}}/>
             </form>
         </div>
     </>)
