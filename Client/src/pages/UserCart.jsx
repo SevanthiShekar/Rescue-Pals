@@ -14,14 +14,18 @@ import Button from "../components/Button"
 import Badge from '@mui/material/Badge';
 import image from "../assets/Images/emptycart.png"
 import CustomTooltip from "../components/CustomTooltip"
+import CircularProgress from "@mui/material/CircularProgress"
 
 const UserCart = () => {
-    const {isLoggedIn, user, setUser} = useUser()
+    const {isLoggedIn, user, setUser, loading} = useUser()
     const navigate = useNavigate()
     const [userCart, setUserCart] = useState([])
+    const [fetching, setFetching] = useState(false)
+    const [deletingId, setDeletingId] = useState("")
 
     const fetchCart = async () => {
         try {
+            setFetching(true)
             const response = await axios.get("/cart")
             // console.log("Response: ",response.data.userCart)
             setUserCart(response.data.userCart)
@@ -29,10 +33,12 @@ const UserCart = () => {
             console.log(error)
             toast.error("Failed to load cart")
         }
+        finally{ setFetching(false) }
     }
 
     useEffect(() => {
-        console.log("From cart",isLoggedIn)
+        // console.log("From cart",isLoggedIn)
+        if (loading) return
         if(!isLoggedIn)
         {
             toast.info("Please Login to access your cart.")
@@ -51,21 +57,30 @@ const UserCart = () => {
     // console.log("Inside map")
     return(
         <div className="cart-item" key={item._id}>
-            <Link to={`/products/${item.category}/${item._id}`} className="fav-links">
-                <Badge badgeContent={item.count} overlap="circular" color="success">
-                    <img src={`http://localhost:4040/uploads/products/${item.images[0]}`} />
-                </Badge>
-                <div className="prod-info">
-                    <h1>{item.name} <Chip size="small" variant="outlined" label={item.category[0].toUpperCase() + item.category.slice(1)} color="info"/></h1>
-                    <p>{item.quantity} | &#8377;{" "}{item.price}</p>
-                    <p>{item.company}</p>
+            {deletingId == item._id ? 
+            <>
+                <div className="loading-text">
+                    <CircularProgress size="30px" color="success"/>
+                    <p>Removing Item...</p>
                 </div>
-            </Link>
-            <div className="prod-info-2">
-                <CustomTooltip title="Remove from cart">
-                    <CloseIcon onClick={() => handleRemove(item._id)} fontSize="small"/>
-                </CustomTooltip>
-            </div>
+            </> :
+            <>
+                <Link to={`/products/${item.category}/${item._id}`} className="fav-links">
+                    <Badge badgeContent={item.count} overlap="circular" color="success">
+                        <img src={`http://localhost:4040/uploads/products/${item.images[0]}`} />
+                    </Badge>
+                    <div className="prod-info">
+                        <h1>{item.name} <Chip size="small" variant="outlined" label={item.category[0].toUpperCase() + item.category.slice(1)} color="info"/></h1>
+                        <p>{item.quantity} | &#8377;{" "}{item.price}</p>
+                        <p>{item.company}</p>
+                    </div>
+                </Link>
+                <div className="prod-info-2">
+                    <CustomTooltip title="Remove from cart">
+                        <CloseIcon onClick={() => handleRemove(item._id)} fontSize="small"/>
+                    </CustomTooltip>
+                </div>
+            </>}
         </div>
     )})
 
@@ -91,6 +106,7 @@ const UserCart = () => {
     const handleRemove = async (productId) => {
         try {
             // console.log(productId)
+            setDeletingId(productId)
             const _ = await axios.delete("/cart", {
                             data: { productId: productId }
                         });
@@ -117,10 +133,16 @@ const UserCart = () => {
                 error.response?.data?.message || ""
             );
         }
+        finally{ setDeletingId("")}
     }
 
     return(<>
         <Introduction heading="Your Goodies Basket" subHeading="All your chosen treats and treasures are waiting here, just one step away from making tails wag!"/>
+       { fetching ?  
+       <div className="loading-text">
+            <CircularProgress size="30px" color="success"/>
+            <p>Fetching you cart...</p>
+        </div>  :
         <div className="items-bill">
             <div className="items">
                 <h1 className="title">Items:</h1>
@@ -150,6 +172,7 @@ const UserCart = () => {
                 </div>
             </div>}
         </div>
+        }
     </>)
 }
 

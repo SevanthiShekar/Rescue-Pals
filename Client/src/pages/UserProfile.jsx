@@ -13,30 +13,46 @@ import axios from "../utils/axios"
 // import image from "../assets/Images/adoption/echo.jpeg"
 import Chip from "@mui/material/Chip";
 import CustomTooltip from "../components/CustomTooltip"
+import Backdrop from "@mui/material/Backdrop"
+import BackdropContent from "../components/BackdropContent"
+import CircularProgress from "@mui/material/CircularProgress"
 
 const UserProfile = () => {
-    const { isLoggedIn, user, setUser } = useUser()
+    const { isLoggedIn, user, setUser, loading} = useUser()
     const navigate = useNavigate()
     const [editing, setEditing] = useState(false)
     const [editingUser, setEditingUser] = useState(user)
     const [favourites, setFavourites] = useState([])
+    const [saving, setSaving] = useState(false)
+    const [message, setMessage] = useState("")
+    const [isLoading, setIsLoading] = useState(false)
+    const [deletingId, setDeletingId] = useState("")
 
     useEffect(() => {
         // console.log(isLoggedIn)
+        if (loading) return
         if (!isLoggedIn) {
             toast.info("Please Login to access your profile.")
             navigate("/login")
             return
         }
-
+        // console.log(user)
         // eslint-disable-next-line react-hooks/set-state-in-effect
         fetchFavourites()
 
-    }, [isLoggedIn])
+    }, [isLoggedIn, loading])
+
+    useEffect(() => {
+        if (user && !editing) {
+            setEditingUser(user)
+        }
+    }, [user, editing])
 
     const handleSave = async () => {
         try {
             // console.log(editing)
+            setSaving(true)
+            setMessage("Saving Changes")
             const _ = await axios.put("/user", editingUser)
             // console.log(response)
             setUser(editingUser)
@@ -52,6 +68,7 @@ const UserProfile = () => {
         }
         finally {
             setEditing(false)
+            setSaving(false)
         }
     }
 
@@ -63,6 +80,7 @@ const UserProfile = () => {
     const handleRemove = async (animalId) => {
         try {
             // console.log(animalId)
+            setDeletingId(animalId)
             const _ = await axios.delete("/favourites", {
                             data: { animalId: animalId }
                         });
@@ -89,6 +107,7 @@ const UserProfile = () => {
                 error.response?.data?.message || ""
             );
         }
+        finally{ setDeletingId("") }
     }
 
     const handleInputChange = (event) => {
@@ -104,6 +123,7 @@ const UserProfile = () => {
 
     const fetchFavourites = async () => {
         try {
+            setIsLoading(true)
             const response = await axios.get("/favourites")
             // console.log("Response: ",response.data.user.favourites)
             setFavourites(response.data.user.favourites)
@@ -111,29 +131,40 @@ const UserProfile = () => {
             console.log(error)
             toast.error("Failed to load favourites")
         }
+        finally{ setIsLoading(false)}
     }
 
     const favCards = favourites.map(fav => {
         const category = fav.category == "Fish" ? fav.category : `${fav.category}s`
         // console.log(fav)
         const url = `/adoption/${category[0].toLowerCase() + category.slice(1)}/${fav.animalId}`
-        console.log(`http://localhost:4040/uploads/adoption/${category[0].toLowerCase() + category.slice(1)}}/${fav.image}`)
+        // console.log(`http://localhost:4040/uploads/adoption/${category[0].toLowerCase() + category.slice(1)}}/${fav.image}`)
         return (<>
                 <div className="fav-item" key={fav.animalId}>
-                    <Link to={url} className="fav-links">
-                        <img src={`http://localhost:4040/uploads/adoption/${category[0].toLowerCase() + category.slice(1)}/${fav.image}`}/>
-                        <div className="animal-info">
-                            <h1>{fav.animalName}</h1>
-                            <Chip size="small" variant="outlined" label={category} color="info" />
-                            <p>{fav.breed} - {fav.age} - {fav.sex}</p>
-                            <p>{fav.location}</p>
+                    {deletingId == fav.animalId ? 
+                    <>
+                        <div className="loading-text">
+                            <CircularProgress size="30px" color="success"/>
+                            <p>Removing Favourite...</p>
                         </div>
-                    </Link>
-                    <div className="animal-info-2">
-                        <CustomTooltip title="Remove from favourites">
-                            <CloseIcon onClick={() => handleRemove(fav.animalId)} fontSize="small"/>
-                        </CustomTooltip>
-                    </div>
+                    </> 
+                    : 
+                    <>
+                        <Link to={url} className="fav-links">
+                            <img src={`http://localhost:4040/uploads/adoption/${category[0].toLowerCase() + category.slice(1)}/${fav.image}`}/>
+                            <div className="animal-info">
+                                <h1>{fav.animalName}</h1>
+                                <Chip size="small" variant="outlined" label={category} color="info" />
+                                <p>{fav.breed} - {fav.age} - {fav.sex}</p>
+                                <p>{fav.location}</p>
+                            </div>
+                        </Link>
+                        <div className="animal-info-2">
+                            <CustomTooltip title="Remove from favourites">
+                                <CloseIcon onClick={() => handleRemove(fav.animalId)} fontSize="small"/>
+                            </CustomTooltip>
+                        </div>
+                    </>}
                 </div>
             </>
         )
@@ -155,6 +186,11 @@ const UserProfile = () => {
         </div>
 
     return (<>
+        <Backdrop
+            sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
+            open={loading || saving}>
+            <BackdropContent title={loading ? "Fetching your profile" : message}/>
+        </Backdrop>
         <Introduction heading="Your Pawsonal Profile" subHeading="Update your details, share a little about yourself, and help future furry friends get to know you better." />
         <div className="profile-details">
             <SectionHeading title="Your Details" />
@@ -183,7 +219,11 @@ const UserProfile = () => {
         <div className="profile-favourites">
             <SectionHeading title="Your Favourites" />
             <div className="fav-grid">
-                {favCards}
+                {isLoading ? 
+                    <div className="loading-text">
+                        <CircularProgress size="30px" color="success"/>
+                        <p>Loading Favourites...</p>
+                    </div> :    favCards}
             </div>
         </div>
     </>)

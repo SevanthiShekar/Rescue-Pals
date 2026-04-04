@@ -12,6 +12,7 @@ import { toast } from "react-toastify"
 import { Link } from "react-router-dom";
 import { useUser } from "../utils/contexts/userContext"
 import Counter from "../components/Counter";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const Products = () => {
 
@@ -20,7 +21,11 @@ const Products = () => {
     const [counts, setCounts] = useState({});
     const [activeCategory, setActiveCategory] = useState("cats");
     const [subscription, setSubscription] = useState("");
-    const {user, setUser} = useUser()
+    const {user, setUser, isLoggedIn} = useUser()
+    const [isLoading1, setIsLoading1] = useState(false)
+    const [isLoading2, setIsLoading2] = useState(false)
+    const [cartProdId, setCartProdId] = useState("")
+    const [subLoading, setSubLoading] = useState(false)
 
     const prodsRef = useRef(null)
 
@@ -33,6 +38,7 @@ const Products = () => {
 
     const fetchMerchProducts = async () => {
         try {
+            setIsLoading1(true)
             const response = await axios.get("/products/merch")
             // console.log(response)
             // images: ['1770835521579-merch_book.png']
@@ -45,6 +51,7 @@ const Products = () => {
         } catch (error) {
             console.log(error)
         }
+        finally{setIsLoading1(false)}
     }
 
     const merch_cards = merch.map((m) => {
@@ -53,52 +60,58 @@ const Products = () => {
         );
 
         return(
-            <Link to={`/products/merch/${m._id}`} className="productlink" key={m._id}>
-            <div className="product-card">
-                <img src={`http://localhost:4040/uploads/products/${m.images[0]}`}></img>
-                <h1 className="title">{m.name} | {m.quantity}</h1>
-                <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{m.rating} <small>({m.numReviews} Reviews)</small></h1>
-                <p><CurrencyRupeeIcon fontSize="small"/>{m.price.toLocaleString("en-IN")}</p>
-                {m.inStock && !isInCart && (
-                    <div className="prod-count">
-                        <Counter count={counts[m._id] || 1}
-                                setCount={(val) =>
-                                    setCounts(prev => ({
-                                        ...prev,
-                                        [m._id]: typeof val === "function" ? val(prev[m._id] || 1) : val
-                                    }))
-                                }/>
-                    </div>
-                )}
-                {m.inStock ? 
-                <div className="cart-button">
-                    {user?.cart?.some(item => item.productId.toString() === m._id.toString()) ? 
-                    <Link to="/cart"><Button title="GO TO CART" color="#49926F"/></Link> :
-                    <div onClick={(e) => 
-                       {e.preventDefault();
-                        e.stopPropagation();
-                        addToCart(m._id)}}><Button title="ADD TO CART" color="#49926F"/></div>}
-                </div> : 
-                <Chip
-                    size="large" variant="outlined"
-                    label="Out of Stock"
-                    color="default"
-                    className="cart-button"
-                />}
-            </div>
-            </Link>
+            isLoading1 ? 
+                <div className="loading-text">
+                    <CircularProgress size="30px" color="success"/>
+                    <p>Loading Product...</p>
+                </div> :
+                <Link to={`/products/merch/${m._id}`} className="productlink" key={m._id}>
+                <div className="product-card">
+                    <img src={`http://localhost:4040/uploads/products/${m.images[0]}`}></img>
+                    <h1 className="title">{m.name} | {m.quantity}</h1>
+                    <h1 className="rating-review"><StarIcon style={{color: "yellow"}}/>{m.rating} <small>({m.numReviews} Reviews)</small></h1>
+                    <p><CurrencyRupeeIcon fontSize="small"/>{m.price.toLocaleString("en-IN")}</p>
+                    {m.inStock && !isInCart && (
+                        <div className="prod-count">
+                            <Counter count={counts[m._id] || 1}
+                                    setCount={(val) =>
+                                        setCounts(prev => ({
+                                            ...prev,
+                                            [m._id]: typeof val === "function" ? val(prev[m._id] || 1) : val
+                                        }))
+                                    }/>
+                        </div>
+                    )}
+                    {m.inStock ? 
+                    <div className="cart-button">
+                        {user?.cart?.some(item => item.productId.toString() === m._id.toString()) ? 
+                        <Link to="/cart"><Button title="GO TO CART" color="#49926F"/></Link> :
+                        <div onClick={(e) => 
+                        {e.preventDefault();
+                            e.stopPropagation();
+                            addToCart(m._id)}}><Button title={cartProdId == m._id ? "ADDING TO CART..." : "ADD TO CART"} color="#49926F"/></div>}
+                    </div> : 
+                    <Chip
+                        size="large" variant="outlined"
+                        label="Out of Stock"
+                        color="default"
+                        className="cart-button"
+                    />}
+                </div>
+            </Link>          
         )
     })
 
     const getCategoryProducts = async (category) => {
         try {
+            setIsLoading2(true)
             const response = await axios.get(`/products/${category}`)
             // console.log(response.data.products)
             setCategoryProd(response.data.products)
         } catch (error) {
             console.log(error)
         }
-        
+        finally{ setIsLoading2(false) }
     }
 
     const prod_cards = categoryProd.map((prod) => {
@@ -106,6 +119,11 @@ const Products = () => {
             item => item.productId.toString() === prod._id.toString()
         );
         return(
+            isLoading2 ? 
+            <div className="loading-text">
+                <CircularProgress size="30px" color="success"/>
+                <p>Loading Product...</p>
+            </div> :
             <Link to={`/products/${activeCategory}/${prod._id}`} className="productlink" key={prod._id}>
             <div className="product-card">
                 <img src={`http://localhost:4040/uploads/products/${prod.images[0]}`}></img>
@@ -131,7 +149,7 @@ const Products = () => {
                        {e.preventDefault();
                         e.stopPropagation();
                         addToCart(prod._id)}}>
-                    <Button title="ADD TO CART" color="#49926F"/></div>
+                    <Button title={cartProdId == prod._id ? "ADDING TO CART..." : "ADD TO CART"} color="#49926F"/></div>
                     }
                 </div> : 
                 <Chip
@@ -157,6 +175,7 @@ const Products = () => {
     const handleSubscription = async () => {
         try {
             // console.log(subscription)
+            setSubLoading(true)
             const response = await axios.post(`/subscribe`, {email: subscription})
             // console.log(response)
             toast.success(<div>
@@ -167,30 +186,38 @@ const Products = () => {
             console.log(error)
             toast.info("This email has already subscribed.");
         }
+        finally{setSubLoading(false)}
     }
 
     const addToCart = async (productId) => {
         try {
-            const response = await axios.post("/cart", {productId, count: counts[productId] || 1})
-            //console.log(response)
-            setUser(prevUser => {
-                //preventing duplicates if user clicks twice continuously
-                //before API call completes
-                if (prevUser.cart.some(item => item.productId.toString() === productId.toString()))
-                    return prevUser
+            if (isLoggedIn) {
+                setCartProdId(productId)
+                const response = await axios.post("/cart", {productId, count: counts[productId] || 1})
+                //console.log(response)
+                setUser(prevUser => {
+                    //preventing duplicates if user clicks twice continuously
+                    //before API call completes
+                    if (prevUser.cart.some(item => item.productId.toString() === productId.toString()))
+                        return prevUser
 
-                return {
-                    ...prevUser,
-                    cart: [...prevUser.cart, { productId: productId, count: counts[productId] || 1 }]
-                }
-            })
-            toast.success(response.data.message)
+                    return {
+                        ...prevUser,
+                        cart: [...prevUser.cart, { productId: productId, count: counts[productId] || 1 }]
+                    }
+                })
+                toast.success(response.data.message)
+            }
+            else {
+                toast.info("Please Login or Sign Up to add products to cart")
+            }
         } catch (error) {
             console.log(error)
             toast.error(
                 error.response?.data?.message || "Could not add to cart"
             );
         }
+        finally{setCartProdId("")}
     }
 
     useEffect(()=> {
@@ -234,8 +261,8 @@ const Products = () => {
             <SectionHeading title="Stay In The Loop"/>
             <p>Sign up to hear about new merch, limited drops, and Rescue Pals updates.</p>
             <input type="email" placeholder="Your Mail Address" onChange={handleInputChange}
-                name="subscription" value={subscription} autoComplete="off"/>
-            <div className="subscribe-button" onClick={handleSubscription}><Button title="SUBSCRIBE" color="#D2607C"/></div>
+                name="subscription" value={subscription} autoComplete="off" disabled={subLoading}/>
+            <div className="subscribe-button" onClick={handleSubscription}><Button title={subLoading? "SUBSCRIBING...":"SUBSCRIBE"} color="#D2607C"/></div>
         </div>
     </>)
 }

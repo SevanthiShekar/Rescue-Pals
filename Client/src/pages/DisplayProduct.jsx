@@ -16,6 +16,8 @@ import { Link } from "react-router-dom";
 import { toast } from "react-toastify"
 import CustomSwiper from "../components/CustomSwiper";
 import Counter from "../components/Counter";
+import BackdropContent from "../components/BackdropContent";
+import Backdrop from "@mui/material/Backdrop";
 
 const DisplayProduct = () => {
 
@@ -24,6 +26,8 @@ const DisplayProduct = () => {
     // console.log(id)
     const [data, setData] = useState()
     const [count, setCount] = useState(1);
+    const [addingCart, setAddingCart] = useState(false)
+    const [isLoading, setIsLoading] = useState(false)
     const {user, setUser, isLoggedIn} = useUser()
 
     /*
@@ -42,18 +46,21 @@ const DisplayProduct = () => {
 
     const fetchIndividualData = async () => {
         try {
+            setIsLoading(true)
             const response = await axios.get(`/products/${category}/${id}`)
             // console.log(response)
             setData(response.data.products[0])
         } catch (error) {
             console.log(error)
         }
+        finally{setIsLoading(false)}
     }
 
     const addToCart = async (productId) => {
         try {
             //console.log(response)
             if (isLoggedIn) {
+                setAddingCart(true)
                 const response = await axios.post("/cart", {productId, count})
                 setUser(prevUser => {
                     //preventing duplicates if user clicks twice continuously
@@ -78,6 +85,7 @@ const DisplayProduct = () => {
                 error.response?.data?.message || "Could not add to cart"
             );
         }
+        finally{setAddingCart(false)}
     }
 
     useEffect(() => {
@@ -87,10 +95,13 @@ const DisplayProduct = () => {
 
     // console.log(data)
     // console.log(user)
-
-    if (!data) return <p>Loading...</p>
-
     return(<>
+            <Backdrop
+                sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
+                open={isLoading}>
+                <BackdropContent title={`Loading Product`}/>
+            </Backdrop>
+            {!data ? null :
             <div className="individual-product">
             <div className="product-swiper">
                 <CustomSwiper images={data.images} delay={3000} folder="products"/>
@@ -111,7 +122,7 @@ const DisplayProduct = () => {
                     <Link to="/cart"><Button title="GO TO CART" color="#49926F"/></Link> :
                     <>
                         <div className="count"><Counter count={count} setCount={setCount}/></div>
-                        <div onClick={() => addToCart(data._id)}><Button title="ADD TO CART" color="#49926F"/></div>
+                        <div onClick={() => addToCart(data._id)}><Button title={addingCart? "ADDING TO CART..." : "ADD TO CART"} color="#49926F"/></div>
                     </>}
                 </div>
                 : 
@@ -122,7 +133,7 @@ const DisplayProduct = () => {
                     className="cart-button"
                 /></div>}
             </div>
-        </div>
+        </div>}
     </>)
 }
 

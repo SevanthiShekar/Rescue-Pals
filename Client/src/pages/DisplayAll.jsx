@@ -3,12 +3,15 @@ import axios from "../utils/axios"
 import { useEffect, useState } from "react"
 import Introduction from "../components/Introduction"
 import AdoptionCard from "../components/AdoptionCard"
+import BackdropContent from "../components/BackdropContent"
+import Backdrop from "@mui/material/Backdrop"
 
 const DisplayAll = () => {
 
     const {type} = useParams()
     // console.log(type)
     const [data, setData] = useState([])
+    const [isLoading, setIsLoading] = useState(false)
 
     const headings = {
         heros: {
@@ -47,12 +50,14 @@ const DisplayAll = () => {
 
     const fetchAll = async () => {
         try {
+            setIsLoading(true)
             const response = await axios.get(`/adoption/${type}`)
             // console.log("All: ",response)
             setData(response.data.data)
         } catch (error) {
             console.log(error)
         }
+        finally{setIsLoading(false)}
     }
 
     useEffect(() => {
@@ -61,6 +66,11 @@ const DisplayAll = () => {
     }, [])
 
     return(<>
+        <Backdrop
+            sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
+            open={isLoading}>
+            <BackdropContent title={`Loading ${type}`}/>
+        </Backdrop>
         <Introduction heading={heading} subHeading={subHeading}/>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 275px)", gridGap: "20px", margin: "20px 50px"}}>
             {data.map((d) => <AdoptionCard details={d} type={type} key={d._id?.toString()}/>)}

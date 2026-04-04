@@ -10,13 +10,17 @@ import { LocalOffer, AccessTime, Pets, Wc, LocationOn, Category} from "@mui/icon
 import MessageIcon from '@mui/icons-material/Message';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
 import EventIcon from '@mui/icons-material/Event';
+import Backdrop from "@mui/material/Backdrop"
+import BackdropContent from "../components/BackdropContent"
 
 const UserApplication = () => {
-    const {isLoggedIn} = useUser()
+    const {isLoggedIn, loading} = useUser()
     const navigate = useNavigate()
     const [applications, setApplications] = useState([])
+    const [isLoading, setIsLoading] = useState(false)
 
     useEffect(()=> {
+        if (loading) return
         if(!isLoggedIn)
         {
             toast.info("Please Login to view your applications.")
@@ -54,12 +58,14 @@ const UserApplication = () => {
 
     const fetchApplications = async () => {
         try {
+            setIsLoading(true)
             const response = await axios.get("/application/me")
             console.log(response)
             setApplications(response.data.applications)
         } catch (error) {
             console.log(error)
         }
+        finally{ setIsLoading(false) }
     }
 
     useEffect(() => {
@@ -68,9 +74,14 @@ const UserApplication = () => {
     },[])
 
     return(<>
+        <Backdrop
+            sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
+            open={loading || isLoading}>
+            <BackdropContent title={"Fetching your applications" }/>
+        </Backdrop>
         <Introduction heading="Your Meet-and-Greet Requests" 
          subHeading="See all the adorable friends you’ve asked to visit and check what stage their tail-wagging approval is in."/>
-            <div className="table-wrapper" style={{marginLeft: "30px", width: "fit-content"}}>
+        <div className="table-wrapper" style={{marginLeft: "30px", width: "fit-content"}}>
             <table>
                 <tr>
                     <th><div className="th-content"><LocalOffer/>Name</div></th>

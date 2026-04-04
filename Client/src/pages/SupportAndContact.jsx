@@ -20,6 +20,7 @@ const SupportAndContact = () => {
         topic: "Adoption Question",
         message: ""
     })
+    const [submitting, setSubmitting] = useState(false)
 
     const {isLoggedIn, user} = useUser()
 
@@ -46,6 +47,7 @@ const SupportAndContact = () => {
         event.preventDefault()
         // console.log(contact)
         try {
+            setSubmitting(true)
             const response = await axios.post("/contact", contact)
             // console.log("Response: ",response)
             isLoggedIn && user?
@@ -61,6 +63,7 @@ const SupportAndContact = () => {
                 error.response?.data?.message || "Submission failed"
             );
         }
+        finally{setSubmitting(false)}
     }
 
     const faqs1 = [
@@ -180,9 +183,8 @@ const SupportAndContact = () => {
                     <textarea id="message" maxLength={300} placeholder="Max: 300 characters" required
                             name="message" value={contact.message} onChange={handleInputChange}/>
 
-                    <Button title="SEND MESSAGE" color="#D2607C"
+                    <Button title={submitting? "SUBMITTING...": "SEND MESSAGE"} color="#D2607C"
                             style={{width: "150px"}}/>
-
                     <p>We usually reply within 1–2 business days.</p>
                 </form>
             </div>

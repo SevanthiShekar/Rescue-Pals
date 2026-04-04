@@ -107,7 +107,7 @@ const Navigation = () => {
 
     return(<>
         <Backdrop
-            sx={(theme) => ({ backgroundColor: '#f298ae50', zIndex: theme.zIndex.drawer + 1 })}
+            sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
             open={loading}>
             <BackdropContent title="Setting Things Up"/>
         </Backdrop>

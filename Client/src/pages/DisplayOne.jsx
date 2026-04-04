@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import axios from "../utils/axios"
-import { Link, useParams } from "react-router-dom"
+import { Link, useNavigate, useParams } from "react-router-dom"
 // import image from "../assets/Images/adoption/echo.jpeg"
 import "../styling/displayOne.css"
 import Button from "../components/Button"
@@ -22,6 +22,8 @@ import { useUser } from "../utils/contexts/userContext"
 import { toast } from "react-toastify"
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import CustomSwiper from "../components/CustomSwiper"
+import Backdrop from "@mui/material/Backdrop"
+import BackdropContent from "../components/BackdropContent"
 
 const DisplayOne = () => {
 
@@ -29,7 +31,10 @@ const DisplayOne = () => {
     // console.log(type)
     // console.log(id)
     const [data, setData] = useState({})
-    const { user, setUser, isLoggedIn } = useUser()
+    const [isLoading, setIsLoading] = useState(false)
+    const [buttonLoading, setIsButtonLoading] = useState(false)
+    const { user, setUser, isLoggedIn} = useUser()
+    const navigate = useNavigate()
     // console.log(user)
 
     /*
@@ -53,12 +58,14 @@ const DisplayOne = () => {
 
     const fetchIndividualData = async () => {
         try {
+            setIsLoading(true)
             const response = await axios.get(`/adoption/${type}/${id}`)
             // console.log(response)
             setData(response.data.data)
         } catch (error) {
             console.log(error)
         }
+        finally{setIsLoading(false)}
     }
 
     // const personality = Array.isArray(data.personality)
@@ -74,12 +81,13 @@ const DisplayOne = () => {
     // console.log(category)
     const addToFav = async () => {
         try {
-            const response = await axios.post("/favourites",
+            //console.log(response)
+            if (isLoggedIn) {
+                setIsButtonLoading(true)
+                const response = await axios.post("/favourites",
                                               { animalId: id.toString(), 
                                                 category: category
                                               })
-            //console.log(response)
-            if (isLoggedIn) {
                 setUser(prevUser => {
                     const alreadyExists = prevUser.favourites.some(
                         fav => fav.animalId.toString() === id.toString()
@@ -100,14 +108,16 @@ const DisplayOne = () => {
             } 
             else {
                 toast.info("Please Login or Sign Up to add to favourites.")
+                navigate("/login")
             }
-
-        } catch (error) {
+        } 
+        catch (error) {
             console.log(error)
             toast.error(
                 error.response?.data?.message || "Could not add to favourites"
             );
         }
+        finally{ setIsButtonLoading(false) }
     }
 
     useEffect(() => {
@@ -116,6 +126,11 @@ const DisplayOne = () => {
     },[])
 
     return(<>
+        <Backdrop
+            sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
+            open={isLoading}>
+            <BackdropContent title={`Loading Profile`}/>
+        </Backdrop>
         <div className="animal-data">
             <div className="first-set-info">
                 {user?.favourites?.some(fav => fav.animalId.toString() === id.toString()) && <FavoriteIcon color="error" fontSize="large" className="heart-icon"/>}
@@ -137,7 +152,7 @@ const DisplayOne = () => {
                             <Button title="GO TO FAVOURITES" color="#D2607C"/>
                         </Link> :
                         <div onClick={addToFav}>
-                            <Button title="ADD TO FAVOURITES" color="#D2607C"/>
+                            <Button title={buttonLoading? "ADDING TO FAVOURITES..." : "ADD TO FAVOURITES"} color="#D2607C"/>
                         </div>
                         }
                         <Link to={`/complete-application`}

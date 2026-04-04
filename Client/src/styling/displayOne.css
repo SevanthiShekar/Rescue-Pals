@@ -10,7 +10,7 @@
     position: absolute;
     top: 10px;
     left: 455px;
-    z-index: 1;
+    z-index: 0;
 }
 .first-set-info .buttons{
     display: flex;
@@ -61,12 +61,6 @@
     text-align: justify;
     display: flex;
     align-items: start;
-}
-.loading-text {
-    color: #49926F;
-    text-align: center;
-    font-family: "Alegreya Sans";
-    font-size: 17px;
 }
 /*This is for the problem the swiper was causing :(*/
 .adoption-swiper{

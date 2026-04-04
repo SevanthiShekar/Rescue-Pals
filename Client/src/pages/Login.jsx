@@ -71,7 +71,7 @@ const Login = () => {
 
     return(<>
         <Backdrop
-            sx={(theme) => ({ backgroundColor: '#f298ae50', zIndex: theme.zIndex.drawer + 1 })}
+            sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
             open={isLoading}>
             <BackdropContent title="Logging In"/>
         </Backdrop>

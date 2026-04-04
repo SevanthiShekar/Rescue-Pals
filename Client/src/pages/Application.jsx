@@ -9,14 +9,18 @@ import Alert from '@mui/material/Alert'
 import logo from "../assets/Images/logo.png"
 import logo2 from "../assets/Images/logo2.png"
 import axios from "../utils/axios"
+import Backdrop from "@mui/material/Backdrop"
+import BackdropContent from "../components/BackdropContent"
 
 const Application = () => {
-    const {isLoggedIn, user} = useUser()
+    const {isLoggedIn, user, loading} = useUser()
     const navigate = useNavigate()
     const location = useLocation()
     const [message, setMessage] = useState("")
+    const [isSubmitting, setIsSubmitting] = useState(false)
 
     useEffect(() => {
+        if (loading) return
         if(!isLoggedIn)
         {
             toast.info("Please Login to book a visit.")
@@ -50,6 +54,7 @@ const Application = () => {
     const handleSubmit = async (event) => {
         event.preventDefault()
         try {
+            setIsSubmitting(true)
             const payload = {
                 animalId: animalData._id,
                 animalType,
@@ -71,9 +76,15 @@ const Application = () => {
                 <small>Please check the applications section in your profile for any updates.</small>
             </div>);
         }
+        finally{setIsSubmitting(false)}
     }
 
     return(<>
+        <Backdrop
+            sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
+            open={isSubmitting}>
+            <BackdropContent title="Submitting Application"/>
+        </Backdrop>
         <Introduction heading="Adoption Application" 
          subHeading="Provide a few details to help us arrange your visit and ensure the best fit for you and the pet."/>
 
@@ -153,7 +164,7 @@ const Application = () => {
             </fieldset>
 
             <div className="button-image">
-                <Button title="SUBMIT APPLICATION" color="#D2607C"/>
+                <Button title={isSubmitting?  "SUBMITTING APPLICATION..." : "SUBMIT APPLICATION"} color="#D2607C"/>
                 <img src={logo2}></img>
             </div>
         </form> 

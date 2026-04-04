@@ -151,3 +151,8 @@
     margin-top: 25px;
     margin-left: 10px;
 }
+.loading-text {
+    color: #49926F;
+    font-family: "Alegreya Sans";
+    font-size: 17px;
+}

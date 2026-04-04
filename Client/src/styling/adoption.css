@@ -74,3 +74,15 @@
 .fish-section{
     margin-bottom: 30px;
 }
+.service-animals-section .loading-text,
+.cats-section .loading-text,
+.dogs-section .loading-text,
+.birds-section .loading-text,
+.rabbits-section .loading-text,
+.fish-section .loading-text
+ {
+    color: #49926F;
+    text-align: center;
+    font-family: "Alegreya Sans";
+    font-size: 17px;
+}

@@ -1,12 +1,12 @@
 .navbar{
     display: flex;
-    justify-content: space-between;
+    width: 90%;
 }
-
 .nav-sec1{
     display: flex;
     gap: 30px;
-    margin-right: 100px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 .nav-item{
     font-family: "Exo 2";
@@ -27,7 +27,6 @@
 .nav-sec2{
     display: flex;
     gap: 12px;
-    margin-left: 100px;
     margin-right: 10px;
 }
 .user-links{
