@@ -18,7 +18,7 @@ import Backdrop from '@mui/material/Backdrop';
 
 const Navigation = () => {
 
-    const {isLoggedIn, user, loading} = useUser()
+    const {isLoggedIn, user} = useUser()
     const [anchorEl, setAnchorEl] = useState(null)
     const isOpen = Boolean(anchorEl)
     const isAdmin = user?.isAdmin
@@ -106,11 +106,11 @@ const Navigation = () => {
     </>
 
     return(<>
-        <Backdrop
+        {/* <Backdrop
             sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
             open={loading}>
             <BackdropContent title="Setting Things Up"/>
-        </Backdrop>
+        </Backdrop> */}
         <nav className="navbar">
             <div className="nav-sec1">
                 <Link to="/" className="nav-item">Home</Link>

@@ -16,11 +16,15 @@ export const UserProvider = ({children}) => {
     }
 
     const logoutUser = async () => {
-        await axios.post("/logout")
+        try{
+            await axios.post("/logout")
         // console.log(isLoggedIn)
         // console.log(response)
-        setUser(null)
-        setIsLoggedIn(false)
+        }
+        finally{
+            setUser(null)
+            setIsLoggedIn(false)
+        }
     }
 
     const checkAuth = async () => {

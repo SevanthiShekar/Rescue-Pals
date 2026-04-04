@@ -155,7 +155,7 @@ const DisplayOne = () => {
                             <Button title={buttonLoading? "ADDING TO FAVOURITES..." : "ADD TO FAVOURITES"} color="#D2607C"/>
                         </div>
                         }
-                        <Link to={`/complete-application`}
+                        <Link to={`${import.meta.env.VITE_API_URL}/complete-application`}
                               state={{
                                         data,
                                         from: location.pathname,
