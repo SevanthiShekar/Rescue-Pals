@@ -68,3 +68,41 @@
     width: 500px;
     z-index: -1;
 }
+
+@media (max-width:500px)
+{
+    .first-set-info{
+        flex-direction: column;
+        gap: 20px;
+        margin: 20px;
+    }
+    .heart-icon{
+        left: 300px;
+    }
+    .first-set-info .buttons{
+        display: flex;
+        gap: 20px;
+        margin: 20px 0px 10px 0px;
+    }
+    .animal-data h1
+    {
+        margin-bottom: 20px;
+    }
+    .animal-data img{
+        width: 300px;
+    }
+    .second-set-info{
+        flex-direction: column;
+        gap: 10px;
+        margin: 0px 25px;
+    }
+    .animal-data .story{
+        margin: 10px 25px;
+    }
+    /*This is for the problem the swiper was causing :(*/
+    .adoption-swiper{
+        flex: 0 0 350px;   /* prevents flex shrink */
+        width: 350px;
+        z-index: -1;
+    }
+}

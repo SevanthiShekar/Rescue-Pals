@@ -1,5 +1,6 @@
 .cart-item{
-    height: 90px;
+    height: fit-content;
+    padding-bottom: 10px;
     width: 600px;
     border: 2px solid lightgray;
     border-radius: 10px;
@@ -87,4 +88,29 @@
     font-family: "Alegreya Sans";
     font-size: 17px;
     margin: 20px 10px;
+}
+
+@media (max-width:500px) {
+    .cart-item{
+        height: fit-content;
+        padding-bottom: 10px;
+        width: 300px;
+    }
+    .cart-item img{
+        height: 75px;
+    }
+    .items-bill {
+        flex-direction: column;
+        margin: 10px 20px;
+    } 
+    .bill{
+        margin-right: 0px;
+    }
+    .total{
+        margin-bottom: 10px;
+    }
+    .empty-cart{
+        flex-direction: column;
+        gap:20px;
+    }
 }

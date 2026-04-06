@@ -198,20 +198,20 @@ const UserProfile = () => {
                 <div>
                     <label htmlFor="username">Username</label><br></br>
                     <input type="text" id="username" name="username" onChange={handleInputChange} autoComplete="off"
-                        value={editingUser?.username} disabled={!editing} style={{ width: "200px" }}></input>
+                        value={editingUser?.username} disabled={!editing}></input>
                 </div>
 
                 <div>
                     <label htmlFor="email">Email</label><br></br>
                     <input type="email" id="email" name="email" onChange={handleInputChange} autoComplete="off"
-                        value={editingUser?.email} disabled={!editing} style={{ width: "300px" }}></input>
+                        value={editingUser?.email} disabled={!editing}></input>
                 </div>
 
                 <div>
                     <label htmlFor="phone">Phone</label><br></br>
                     <input type="tel" id="phone" name="phone" onChange={handleInputChange}
                         inputMode="numeric" maxLength={10} pattern="[0-9]{10}" autoComplete="off"
-                        value={editingUser?.phone} disabled={!editing} style={{ width: "150px" }}></input>
+                        value={editingUser?.phone} disabled={!editing}></input>
                 </div>
                 {buttons}
             </div>

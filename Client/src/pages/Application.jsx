@@ -89,7 +89,7 @@ const Application = () => {
          subHeading="Provide a few details to help us arrange your visit and ensure the best fit for you and the pet."/>
 
         <form className="application-form" onSubmit={handleSubmit}>
-            <img src={logo}></img>
+            <img src={logo} className="application-image"></img>
             <fieldset className="fieldset-1">
                 <legend>Your Details</legend>
                 <div>

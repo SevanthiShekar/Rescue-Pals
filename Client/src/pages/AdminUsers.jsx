@@ -126,7 +126,7 @@ const AdminUsers = () => {
             </div>
         </Box>
     </Modal>
-    <div className="table-wrapper">
+    <div className="table-wrapper mobile-wrapper">
         <table>
             <tr>
                 <th><div className="th-content"><BadgeIcon/>Username</div></th>

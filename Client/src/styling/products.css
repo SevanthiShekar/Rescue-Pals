@@ -51,7 +51,7 @@
 }
 .product-card img{
     height: 200px;
-    width: 235px;
+    width: 255px;
     border-radius: 10px;
 }
 .product-card .title{
@@ -140,7 +140,7 @@
 }
 .subscribe-button{
     position: absolute;
-    top: 77px;
+    top: 72px;
     left: 400px;
 }
 .prod-count h1{
@@ -153,6 +153,70 @@
 }
 .loading-text {
     color: #49926F;
+    text-align: center;
     font-family: "Alegreya Sans";
     font-size: 17px;
+}
+
+@media (max-width:500px) {
+    .products-banner {
+        flex-direction: column;
+    }
+    .products-banner img
+    {
+        width: 300px;
+    }
+    .products-banner h1{
+        margin-bottom: 10px;
+    }
+    .productlink {
+        text-decoration: none;
+    }
+    .product-card img{
+        width: 255px;
+    }
+    .featured-products{
+        scroll-margin-top: 55px;
+    }
+    .featured-grid, .category-grid{
+        margin: 10px 0px 20px 50px;
+        grid-template-columns: repeat(1, 275px);
+    }
+    .category-products .category{
+        height: fit-content;
+    }
+    .category-products .categories{
+        flex-wrap: wrap;
+        margin-left: 50px;
+        margin-right: 20px;
+    }
+    .subscribe input{
+        margin-left: 50px;
+        width: 300px;
+    }
+    .subscribe{
+        margin-bottom: 80px;
+    }
+    .subscribe p{
+        margin-left: 50px;
+    }
+    .subscribe-button{
+        position: absolute;
+        top: 135px;
+        left: 50px;
+    }
+    .prod-count h1{
+        font-size: 16px;
+        padding: 0px 10px;
+    }
+    .prod-count{
+        margin-top: 25px;
+        margin-left: 10px;
+    }
+    .loading-text {
+        color: #49926F;
+        text-align: center;
+        font-family: "Alegreya Sans";
+        font-size: 17px;
+    }
 }

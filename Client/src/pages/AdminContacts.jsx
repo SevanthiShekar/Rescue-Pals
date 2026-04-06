@@ -54,7 +54,7 @@ const AdminContacts = () => {
         fetchContacts()
     },[])
 
-    return(<div className="table-wrapper">
+    return(<div className="table-wrapper mobile-wrapper">
         <table>
             <tr>
                 <th><div className="th-content"><BadgeIcon/>Username</div></th>

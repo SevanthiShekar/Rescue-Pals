@@ -3,8 +3,7 @@
     text-align: justify;
     margin-bottom: -10px; /*for the extra margin the last dd adds*/
 }
-.section-1 p{
-    margin-left: 55px;  
+.section-1 p{ 
     font-size: 17px;
     line-height: 20px; 
     font-family: "Alegreya Sans";
@@ -90,4 +89,63 @@
     width: 600px;
     text-align: justify;
     font-family: "Alegreya Sans";
+}
+
+@media (max-width:500px) {
+    .section-1{
+        flex-direction: column-reverse;
+    }
+    .section-1 p{  
+        margin-left: 50px;
+    }
+    .section-1 dl{
+        margin-left: 50px;
+    }
+    .mission_story{
+        margin-top: 400px;
+        width: 350px;
+    }
+    .photo-collage{
+        position: relative;
+        width: 300px;
+        margin-left: 0px;
+    }
+    .photo-collage img:nth-child(1){
+        width: 200px;
+        height: 135px;
+        top: 15px;
+        left: 20px;
+    }
+    .photo-collage img:nth-child(2){
+        width: 140px;
+        height: 115px;
+        left: 225px;
+    }
+    .photo-collage img:nth-child(3){
+        width: 180px;
+        height: 125px;
+        top: 160px;
+        left: 40px;
+    }
+    .photo-collage img:nth-child(4){
+        width: 150px;
+        height: 205px;
+        top: 200px;
+        left: 225px;
+    }
+    .section-2 .container{
+        margin: 10px 0px 20px 50px;
+        grid-template-columns: repeat(1, 300px);
+    }
+    .join-card{
+        flex-direction: column;
+        padding: 15px 30px 15px 20px;
+    }
+    .section-3 p{
+        margin-left: 50px;
+        margin-bottom: 40px;
+        width: 300px;
+        text-align: justify;
+        font-family: "Alegreya Sans";
+    }
 }

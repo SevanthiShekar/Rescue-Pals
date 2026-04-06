@@ -5,6 +5,7 @@ import Introduction from "../components/Introduction"
 import AdoptionCard from "../components/AdoptionCard"
 import BackdropContent from "../components/BackdropContent"
 import Backdrop from "@mui/material/Backdrop"
+import "../styling/display-all.css"
 
 const DisplayAll = () => {
 
@@ -72,7 +73,7 @@ const DisplayAll = () => {
             <BackdropContent title={`Loading ${type}`}/>
         </Backdrop>
         <Introduction heading={heading} subHeading={subHeading}/>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 275px)", gridGap: "20px", margin: "20px 50px"}}>
+        <div className="all-cards">
             {data.map((d) => <AdoptionCard details={d} type={type} key={d._id?.toString()}/>)}
         </div>
     </>)

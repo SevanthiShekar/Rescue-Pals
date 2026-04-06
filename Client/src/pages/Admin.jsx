@@ -1,5 +1,6 @@
 import { Link, Outlet } from "react-router-dom"
 import "../styling/navigation.css"
+import "../styling/admin.css"
 import PersonOutlineIcon from '@mui/icons-material/PersonOutline';
 import ContactsIcon from '@mui/icons-material/Contacts';
 import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
@@ -42,30 +43,18 @@ const Admin = () => {
         
     }, [user, location.pathname, isLoggedIn, loading])
 
-    const styles = {flexDirection: "column", 
-                    gap: "30px",
-                    alignItems: "flex-start", 
-                    margin: "20px 10px",
-                    border: "2px solid #49926F",
-                    boxShadow: "2px 2px 5px lightgrey",
-                    borderRadius: "10px",
-                    width: "fit-content",
-                    height: "fit-content",
-                    padding: "10px 20px"
-                }
-
-    const layout = {display: "flex", gap: "10px"}
-
     return(<>
-        <div style={layout}>
-            <nav className="navbar" style={styles}>
-                <Link to="/admin/users" className="nav-item"><PersonOutlineIcon/>Users</Link>
-                <Link to="/admin/contacts" className="nav-item"><ContactsIcon/>Contacts</Link>
-                <Link to="/admin/adoption" className="nav-item"><Diversity1Icon/>Adoption</Link>
-                <Link to="/admin/applications" className="nav-item"><ContentPasteIcon/>Applications</Link>
-                <Link to="/admin/products" className="nav-item"><ShoppingBagIcon/>Products</Link>
-                <Link to="/admin/subscribers" className="nav-item"><MarkEmailReadIcon/>Subscribers</Link>
-            </nav>
+        <div className="admin-nav-layout">
+            <div className="wrapper">
+                <nav className="navbar admin-nav">
+                    <Link to="/admin/users" className="nav-item"><PersonOutlineIcon/>Users</Link>
+                    <Link to="/admin/contacts" className="nav-item"><ContactsIcon/>Contacts</Link>
+                    <Link to="/admin/adoption" className="nav-item"><Diversity1Icon/>Adoption</Link>
+                    <Link to="/admin/applications" className="nav-item"><ContentPasteIcon/>Applications</Link>
+                    <Link to="/admin/products" className="nav-item"><ShoppingBagIcon/>Products</Link>
+                    <Link to="/admin/subscribers" className="nav-item"><MarkEmailReadIcon/>Subscribers</Link>
+                </nav>
+            </div>
             <Outlet/>
         </div>
     </>)

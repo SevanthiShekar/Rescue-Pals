@@ -49,7 +49,7 @@ const [subscribers, setSubscribers] = useState([])
         fetchSubscribers()
     },[])
 
-    return(<div className="table-wrapper">
+    return(<div className="table-wrapper mobile-wrapper">
         <table>
             <tr>
                 <th><div className="th-content"><MailIcon/>Email</div></th>

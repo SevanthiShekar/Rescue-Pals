@@ -1,0 +1,48 @@
+.admin-nav{
+    flex-direction: column;
+    gap: 30px;
+    align-items: flex-start;
+    margin: 20px 10px;
+    border: 2px solid #49926F;
+    box-shadow: 2px 2px 5px lightgray;
+    border-radius: 10px;
+    width: fit-content;
+    height: fit-content;
+    padding: 10px 20px;
+}
+
+.admin-nav-layout{
+    display: flex;
+    gap: 10px;
+}
+
+@media (max-width:500px)
+{
+    .admin-nav{
+        flex-direction: row;
+        gap: 20px;
+        margin: 20px 10px 0px 0px;
+        padding: 10px;
+    }
+
+    .admin-nav-layout .wrapper{
+        width: 360px;
+        margin-left: 10px;
+        overflow-x: scroll;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #49926F;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .admin-nav-layout{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}

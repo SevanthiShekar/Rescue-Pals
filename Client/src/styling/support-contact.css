@@ -126,3 +126,58 @@ iframe{
     border-radius: 10px;
     width: 450px;
 }
+
+@media (max-width: 500px)
+{
+    .contact-form
+    {
+        flex-direction: column;
+        padding: 10px 20px 15px 20px;
+        margin-left: 50px;
+        width: 300px;
+    }
+    .contact-form input{
+        width: 260px;
+    }
+    .contact-form textarea{
+        width: 255px;
+        height: 130px;
+    }
+    .sec-1{
+        flex-direction: column;
+    }
+    .landf{
+        width: 300px;
+        height: fit-content;
+        padding: 5px 15px 10px 15px;
+        margin-right: 0px;
+        margin-top: 20px;
+        margin-left: 50px;
+        text-align: justify;
+    }
+    .landf img{
+        margin-left: 10px;
+    }
+    .landf h1{
+        text-align: left;
+        margin-bottom: 10px;
+    }
+    .accordians{
+        margin-left: 50px;
+        flex-direction: column;
+    }
+    .accordian{
+        width: 300px;
+        margin-right: 20px;
+    }
+    .location{
+        display: flex;
+        flex-direction: column;
+        margin-left: 50px;
+    }
+    iframe{
+        margin-left: 0px;
+        margin-top: 10px;
+        width: 300px;
+    }
+}

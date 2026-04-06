@@ -17,3 +17,13 @@
     align-items: center;
     margin-top: 15px;
 }
+
+@media (max-width: 500px)
+{
+    .marker{
+        margin-left: 10px;
+    }
+    .sec-heading .heading{
+        margin-left: 0px;
+    }
+}

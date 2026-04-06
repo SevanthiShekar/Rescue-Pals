@@ -81,7 +81,7 @@ const UserApplication = () => {
         </Backdrop>
         <Introduction heading="Your Meet-and-Greet Requests" 
          subHeading="See all the adorable friends you’ve asked to visit and check what stage their tail-wagging approval is in."/>
-        <div className="table-wrapper" style={{marginLeft: "30px", width: "fit-content"}}>
+        <div className="table-wrapper user-applications">
             <table>
                 <tr>
                     <th><div className="th-content"><LocalOffer/>Name</div></th>

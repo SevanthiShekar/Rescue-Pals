@@ -11,7 +11,6 @@ import Tooltip from '@mui/material/Tooltip';
 import CloseIcon from '@mui/icons-material/Close';
 import CurrencyRupeeIcon from '@mui/icons-material/CurrencyRupee';
 import Button from "../components/Button"
-import Badge from '@mui/material/Badge';
 import image from "../assets/Images/emptycart.png"
 import CustomTooltip from "../components/CustomTooltip"
 import CircularProgress from "@mui/material/CircularProgress"
@@ -66,12 +65,10 @@ const UserCart = () => {
             </> :
             <>
                 <Link to={`/products/${item.category}/${item._id}`} className="fav-links">
-                    <Badge badgeContent={item.count} overlap="circular" color="success">
                         <img src={`${import.meta.env.VITE_API_URL}/uploads/products/${item.images[0]}`} />
-                    </Badge>
                     <div className="prod-info">
                         <h1>{item.name} <Chip size="small" variant="outlined" label={item.category[0].toUpperCase() + item.category.slice(1)} color="info"/></h1>
-                        <p>{item.quantity} | &#8377;{" "}{item.price}</p>
+                        <p>{item.quantity} | &#8377;{" "}{item.price} | Count: {item.count}</p>
                         <p>{item.company}</p>
                     </div>
                 </Link>
@@ -90,7 +87,7 @@ const UserCart = () => {
         return(
             <div className="bill-item" key={index}>
                 <h1>Item {index+1}</h1>
-                <h1>Quantity: {item.count}</h1>
+                <h1>Count: {item.count}</h1>
                 <h1 className="price"><CurrencyRupeeIcon fontSize="small"/>{item.price * item.count}</h1>
             </div>
         )

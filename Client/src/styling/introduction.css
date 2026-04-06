@@ -17,5 +17,6 @@
 @media (max-width: 500px) {
     .introduction{
         margin-left: 20px;
+        margin-right: 20px;
     }
 }

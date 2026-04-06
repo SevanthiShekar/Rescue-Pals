@@ -119,11 +119,6 @@ const Products = () => {
             item => item.productId.toString() === prod._id.toString()
         );
         return(
-            isLoading2 ? 
-            <div className="loading-text">
-                <CircularProgress size="30px" color="success"/>
-                <p>Loading Product...</p>
-            </div> :
             <Link to={`/products/${activeCategory}/${prod._id}`} className="productlink" key={prod._id}>
             <div className="product-card">
                 <img src={`${import.meta.env.VITE_API_URL}/uploads/products/${prod.images[0]}`}></img>
@@ -168,13 +163,18 @@ const Products = () => {
         getCategoryProducts(category);
     }
 
-    const handleInputChange = async () => {
+    const handleInputChange = async (event) => {
         setSubscription(event.target.value)
     }
     
     const handleSubscription = async () => {
         try {
             // console.log(subscription)
+            if(!subscription.length > 0)
+            {
+                toast.info("Please enter a valid email id.");
+                return
+            }
             setSubLoading(true)
             const response = await axios.post(`/subscribe`, {email: subscription})
             // console.log(response)
@@ -240,7 +240,11 @@ const Products = () => {
         <div className="featured-products" ref={prodsRef}>
             <SectionHeading title="Featured Products"/>
             <div className="featured-grid">
-                {merch_cards}
+                {isLoading1 ? 
+                <div className="loading-text">
+                    <CircularProgress size="30px" color="success"/>
+                    <p>Loading Products...</p>
+                </div> : merch_cards}
             </div>
         </div>
         <div className="category-products">
@@ -253,7 +257,11 @@ const Products = () => {
                 <div className={`category ${activeCategory === "fish" ? "active" : ""}`} onClick={() => handleCategoryClick("fish")}><h1>FISH & REPTILES</h1></div>              
             </div>
             <div className="category-grid">
-                {prod_cards}
+                {isLoading2 ? 
+                <div className="loading-text">
+                    <CircularProgress size="30px" color="success"/>
+                    <p>Loading Products...</p>
+                </div> : prod_cards}
             </div>
         </div>
         

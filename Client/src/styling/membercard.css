@@ -22,3 +22,15 @@
     text-align: justify;
     font-family: "Alegreya Sans";
 }
+
+@media (max-width:500px) {
+    .member-card{
+        flex-direction: column;
+        padding: 15px 30px 15px 20px;
+    }
+    .member-card img{
+        height: 150px;
+        width: 225px;
+        border-radius: 10px;
+    }
+}

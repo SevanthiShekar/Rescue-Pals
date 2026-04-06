@@ -8,6 +8,9 @@
     border-radius: 5px;
     margin-top: 5px;
 }
+.profile-form #username { width: 200px;}
+.profile-form #email { width: 280px; }
+.profile-form #phone { width: 150px; }
 .profile-form input:focus
 {
   border: 2px solid #D2607C;
@@ -85,4 +88,47 @@
     text-decoration: none;
     color: black;
     display: flex;
+}
+
+@media (max-width:500px) {
+    .profile-form{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        border: 2px solid lightgray;
+        border-radius: 5px;
+        padding: 10px 15px 15px 15px;
+        margin-left: 50px;
+        margin-right: 20px;
+        caret-color: #D2607C;
+    }
+    .profile-buttons{
+        margin-left: auto;
+        display: flex;
+        gap: 10px;
+    }
+    .fav-grid{
+        display: grid;
+        grid-template-columns: repeat(1, 315px);
+        grid-gap: 15px;
+        margin-left: 50px;
+        margin-bottom: 40px;
+    }
+    .fav-grid .loading-text {
+        font-family: "Alegreya Sans";
+        font-size: 17px;
+        text-align: center;
+        margin: 20px 10px;
+    }
+    .fav-item img{
+        height: 120px;
+        width: 120px;
+        margin: 10px;
+        border-radius: 5px;
+    }
+    .fav-links {
+        text-decoration: none;
+        color: black;
+        display: flex;
+    }
 }
