@@ -7,7 +7,7 @@
 }
 
 .table-wrapper-1{
-    width: 1000px;
+    width: 78vw;
     overflow-x: scroll;
     margin: 20px 30px 70px 0px;
     height: 430px;
@@ -15,7 +15,7 @@
 }
 
 .table-wrapper-2{
-    width: 1015px;
+    width: 78vw;
     overflow-y: scroll;
     overflow-x: scroll;
     margin: 20px 30px 40px 0px;

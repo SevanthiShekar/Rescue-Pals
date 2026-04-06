@@ -82,8 +82,8 @@ Home page includes:
 
 ## Admin Panel
 <p float="left">
-  <img src="Screenshots/admin.png" width="430">
-  <img src="Screenshots/admin-manage.png" width="430">
+  <img src="Screenshots/admin1.png" width="430">
+  <img src="Screenshots/admin2.png" width="430">
 </p>
 
 Admin can:
