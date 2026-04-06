@@ -17,6 +17,7 @@ import Chip from "@mui/material/Chip";
 import Tooltip from "@mui/material/Tooltip";
 import "../styling/adminTable.css"
 import CustomSwiper from "../components/CustomSwiper";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const AdminAdoption = () => {
 
@@ -25,18 +26,28 @@ const AdminAdoption = () => {
     const [isOpen, setIsOpen] = useState(false)
     const [editingAnimal, setEditingAnimal] = useState({})
     const [newAnimal, setNewAnimal] = useState(false)
+    const [loading, setLoading] = useState(false)
     const [arrayInput, setArrayInput] = useState("")
     const [imagesOpen, setImagesOpen] = useState(false)
     const [activeImages, setActiveImages] = useState([])
+    const [isOpen2, setIsOpen2] = useState(false)
+    const [deletingID, setDeletingId] = useState("")
+
+    const handleDelete = (id) =>{
+        setIsOpen2(true)
+        setDeletingId(id)
+    } 
 
     const getCategoryAnimals = async (category) => {
         try {
+            setLoading(true)
             const response = await axios.get(`/admin/adoption/${category}`)
             // console.log(response.data.data)
             setCategoryAnimals(response.data.data)
         } catch (error) {
             console.log(error)
         }
+        finally{ setLoading(false) }
     }
 
     const handleCategoryClick = (category) => {
@@ -76,6 +87,7 @@ const AdminAdoption = () => {
             //     console.log(key, value)
             // })
 
+            setLoading(true)
             await axios.post(`/admin/adoption/${activeCategory}/add`, formData);
 
             getCategoryAnimals(activeCategory);
@@ -92,6 +104,10 @@ const AdminAdoption = () => {
                     <small>{error.response?.data?.message}</small>
                 </div>
             );
+        }
+        finally{
+            setLoading(false)
+            setIsOpen(false)
         }
     };
 
@@ -115,16 +131,13 @@ const AdminAdoption = () => {
             // formData.forEach((value, key) => {
             //     console.log(key, value)
             // })
-
+            setLoading(true)
             await axios.put(
                 `/admin/adoption/${activeCategory}/edit/${id}`,
                 formData
             );
-
             getCategoryAnimals(activeCategory);
             toast.success("Animal Updated Successfully");
-            setIsOpen(false);
-
         } catch (error) {
             console.log(error);
             toast.error(
@@ -132,6 +145,10 @@ const AdminAdoption = () => {
                     <div>Error Adding Animal!</div>
                     <small>{error.response?.data?.message}</small>
                 </div>);
+        }
+        finally{ 
+            setLoading(false)
+            setIsOpen(false);
         }
     };
 
@@ -147,14 +164,19 @@ const AdminAdoption = () => {
         setNewAnimal(false);
     }
 
-    const deleteAnimal = async (id) => {
+    const deleteAnimal = async () => {
         try {
-            await axios.delete(`/admin/adoption/${activeCategory}/${id}`)
+            setLoading(true)
+            await axios.delete(`/admin/adoption/${activeCategory}/${deletingID}`)
             getCategoryAnimals(activeCategory)
             toast.success("Deleted Successfully")
         } catch (error) {
             console.log(error)
             toast.error("Error deleting")
+        }
+        finally{
+            setLoading(false)
+            setIsOpen2(false)
         }
     }
 
@@ -589,7 +611,7 @@ const AdminAdoption = () => {
                 </CustomTooltip>
 
                 <CustomTooltip title="Delete Animal">
-                    <div className="delete-button" onClick={() => deleteAnimal(data._id)}>
+                    <div className="delete-button" onClick={() => handleDelete(data._id)}>
                         <DeleteIcon fontSize="xs"/>Delete
                     </div>
                 </CustomTooltip>
@@ -650,7 +672,10 @@ const AdminAdoption = () => {
                         <>
                             <button type="submit" className="save-button">
                                 <CheckIcon/>
-                                {newAnimal ? "Add Animal" : "Save Changes"}
+                                {newAnimal 
+                                    ? (loading ? "Adding Animal..." : "Add Animal") 
+                                    : (loading ? "Saving Changes..." : "Save Changes")
+                                }
                             </button>
 
                             <div
@@ -672,6 +697,22 @@ const AdminAdoption = () => {
                 <CustomSwiper images={activeImages} folder="adoption" subfolder={activeCategory}/>
             </Box>
         </Modal>
+        <Modal open={isOpen2}>
+            <Box className="modal-box" style={{height: "fit-content"}}>
+                <h1 className="modal-heading">DELETE ANIMAL</h1>
+                <form className="modal-form">
+                    <p>Are you sure? This action cannot be undone.</p>
+                </form>
+                <div className="buttons">
+                    <>
+                        <div className="cancel-button" onClick={deleteAnimal}><CheckIcon/>
+                        {loading ? "Deleting Animal..." : "Delete Animal"}
+                        </div>
+                        <div className="save-button" onClick={()=>{setIsOpen2(false)}}><CloseIcon/>Cancel Deletion</div>
+                    </>
+                </div>
+            </Box>
+        </Modal>
         <div className="categories">
             <div className={`category ${activeCategory === "heros" ? "active" : ""}`} onClick={() => handleCategoryClick("heros")}><h1>HEROS</h1></div>
             <div className={`category ${activeCategory === "cats" ? "active" : ""}`} onClick={() => handleCategoryClick("cats")}><h1>CATS</h1></div>
@@ -683,6 +724,11 @@ const AdminAdoption = () => {
                 <AddIcon/>ADD ANIMAL
             </div>        
         </div>
+        {loading ?
+        <div className="admin-loading-text">
+            <CircularProgress size="30px" color="success"/>
+            <p>{`Loading ${activeCategory}...`}</p>
+        </div> : 
         <div className="table-wrapper-1">
             <table>
                 <tr>
@@ -702,6 +748,7 @@ const AdminAdoption = () => {
                 {rows}
             </table>
         </div>
+        }
     </div>)
 }
 

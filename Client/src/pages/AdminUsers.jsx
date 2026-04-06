@@ -14,13 +14,21 @@ import Box from '@mui/material/Box';
 import axios from "../utils/axios"
 import "../styling/adminTable.css"
 import "../styling/modal.css"
+import CircularProgress from "@mui/material/CircularProgress";
 
 const AdminUsers = () => {
 
     const [users, setUsers] = useState([])
     const [isOpen, setIsOpen] = useState(false)
+    const [isOpen2, setIsOpen2] = useState(false)
+    const [deletingID, setDeletingId] = useState("")
     const [editingUser, setEditingUser] = useState({})
+    const [loading, setLoading] = useState(false)
 
+    const handleDelete = (id) =>{
+        setIsOpen2(true)
+        setDeletingId(id)
+    } 
     const contents = users.map((user) => {
         return(<tr key={user._id}>
             <td>{user.username}</td>
@@ -33,7 +41,7 @@ const AdminUsers = () => {
                         <div className="edit-button" onClick={() => handleEdit(user)}><EditSquareIcon fontSize="xs"/>Edit</div>
                     </CustomTooltip>
                     <CustomTooltip title="Delete User">
-                        <div className="delete-button" onClick={() => deleteUser(user._id)}><DeleteIcon fontSize="xs"/>Delete</div>
+                        <div className="delete-button" onClick={() => handleDelete(user._id)}><DeleteIcon fontSize="xs"/>Delete</div>
                     </CustomTooltip>
                 </div>}
             </td>
@@ -47,12 +55,14 @@ const AdminUsers = () => {
 
     const fetchUsers = async () => {
         try {
+            setLoading(true)
             const response = await axios.get("/admin/users")
             // console.log(response.data.users)
             setUsers(response.data.users)
         } catch (error) {
             console.log(error)
         }
+        finally{ setLoading(false) }
     }
 
     const handleInputChange = (event) => {
@@ -67,6 +77,7 @@ const AdminUsers = () => {
     const handleSave = async (id) => {
         // console.log(editingUser)
         try {
+            setLoading(true)
             const _ = await axios.put(`/admin/users/edit/${id}`, editingUser)
             fetchUsers()
             toast.success("User updated successfully")
@@ -75,19 +86,25 @@ const AdminUsers = () => {
             toast.error("Error editing user")
         }
         finally{ 
+            setLoading(false)
             setIsOpen(false)
         }
     }
 
-    const deleteUser = async (id) => {
+    const deleteUser = async () => {
         try {
-            const _ = await axios.delete(`/admin/users/delete/${id}`)
+            setLoading(true)
+            console.log(deletingID)
+            const _ = await axios.delete(`/admin/users/delete/${deletingID}`)
             fetchUsers()
             toast.success("User Deleted")
-
         } catch (error) {
             console.log(error)
             toast.error("Error deleting user")
+        }
+        finally{
+            setLoading(false)
+            setIsOpen2(false)
         }
     }
 
@@ -119,13 +136,35 @@ const AdminUsers = () => {
             </form>
             <div className="buttons">
                 <>
-                    <div className="save-button" onClick={()=>handleSave(editingUser._id)}><CheckIcon/>Save Changes
+                    <div className="save-button" onClick={()=>handleSave(editingUser._id)}><CheckIcon/>
+                    {loading ? "Saving Changes..." : "Save Changes"}
                     </div>
                     <div className="cancel-button" onClick={()=>{setIsOpen(false)}}><CloseIcon/>Discard Changes</div>
                 </>
             </div>
         </Box>
     </Modal>
+    <Modal open={isOpen2}>
+        <Box className="modal-box" style={{height: "fit-content"}}>
+            <h1 className="modal-heading">DELETE USER</h1>
+            <form className="modal-form">
+                <p>Are you sure? This action cannot be undone.</p>
+            </form>
+            <div className="buttons">
+                <>
+                    <div className="cancel-button" onClick={deleteUser}><CheckIcon/>
+                    {loading ? "Deleting User..." : "Delete User"}
+                    </div>
+                    <div className="save-button" onClick={()=>{setIsOpen2(false)}}><CloseIcon/>Cancel Deletion</div>
+                </>
+            </div>
+        </Box>
+    </Modal>
+    {loading ? 
+    <div className="admin-loading-text">
+        <CircularProgress size="30px" color="success"/>
+        <p>Loading Users...</p>
+    </div> : 
     <div className="table-wrapper mobile-wrapper">
         <table>
             <tr>
@@ -136,7 +175,7 @@ const AdminUsers = () => {
             </tr>
             {contents}
         </table>
-    </div>
+    </div>}
     </>)
 }
 

@@ -33,6 +33,14 @@ const AdminProducts = () => {
     const [activeImages, setActiveImages] = useState([])
     const [editingProduct, setEditingProduct] = useState({})
     const [newProduct, setNewProduct] = useState(false)
+    const [loading, setLoading] = useState(false)
+    const [isOpen2, setIsOpen2] = useState(false)
+    const [deletingID, setDeletingId] = useState("")
+
+    const handleDelete = (id) =>{
+        setIsOpen2(true)
+        setDeletingId(id)
+    } 
 
     const contents = products.map((product) => {
         return(<tr key={product._id}>
@@ -70,7 +78,7 @@ const AdminProducts = () => {
                     </CustomTooltip>
 
                     <CustomTooltip title="Delete Product">
-                        <div className="delete-button" onClick={() => deleteProduct(product._id)}>
+                        <div className="delete-button" onClick={() => handleDelete(product._id)}>
                             <DeleteIcon fontSize="xs"/>Delete
                         </div>
                     </CustomTooltip>
@@ -81,11 +89,15 @@ const AdminProducts = () => {
     
     const fetchProducts = async () => {
         try {
+            setLoading(true)
             const response = await axios.get("/admin/products")
             // console.log(response.data.products)
             setProducts(response.data.products)
         } catch (error) {
             console.log(error)
+        }
+        finally{
+            setLoading(false)
         }
     }
 
@@ -133,6 +145,7 @@ const AdminProducts = () => {
             //     console.log(key, value)
             // })
 
+            setLoading(true)
             const _ = await axios.post("/admin/products/add", formData)
             fetchProducts()
             toast.success("Product Added Successfully")
@@ -146,6 +159,10 @@ const AdminProducts = () => {
                 <div>Error Adding Product!</div>
                 <small>{error.response?.data?.message}</small>
             </div>)
+        }
+        finally{
+            setLoading(false)
+            setIsOpen(false)
         }
     }
 
@@ -170,6 +187,7 @@ const AdminProducts = () => {
             //     console.log(key, value)
             // })
 
+            setLoading(true)
             await axios.put(`/admin/products/edit/${id}`, formData)
             fetchProducts()
             toast.success("Product Updated Successfully")
@@ -177,18 +195,24 @@ const AdminProducts = () => {
             console.log(error)
             toast.error("Error Updating Product")
         } finally {
+            setLoading(false)
             setIsOpen(false)
         }
     }
 
-    const deleteProduct = async (id) => {
+    const deleteProduct = async () => {
         try {
-            await axios.delete(`/admin/products/delete/${id}`)
+            setLoading(true)
+            await axios.delete(`/admin/products/delete/${deletingID}`)
             fetchProducts()
             toast.success("Product Deleted")
         } catch (error) {
             console.log(error)
             toast.error(error.response?.data?.message || "Error Deleting Product")
+        }
+        finally{
+            setLoading(false)
+            setIsOpen2(false)
         }
     }
 
@@ -294,7 +318,10 @@ const AdminProducts = () => {
                     <>
                         <button type="submit" className="save-button">
                             <CheckIcon/>
-                            {newProduct ? "Add Product" : "Save Changes"}
+                            {newProduct 
+                                ? (loading ? "Adding Product..." : "Add Product") 
+                                : (loading ? "Saving Changes..." : "Save Changes")
+                            }
                         </button>
                         <div className="cancel-button" onClick={() => {
                             setIsOpen(false)
@@ -305,6 +332,22 @@ const AdminProducts = () => {
                     </>
                 </div>
             </form>
+        </Box>
+    </Modal>
+    <Modal open={isOpen2}>
+        <Box className="modal-box" style={{height: "fit-content"}}>
+            <h1 className="modal-heading">DELETE PRODUCT</h1>
+            <form className="modal-form">
+                <p>Are you sure? This action cannot be undone.</p>
+            </form>
+            <div className="buttons">
+                <>
+                    <div className="cancel-button" onClick={deleteProduct}><CheckIcon/>
+                    {loading ? "Deleting Product..." : "Delete Product"}
+                    </div>
+                    <div className="save-button" onClick={()=>{setIsOpen2(false)}}><CloseIcon/>Cancel Deletion</div>
+                </>
+            </div>
         </Box>
     </Modal>
     <div className="add_button" onClick={addNewProduct}><AddIcon/>ADD PRODUCT</div>

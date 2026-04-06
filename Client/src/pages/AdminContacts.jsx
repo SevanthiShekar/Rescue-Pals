@@ -8,9 +8,11 @@ import "../styling/adminTable.css"
 import { toast } from "react-toastify";
 import DeleteIcon from '@mui/icons-material/Delete';
 import CustomTooltip from "../components/CustomTooltip";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const AdminContacts = () => {
     const [contacts, setContacts] = useState([])
+    const [loading, setLoading] = useState(false)
 
     const contents = contacts.map((contact) => {
         return(<tr key={contact._id}>
@@ -30,12 +32,14 @@ const AdminContacts = () => {
 
     const fetchContacts = async () => {
         try {
+            setLoading(true)
             const response = await axios.get("/admin/contacts")
             // console.log(response.data.users)
             setContacts(response.data.contacts)
         } catch (error) {
             console.log(error)
         }
+        finally { setLoading(false) }
     }
 
     const handleRemove = async (id) => {
@@ -54,7 +58,14 @@ const AdminContacts = () => {
         fetchContacts()
     },[])
 
-    return(<div className="table-wrapper mobile-wrapper">
+    return(
+    <>
+    {loading ? 
+    <div className="admin-loading-text">
+        <CircularProgress size="30px" color="success"/>
+        <p>Loading Contacts...</p>
+    </div> :
+    <div className="table-wrapper mobile-wrapper">
         <table>
             <tr>
                 <th><div className="th-content"><BadgeIcon/>Username</div></th>
@@ -64,7 +75,8 @@ const AdminContacts = () => {
             </tr>
             {contents}
         </table>
-    </div>)
+    </div>}
+    </>)
 }
 
 export default AdminContacts 
