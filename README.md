@@ -24,10 +24,10 @@ Home page includes:
 
 ## Explore, Favorite, and Apply!
 <p float="left">
-  <img src="Screenshots/adoption1.png" width="280">
-  <img src="Screenshots/adoption2.png" width="280">
-  <img src="Screenshots/profile.png" width="280">
-  <img src="Screenshots/application.png" width="280">
+  <img src="Screenshots/adoption1.png" width="280" height="280">
+  <img src="Screenshots/adoption2.png" width="280" height="280">
+  <img src="Screenshots/profile.png" width="280" height="280">
+  <img src="Screenshots/application.png" width="280" height="280">
 </p>
 
 - Grid-based adoption page with category based sections  
@@ -53,8 +53,8 @@ Home page includes:
 
 ## Shop & Support!
 <p float="left">
-  <img src="Screenshots/products.png" width="430">
-  <img src="Screenshots/product.png" width="430">
+  <img src="Screenshots/products.png" width="430"  height="280">
+  <img src="Screenshots/product.png" width="430" height="280">
 </p>
 
 - Product category filtering  
@@ -67,9 +67,9 @@ Home page includes:
 
 ## User Dashboard
 <p float="left">
-  <img src="Screenshots/user-profile.png" width="430">
-  <img src="Screenshots/cart.png" width="430">
-  <img src="Screenshots/applications.png" width="430">
+  <img src="Screenshots/user-profile.png" width="430" height="280">
+  <img src="Screenshots/cart.png" width="430" height="280">
+  <img src="Screenshots/applications.png" width="430" height="280">
 </p>
 
 - Edit profile details  
@@ -82,8 +82,8 @@ Home page includes:
 
 ## Admin Panel
 <p float="left">
-  <img src="Screenshots/admin1.png" width="430">
-  <img src="Screenshots/admin2.png" width="430">
+  <img src="Screenshots/admin1.png" width="430" height="280">
+  <img src="Screenshots/admin2.png" width="430" height="280">
 </p>
 
 Admin can:
@@ -98,8 +98,8 @@ Admin can:
 
 ## About & Contact
 <p float="left">
-  <img src="Screenshots/about.png" width="430">
-  <img src="Screenshots/contact.png" width="430">
+  <img src="Screenshots/about.png" width="430" height="280">
+  <img src="Screenshots/contact.png" width="430" height="280">
 </p>
 
 - Mission and story section  
@@ -140,8 +140,8 @@ Admin can:
 
 ## Project Structure
 ```text
-client/        # React frontend files
-server/        # Node.js/Express backend & API
+Client/        # React frontend files
+Server/        # Node.js/Express backend & API
 Screenshots/   # UI assets for documentation
 ```
 
