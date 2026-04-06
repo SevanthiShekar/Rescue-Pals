@@ -9,8 +9,8 @@ Rescue Pals simplifies the adoption journey by offering a centralized platform w
 ---
 
 ## Find Your New Best Friend!
-<img src="screenshots/home1.png" height="300" width="auto">
-<img src="screenshots/home2.png" height="300" width="auto">
+<img src="Screenshots/home1.png" height="300" width="auto">
+<img src="Screenshots/home2.png" height="300" width="auto">
 
 Home page includes:
 - Hero banner with call to action
@@ -24,10 +24,10 @@ Home page includes:
 
 ## Explore, Favorite, and Apply!
 <p float="left">
-  <img src="screenshots/adoption1.png" width="280">
-  <img src="screenshots/adoption2.png" width="280">
-  <img src="screenshots/profile.png" width="280">
-  <img src="screenshots/application.png" width="280">
+  <img src="Screenshots/adoption1.png" width="280">
+  <img src="Screenshots/adoption2.png" width="280">
+  <img src="Screenshots/profile.png" width="280">
+  <img src="Screenshots/application.png" width="280">
 </p>
 
 - Grid-based adoption page with category based sections  
@@ -53,8 +53,8 @@ Home page includes:
 
 ## Shop & Support!
 <p float="left">
-  <img src="screenshots/products.png" width="430">
-  <img src="screenshots/product.png" width="430">
+  <img src="Screenshots/products.png" width="430">
+  <img src="Screenshots/product.png" width="430">
 </p>
 
 - Product category filtering  
@@ -67,9 +67,9 @@ Home page includes:
 
 ## User Dashboard
 <p float="left">
-  <img src="screenshots/user-profile.png" width="430">
-  <img src="screenshots/cart.png" width="430">
-  <img src="screenshots/applications.png" width="430">
+  <img src="Screenshots/user-profile.png" width="430">
+  <img src="Screenshots/cart.png" width="430">
+  <img src="Screenshots/applications.png" width="430">
 </p>
 
 - Edit profile details  
@@ -82,8 +82,8 @@ Home page includes:
 
 ## Admin Panel
 <p float="left">
-  <img src="screenshots/admin.png" width="430">
-  <img src="screenshots/admin-manage.png" width="430">
+  <img src="Screenshots/admin.png" width="430">
+  <img src="Screenshots/admin-manage.png" width="430">
 </p>
 
 Admin can:
@@ -98,8 +98,8 @@ Admin can:
 
 ## About & Contact
 <p float="left">
-  <img src="screenshots/about.png" width="430">
-  <img src="screenshots/contact.png" width="430">
+  <img src="Screenshots/about.png" width="430">
+  <img src="Screenshots/contact.png" width="430">
 </p>
 
 - Mission and story section  
@@ -142,7 +142,7 @@ Admin can:
 ```text
 client/        # React frontend files
 server/        # Node.js/Express backend & API
-screenshots/   # UI assets for documentation
+Screenshots/   # UI assets for documentation
 ```
 
 ---
