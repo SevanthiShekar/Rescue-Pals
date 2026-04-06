@@ -76,6 +76,9 @@
     width: 80px;
     margin-right: 20px;
 }
+.application-image{
+    height: 60px;
+}
 
 @media (max-width:500px) {
     .application-form{
