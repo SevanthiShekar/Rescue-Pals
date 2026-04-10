@@ -151,7 +151,7 @@ Screenshots/   # UI assets for documentation
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/rescue-pals.git
+git clone https://github.com/SevanthiShekar/Rescue-Pals
 ```
 ### 2. Backend Setup
 ```bash
