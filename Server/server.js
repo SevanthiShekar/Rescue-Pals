@@ -24,7 +24,7 @@ const allowedOrigins =
      "http://localhost:5174", 
      "https://rescue-pals-sevanthishekar.vercel.app",
      process.env.FRONTEND_TUNNEL //For responsivness
-    ].filter(Boolean)
+    ]
 
 app.use(cors({
     origin: allowedOrigins,
@@ -44,6 +44,11 @@ app.use("/admin", adminRouter)
 app.use("/application", applicationRouter)
 app.use("/cart", cartRouter)
 app.use("/favourites", favouriteRouter)
+
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
+});
+//This is to fix render cold start issues. Wake up the server before any requests.
 
 app.use(errorMiddleware)
 

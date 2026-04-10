@@ -27,8 +27,15 @@ import UserCart from './pages/UserCart'
 import AdminApplications from './pages/AdminApplications'
 import Application from './pages/Application'
 import ScrollToTop from './components/scrollToTop'
+import { useEffect } from 'react'
 
 function App() {
+  useEffect(() => {
+    fetch(`${import.meta.env.VITE_API_URL}/health`)
+      .catch(() => {});
+  }, []);
+  //This is to fix render cold start issues. Wake up the server before any requests.
+
   return (
     <div className='app'>
       <div style={{position: "sticky", top:0, backgroundColor: "white", zIndex: "1"}}>
