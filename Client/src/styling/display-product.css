@@ -60,6 +60,7 @@
     flex: 0 0 340px;   /* prevents flex shrink */
     width: 340px;
     border-radius: 10px;
+    z-index: 0;
 }
 
 @media (max-width:500px) {

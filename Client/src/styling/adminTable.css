@@ -44,6 +44,7 @@ table th{
     font-family: "Exo 2";
     font-size: 18px;
     color: #D2607C;
+    background-color: white;
     padding: 10px;
     border: 1.5px solid #D2607C;
 }
@@ -56,6 +57,7 @@ table td{
     font-family: "Alegreya Sans";
     font-size: 17px;
     padding: 10px 15px;
+    background-color: white;
     border: 1.5px solid lightgray;
 }
 
@@ -65,6 +67,7 @@ table td{
     border: 2px solid lightgray;
     width: fit-content;
     padding: 5px;
+    background-color: white;
     color: #D2607C;
     border-radius: 10px;
     transition: all 0.25s linear;

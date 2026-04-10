@@ -7,6 +7,12 @@ html, body {
   margin: 0;
 }
 
+main{
+  background-image: url("../src/assets/Images/background.png");
+  background-repeat: repeat;
+  background-size: 200px; /* adjust spacing */
+}
+
 .app {
   min-height: 100vh;
   display: flex;

@@ -76,19 +76,19 @@ const Navigation = () => {
             }}
         >
             <Link to="/profile" className="user-links">
-                <MenuItem>
+                <MenuItem onClick={closeMenu}>
                     <ListItemIcon><AccountBoxIcon fontSize="small" /></ListItemIcon>
                     <ListItemText>Profile</ListItemText>
                 </MenuItem>
             </Link>
             <Link to="/applications" className="user-links">
-                <MenuItem>
+                <MenuItem onClick={closeMenu}>
                     <ListItemIcon><DescriptionIcon fontSize="small" /></ListItemIcon>
                     <ListItemText>Applications</ListItemText>
                 </MenuItem>
             </Link>
             <Link to="/cart" className="user-links">
-                <MenuItem>
+                <MenuItem onClick={closeMenu}>
                     <ListItemIcon>
                         <Badge badgeContent={user?.cart?.length || 0} color="success">
                             <ShoppingCartIcon fontSize="small" />

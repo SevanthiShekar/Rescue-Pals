@@ -5,9 +5,11 @@ import axios from "../utils/axios"
 import { toast } from "react-toastify"
 import "../styling/adminTable.css"
 import CustomTooltip from "../components/CustomTooltip";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const AdminSubscribers = () => {
-const [subscribers, setSubscribers] = useState([])
+    const [subscribers, setSubscribers] = useState([])
+    const [loading, setLoading] = useState(false)
 
     const contents = subscribers.map((subscriber) => {
         return(<tr key={subscriber._id}>
@@ -25,11 +27,15 @@ const [subscribers, setSubscribers] = useState([])
     
     const fetchSubscribers = async () => {
         try {
+            setLoading(true)
             const response = await axios.get("/admin/subscribers")
             // console.log(response.data)
             setSubscribers(response.data.subscribers)
         } catch (error) {
             console.log(error)
+        }
+        finally{
+            setLoading(false)
         }
     }
 
@@ -49,14 +55,22 @@ const [subscribers, setSubscribers] = useState([])
         fetchSubscribers()
     },[])
 
-    return(<div className="table-wrapper mobile-wrapper">
+    return(
+    <>
+    {loading ?
+        <div className="admin-loading-text">
+            <CircularProgress size="30px" color="success"/>
+            <p>{`Loading Subcribers...`}</p>
+        </div> :
+        <div className="table-wrapper mobile-wrapper">
         <table>
             <tr>
                 <th><div className="th-content"><MailIcon/>Email</div></th>
             </tr>
             {contents}
         </table>
-    </div>)
+    </div>}
+    </>)
 }
 
 export default AdminSubscribers 

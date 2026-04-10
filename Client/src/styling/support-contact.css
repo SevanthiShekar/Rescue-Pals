@@ -6,6 +6,7 @@
     padding: 10px 20px 15px 20px;
     margin-left: 65px;
     border-radius: 10px;
+    background-color: white;
     box-shadow: 3px 3px 5px #CAC4D0;
     width: 500px;
     height: fit-content;
@@ -64,6 +65,7 @@
     height: fit-content;
     padding: 5px 15px 10px 15px;
     border-radius: 10px;
+    background-color: white;
     border: 2px solid #53A57D;
     box-shadow: 3px 3px 5px #53A57D;
     margin-top: 50px;
@@ -148,7 +150,7 @@ iframe{
     }
     .sec-1{
         flex-direction: column;
-        gap: 30px;
+        gap: 10px;
     }
     .landf{
         width: 300px;

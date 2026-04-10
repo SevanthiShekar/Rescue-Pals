@@ -3,6 +3,7 @@
     padding-bottom: 10px;
     width: 600px;
     border: 2px solid lightgray;
+    background-color: white;
     border-radius: 10px;
     box-shadow: 2px 2px 5px lightgray;
     display: flex;
@@ -70,6 +71,7 @@
     width: 350px;
     border: 2px solid lightgray;
     border-radius: 10px;
+    background-color: white;
     box-shadow: 2px 2px 5px lightgray;
     padding: 15px 30px;
 }

@@ -16,6 +16,7 @@ const Footer = () => {
                     <YouTubeIcon style={{marginRight: "5px"}}/>
                     <FacebookIcon style={{marginRight: "5px"}}/>
                 </div>
+                <span style={{color: "#D2607C", fontFamily: "Alegreya Sans", fontSize: "16px", textAlign: "center"}}>Made by Sevanthi Shekar</span>
             </div>
             <div className="footer-nav">
                 <Link to="/" className="foot-nav">Home</Link>

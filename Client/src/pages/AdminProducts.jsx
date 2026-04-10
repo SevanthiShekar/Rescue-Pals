@@ -24,6 +24,7 @@ import "../styling/adminTable.css"
 import AddIcon from '@mui/icons-material/Add';
 import "../styling/modal.css"
 import CustomSwiper from "../components/CustomSwiper";
+import CircularProgress from "@mui/material/CircularProgress";
 
 
 const AdminProducts = () => {
@@ -350,25 +351,32 @@ const AdminProducts = () => {
             </div>
         </Box>
     </Modal>
-    <div className="add_button" onClick={addNewProduct}><AddIcon/>ADD PRODUCT</div>
-    <div className="table-wrapper-2">
-        <table>
-            <tr>
-                <th><div className="th-content"><LocalOfferIcon/>Name</div></th>
-                <th><div className="th-content"><GridViewIcon/>Category</div></th>
-                <th><div className="th-content"><StoreIcon/>Company</div></th>
-                <th><div className="th-content"><ContentPasteIcon/>Description</div></th>
-                <th><div className="th-content"><CurrencyRupeeIcon/>Price</div></th>
-                <th><div className="th-content"><InventoryIcon/>Quantity</div></th>
-                <th><div className="th-content"><StarIcon/>Rating</div></th>
-                <th><div className="th-content"><GroupIcon/>Review Count</div></th>
-                <th><div className="th-content"><ShoppingCartCheckoutIcon/>In Stock</div></th>
-                <th><div className="th-content"><ImageIcon/>Images</div></th>
-                <th><div className="th-content"><DrawIcon/>Actions</div></th>
-            </tr>
-            {contents}
-        </table>
-    </div>
+    {loading ?
+        <div className="admin-loading-text">
+            <CircularProgress size="30px" color="success"/>
+            <p>{`Loading Products...`}</p>
+        </div> :
+        <>
+        <div className="add_button" onClick={addNewProduct}><AddIcon/>ADD PRODUCT</div>
+        <div className="table-wrapper-2">
+            <table>
+                <tr>
+                    <th><div className="th-content"><LocalOfferIcon/>Name</div></th>
+                    <th><div className="th-content"><GridViewIcon/>Category</div></th>
+                    <th><div className="th-content"><StoreIcon/>Company</div></th>
+                    <th><div className="th-content"><ContentPasteIcon/>Description</div></th>
+                    <th><div className="th-content"><CurrencyRupeeIcon/>Price</div></th>
+                    <th><div className="th-content"><InventoryIcon/>Quantity</div></th>
+                    <th><div className="th-content"><StarIcon/>Rating</div></th>
+                    <th><div className="th-content"><GroupIcon/>Review Count</div></th>
+                    <th><div className="th-content"><ShoppingCartCheckoutIcon/>In Stock</div></th>
+                    <th><div className="th-content"><ImageIcon/>Images</div></th>
+                    <th><div className="th-content"><DrawIcon/>Actions</div></th>
+                </tr>
+                {contents}
+            </table>
+        </div>
+        </>}
     </div>)
 }
 

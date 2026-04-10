@@ -15,9 +15,12 @@ import Chip from "@mui/material/Chip";
 import { LocalOffer, AccessTime, Pets, Wc, LocationOn, Category} from "@mui/icons-material";
 import { toast } from "react-toastify";
 import CustomTooltip from "../components/CustomTooltip";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const AdminApplications = () => {
     const [applications, setApplications] = useState([])
+    const [isLoading, setIsLoading] = useState(false)
+    const [approvingId, setApprovingId] = useState("")
 
     const color = { "approved": "success", "rejected": "error", "pending": "default"}
 
@@ -52,7 +55,11 @@ const AdminApplications = () => {
                 second: "2-digit"
             })}</td>
             <td style={{textAlign: "center"}}>
-                {application.status == "pending" ?
+                {approvingId == application._id ? 
+                <div>
+                    Performing Action
+                </div> : 
+                application.status == "pending" ?
                 <div style={{display: "flex", gap: "10px", justifyContent: "center"}}>
                     <CustomTooltip title="Approve Application">
                         <CheckCircleIcon color="success" onClick={() => handleAction("approved", application._id)}/>
@@ -67,24 +74,30 @@ const AdminApplications = () => {
 
     const fetchApplications = async () => {
         try {
+            setIsLoading(true)
             const response = await axios.get("/application")
             // console.log(response)
             setApplications(response.data.applications)
         } catch (error) {
             console.log(error)
         }
+        finally{ setIsLoading(false) }
     }
 
     const handleAction = async (value, id) => {
         // console.log(value)
         try {
+            setApprovingId(id)
             const response = await axios.patch(`/application/${id}/status`, {status: value})
             // console.log(response)
             value == "approved" ? toast.success(response.data.message+"!") : toast.error(response.data.message+".")
             await fetchApplications()   
         } catch (error) {
             console.log(error)
-        }     
+        } 
+        finally{
+            setApprovingId("")
+        }    
     }
 
     useEffect(() => {
@@ -92,7 +105,14 @@ const AdminApplications = () => {
         fetchApplications()
     },[])
 
-    return(<div className="table-wrapper-2">
+    return(
+    <>
+    {isLoading ?
+    <div className="admin-loading-text">
+        <CircularProgress size="30px" color="success"/>
+        <p>{`Loading Applications...`}</p>
+    </div> :
+    <div className="table-wrapper-2">
             <table>
                 <tr>
                     <th><div className="th-content"><BadgeIcon/>Username</div></th>
@@ -111,7 +131,8 @@ const AdminApplications = () => {
                 </tr>
                 {contents}
             </table>
-    </div>)
+    </div>}
+    </>)
 }
 
 export default AdminApplications 

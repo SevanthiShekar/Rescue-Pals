@@ -20,6 +20,7 @@
     display: flex;
     gap: 20px;
     border: 2px solid lightgray;
+    background-color: white;
     border-radius: 5px;
     padding: 10px 15px 15px 15px;
     margin-left: 65px;
@@ -38,6 +39,7 @@
 .fav-item{
     height: fit-content;
     border: 2px solid lightgray;
+    background-color: white;
     border-radius: 10px;
     box-shadow: 2px 2px 5px lightgray;
     display: flex;

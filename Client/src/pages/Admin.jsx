@@ -11,6 +11,8 @@ import { useUser } from "../utils/contexts/userContext";
 import { toast } from "react-toastify";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useEffect } from "react"
+import BackdropContent from "../components/BackdropContent";
+import Backdrop from "@mui/material/Backdrop";
 
 const Admin = () => {
 
@@ -42,6 +44,20 @@ const Admin = () => {
 
         
     }, [user, location.pathname, isLoggedIn, loading])
+
+    //Including it outside useEffect as useEffect cannot return jsx
+    if (loading) 
+    return (
+        <>
+            <Backdrop
+                sx={(theme) => ({ backgroundColor: '#e7e7e792', zIndex: theme.zIndex.drawer + 1 })}
+                open={loading}>
+                <BackdropContent title="Setting Things Up"/>
+            </Backdrop>
+        </>
+    )
+
+    if (!isLoggedIn || (user && !user.isAdmin)) return null
 
     return(<>
         <div className="admin-nav-layout">

@@ -66,7 +66,11 @@
 .adoption-swiper{
     flex: 0 0 500px;   /* prevents flex shrink */
     width: 500px;
-    z-index: -1;
+    z-index: 0;
+}
+.second-set-info div p{
+    display: flex;
+    align-items: baseline;
 }
 
 @media (max-width:500px)
@@ -103,6 +107,5 @@
     .adoption-swiper{
         flex: 0 0 350px;   /* prevents flex shrink */
         width: 350px;
-        z-index: -1;
     }
 }
