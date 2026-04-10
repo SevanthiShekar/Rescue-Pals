@@ -24,7 +24,7 @@ const allowedOrigins =
      "http://localhost:5174", 
      "https://rescue-pals-sevanthishekar.vercel.app",
      process.env.FRONTEND_TUNNEL //For responsivness
-    ]
+    ].filter(Boolean)
 
 app.use(cors({
     origin: allowedOrigins,
