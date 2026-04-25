@@ -35,6 +35,7 @@ function App() {
       .catch(() => {});
   }, []);
   //This is to fix render cold start issues. Wake up the server before any requests.
+  //Trying a new deployment on Vercel to fix login issues.
 
   return (
     <div className='app'>
