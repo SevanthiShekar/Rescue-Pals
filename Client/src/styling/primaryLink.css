@@ -3,15 +3,24 @@
     text-decoration: none;
     font-family: "Alegreya Sans";
     font-size: 18px;
-    margin-right: -8px;
+    margin: -10px -8px -10px 10px;
 }
 .primary-link
 {
     display: flex;
     align-items: center;
     transition: all 0.5s ease;
+    width: fit-content; 
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 10px;
+    margin-top: 10px;
+    transition: all 0.25s linear;
 }
 .primary-link:hover{
     font-size: 1.2rem;
     font-weight: bold;
+    letter-spacing: 0.25px;
+    border-width: 3px;
+    background-color: rgb(245, 243, 243);
 }

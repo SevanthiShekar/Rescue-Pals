@@ -62,7 +62,7 @@ const Home = () => {
         name: "Emily R.",
         summary: "Emily & Max",
         message:
-        "When we met Max, a sweet Labrador mix, at Rescue Pals, we instantly knew he was the one. Although shy at first, he blossomed into the most loving companion. Our home is now filled with tail wags and endless cuddles. Thank you, Rescue Pals, for bringing Max into our lives!",
+        "When we met Max, a sweet Samoyed, at Rescue Pals, we instantly knew he was the one. Although shy at first, he blossomed into the most loving companion. Our home is now filled with tail wags and endless cuddles. Thank you, Rescue Pals, for bringing Max into our lives!",
         img: test1
     },
     {

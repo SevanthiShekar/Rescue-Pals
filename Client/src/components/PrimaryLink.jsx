@@ -4,7 +4,7 @@ import "../styling/primaryLink.css";
 
 const PrimaryLink = ({url="",  text="", color=""}) => {
     return(
-        <div className='primary-link' style={{color: color}}>
+        <div className='primary-link' style={{color: color, borderColor: color}}>
             <Link to={url} className='link-text' style={{color: color}}>{text}</Link>
             <ArrowRightIcon fontSize='large'/>
         </div>
